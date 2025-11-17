@@ -3,26 +3,85 @@ import java.awt.*;
 public class Player extends Character {
     GamePanel gamePanel;
     KeyHandler keyHandler;
+    Map map;
 
-    public Player(int x, int y, int speed, String spriteLocation, String name, GamePanel gamePanel, KeyHandler keyHandler) {
+    public Player(int x, int y, int speed, String spriteLocation, String name, GamePanel gamePanel, KeyHandler keyHandler, Map map) {
         super(x, y, speed, spriteLocation, name);
         this.gamePanel = gamePanel;
         this.keyHandler = keyHandler;
+        this.map = map;
     }
 
     public void update() {
         int speed = getSpeed();
+
         if (keyHandler.upPressed) {
-            moveY(-speed);
+            if (getY() - speed <= gamePanel.getTileSize()) {
+                if ((-map.getOffsetY()) <= 0) {
+                    map.setOffsetY(0);
+                    if (getY() - speed <= 0) {
+                        setY(0);
+                    } else {
+                        moveY(-speed);
+                    }
+                }
+                else {
+                    map.moveY(speed);
+                }
+            } else {
+                moveY(-speed);
+            }
         }
         if (keyHandler.downPressed) {
-            moveY(speed);
+            if (getY() + speed >= gamePanel.getHeight() - gamePanel.getTileSize()*2) {
+                if ((-map.getOffsetY()) + gamePanel.getHeight() >= map.getHeight()) {
+                    map.setOffsetY( - map.getHeight() + gamePanel.getHeight());
+                    if (getY() + speed >= gamePanel.getHeight() - gamePanel.getTileSize()) {
+                        setY(gamePanel.getHeight() - gamePanel.getTileSize());
+                    } else {
+                        moveY(speed);
+                    }
+                }
+                else {
+                    map.moveY(-speed);
+                }
+            } else {
+                moveY(speed);
+            }
         }
         if (keyHandler.leftPressed) {
-            moveX(-speed);
+            if (getX() - speed <= gamePanel.getTileSize()) {
+                if ((-map.getOffsetX()) <= 0) {
+                    map.setOffsetX(0);
+                    if (getX() - speed <= 0) {
+                        setX(0);
+                    } else {
+                        moveX(-speed);
+                    }
+                }
+                else {
+                    map.moveX(speed);
+                }
+            } else {
+                moveX(-speed);
+            }
         }
         if (keyHandler.rightPressed) {
-            moveX(speed);
+            if (getX() + speed >= gamePanel.getWidth() - gamePanel.getTileSize()*2) {
+                if ((-map.getOffsetX()) + gamePanel.getWidth() >= map.getWidth()) {
+                    map.setOffsetX( - map.getWidth() + gamePanel.getWidth());
+                    if (getX() + speed >= gamePanel.getWidth() - gamePanel.getTileSize()) {
+                        setX(gamePanel.getWidth() - gamePanel.getTileSize());
+                    } else {
+                        moveX(speed);
+                    }
+                }
+                else {
+                    map.moveX(-speed);
+                }
+            } else {
+                moveX(speed);
+            }
         }
     }
 

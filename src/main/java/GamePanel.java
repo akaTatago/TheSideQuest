@@ -16,7 +16,9 @@ public class GamePanel extends JPanel implements Runnable {
 
     KeyHandler keyHandler = new KeyHandler();
 
-    Player player = new Player(100, 100, 4, "example_01_16.png", "NAME-HERE", this, keyHandler);
+    Map map = new Map(0, 0, "example_map_02_16.png", this, keyHandler);
+
+    Player player = new Player(100, 100, 4, "example_01_16.png", "NAME-HERE", this, keyHandler, map);
     // Default (starting) position, speed, etc for player
 
     public GamePanel(int scale, int screenColumns, int screenRows, int ticks) {
@@ -45,6 +47,10 @@ public class GamePanel extends JPanel implements Runnable {
     public void setTicks(int ticks) {
         this.ticks = ticks;
     }
+
+    public int getScale() { return scale; }
+
+    public void setScale(int scale) { this.scale = scale; }
 
     public int getTileSize() { return tileSize; }
 
@@ -86,6 +92,7 @@ public class GamePanel extends JPanel implements Runnable {
         Graphics2D g2 = (Graphics2D) g;
         //Circle c = new Circle(player.getX(), player.getY(), Color.BLUE, tileSize);
         //c.drawSelf(g);
+        map.draw(g2);
         player.draw(g2);
         g2.dispose(); //saves memory? | check later!
     }

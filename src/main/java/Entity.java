@@ -1,8 +1,15 @@
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+//import java.net.URL;
+import java.util.Objects;
+
 public class Entity {
     private int x;
     private int y;
     private int speed;
     private String spriteLocation;
+    public BufferedImage sprite;
 
     public Entity(int x, int y, int speed, String spriteLocation) {
         this.x = x;
@@ -36,5 +43,19 @@ public class Entity {
 
     public void setSpriteLocation(String spriteLocation) {
         this.spriteLocation = spriteLocation;
+    }
+
+    public void loadImage() {
+        try {
+//            URL url = getClass().getResource(spriteLocation);
+//            System.out.println("URL = " + url);
+
+            sprite = ImageIO.read(
+                    Objects.requireNonNull(getClass().getResource(spriteLocation))
+            );
+        } catch (IOException e) {
+            System.out.println(e);
+            throw new RuntimeException(e);
+        }
     }
 }

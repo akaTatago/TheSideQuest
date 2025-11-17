@@ -16,7 +16,7 @@ public class GamePanel extends JPanel implements Runnable {
 
     KeyHandler keyHandler = new KeyHandler();
 
-    Player player = new Player(100, 100, 4, "LOC-HERE", "NAME-HERE");
+    Player player = new Player(100, 100, 4, "example_01_16.png", "NAME-HERE", this, keyHandler);
     // Default (starting) position, speed, etc for player
 
     public GamePanel(int scale, int screenColumns, int screenRows, int ticks) {
@@ -46,6 +46,10 @@ public class GamePanel extends JPanel implements Runnable {
         this.ticks = ticks;
     }
 
+    public int getTileSize() { return tileSize; }
+
+    public void setTileSize(int tileSize) { this.tileSize = tileSize; }
+
     public void startGameThread() {
         gameThread = new Thread(this);
         gameThread.start();
@@ -74,25 +78,15 @@ public class GamePanel extends JPanel implements Runnable {
     }
 
     public void update() {
-        if (keyHandler.upPressed == true) {
-            player.moveY(-1);
-        }
-        if (keyHandler.downPressed == true) {
-            player.moveY(1);
-        }
-        if (keyHandler.leftPressed == true) {
-            player.moveX(-1);
-        }
-        if (keyHandler.rightPressed == true) {
-            player.moveX(1);
-        }
+        player.update();
     }
 
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-        //Graphics2D g2 = (Graphics2D) g;
-        Circle c = new Circle(player.getX(), player.getY(), Color.BLUE, tileSize);
-        c.drawSelf(g);
-        //g2.dispose(); //saves memory? | check later!
+        Graphics2D g2 = (Graphics2D) g;
+        //Circle c = new Circle(player.getX(), player.getY(), Color.BLUE, tileSize);
+        //c.drawSelf(g);
+        player.draw(g2);
+        g2.dispose(); //saves memory? | check later!
     }
 }

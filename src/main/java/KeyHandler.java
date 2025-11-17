@@ -18,10 +18,17 @@ public class KeyHandler implements KeyListener {
         int keyCode = e.getKeyCode();
 
         switch (keyCode) {
-            case KeyEvent.VK_W -> upPressed = true;
-            case KeyEvent.VK_A -> leftPressed = true;
-            case KeyEvent.VK_S -> downPressed = true;
-            case KeyEvent.VK_D -> rightPressed = true;
+            case KeyEvent.VK_Q:
+            case KeyEvent.VK_ESCAPE:
+                System.exit(0); break; // fixme
+            case KeyEvent.VK_W:
+                upPressed = true; break;
+            case KeyEvent.VK_A:
+                leftPressed = true; break;
+            case KeyEvent.VK_S:
+                downPressed = true; break;
+            case KeyEvent.VK_D:
+                rightPressed = true; break;
         }
     }
 

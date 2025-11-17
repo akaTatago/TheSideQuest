@@ -7,6 +7,7 @@ public class KeyHandler implements KeyListener {
     boolean downPressed = false;
     boolean leftPressed = false;
     boolean rightPressed = false;
+    boolean shiftPressed = false;
 
     @Override
     public void keyTyped(KeyEvent e) {
@@ -29,6 +30,8 @@ public class KeyHandler implements KeyListener {
                 downPressed = true; break;
             case KeyEvent.VK_D:
                 rightPressed = true; break;
+            case KeyEvent.VK_SHIFT:
+                shiftPressed = true; break;
         }
     }
 
@@ -41,6 +44,7 @@ public class KeyHandler implements KeyListener {
             case KeyEvent.VK_A -> leftPressed = false;
             case KeyEvent.VK_S -> downPressed = false;
             case KeyEvent.VK_D -> rightPressed = false;
+            case KeyEvent.VK_SHIFT -> shiftPressed = false;
         }
     }
 }

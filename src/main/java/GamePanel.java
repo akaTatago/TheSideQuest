@@ -70,7 +70,7 @@ public class GamePanel extends JPanel implements Runnable {
         double nextDrawTime = System.nanoTime() + interval;
 
         while (gameThread != null) {
-            update();  // Update "objects" information, such as positions
+            update();  // Update "objects" information, such as positions //FIXME correct all game "speed" | this function need to be called less times (I'm not sure how to explain) | or remove this "feature"
             repaint(); // Draw new frame
 
             try {

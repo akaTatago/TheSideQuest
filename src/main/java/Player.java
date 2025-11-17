@@ -15,6 +15,10 @@ public class Player extends Character {
     public void update() {
         int speed = getSpeed();
 
+        if (keyHandler.shiftPressed) {
+            speed *= 2;
+        }
+
         if (keyHandler.upPressed) {
             if (getY() - speed <= gamePanel.getTileSize()) {
                 if ((-map.getOffsetY()) <= 0) {

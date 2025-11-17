@@ -1,5 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class GamePanel extends JPanel implements Runnable {
     final private int originalTileSize = 16; // tiles of dimension 16 by 16 (px)
@@ -11,7 +13,8 @@ public class GamePanel extends JPanel implements Runnable {
     private int screenWidth; // screenColumns * tileSize (px)
     private int screenHeight; // screenRows * tileSize (px)     // resolution
 
-    private int ticks; // "fps"
+    private int ticks; // target fps
+    private List<Double> lastFrameIntervals = new ArrayList<>();
     Thread gameThread;
 
     KeyHandler keyHandler = new KeyHandler();
@@ -72,7 +75,12 @@ public class GamePanel extends JPanel implements Runnable {
 
             try {
                 double remainingTime = (nextDrawTime - System.nanoTime()) / 1000000; // time left after drawing everything in ms
-                if (remainingTime < 0) { remainingTime = 0; } // if update() and repaint() took more time than "expected"
+                if (remainingTime < 0) { // if update() and repaint() took more time than "expected" | bad performance | etc
+                    remainingTime = 0;
+                    lastFrameIntervals.add(interval - remainingTime);
+                }
+                else { lastFrameIntervals.add(interval); }
+                if (lastFrameIntervals.size() > 10) { lastFrameIntervals.removeFirst(); } // keep only a small amount of intervals
 
                 Thread.sleep((long) remainingTime); // Thread.sleep accepts (only) time in ms
 
@@ -94,6 +102,31 @@ public class GamePanel extends JPanel implements Runnable {
         //c.drawSelf(g);
         map.draw(g2);
         player.draw(g2);
+
+        fpsCounter(g2, getWidth() - 140, 30, 30);
+
         g2.dispose(); //saves memory? | check later!
+    }
+
+    private void fpsCounter(Graphics2D g2, int x, int y, int size) {
+        double avgFps = 0;
+        for (Double d : lastFrameIntervals) { avgFps += d; }
+        if (!lastFrameIntervals.isEmpty()) {
+            avgFps = avgFps / lastFrameIntervals.size();
+            avgFps = avgFps / 1000000000.0;
+            avgFps = 1.0 / avgFps;
+            avgFps = Math.floor(avgFps);
+        }
+
+        g2.setColor(Color.BLACK);
+        g2.setRenderingHint( RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        Font font = new Font("Monotype", Font.PLAIN, size);
+        g2.setFont(font);
+        g2.drawString("FPS: " + avgFps, x+1, y);
+        g2.drawString("FPS: " + avgFps, x-1, y);
+        g2.drawString("FPS: " + avgFps, x, y+1);
+        g2.drawString("FPS: " + avgFps, x, y-1);
+        g2.setColor(Color.WHITE);
+        g2.drawString("FPS: " + avgFps, x, y);
     }
 }

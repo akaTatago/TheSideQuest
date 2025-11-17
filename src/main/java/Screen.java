@@ -28,32 +28,12 @@ public class Screen extends JComponent {
         gamePanel.startGameThread();
     }
 
-    public void paintComponent(Graphics g) {
-        // onde os objetos (formas, imagens, texto, etc) aparecem / são criados
-    }
-
-    private void redraw() throws IOException {
-        // onde os objetos "se mexem"
-        repaint();
-    }
-
-//    public void start() {
-//        Thread gameThread = new Thread() {
-//            public void run() {
-//                while(true) {
-//                    try {
-//                        redraw();
-//                    } catch (IOException | InterruptedException e) {
-//                        throw new RuntimeException(e);
-//                    }
+//    public void paintComponent(Graphics g) {
+//        // onde os objetos (formas, imagens, texto, etc) aparecem / são criados
+//    }
 //
-//                    //if (key.getKeyType() == KeyType.Character && key.getCharacter() == ('q'))
-//                    //    screen.close();
-//                    //if (key.getKeyType() == KeyType.EOF)
-//                    //    break;
-//                }
-//            }
-//        };
-//        gameThread.start();
+//    private void redraw() throws IOException {
+//        // onde os objetos "se mexem"
+//        repaint();
 //    }
 }

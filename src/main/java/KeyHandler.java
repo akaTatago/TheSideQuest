@@ -1,50 +1,13 @@
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
 
-public class KeyHandler implements KeyListener {
+public class KeyHandler {
+    public Command handleKey(KeyStroke key) {
+        if (key.getKeyType() == KeyType.ArrowUp) return Command.UP;
+        if (key.getKeyType() == KeyType.ArrowDown) return Command.DOWN;
+        if (key.getKeyType() == KeyType.ArrowLeft) return Command.LEFT;
+        if (key.getKeyType() == KeyType.ArrowRight) return Command.RIGHT;
 
-    boolean upPressed = false;
-    boolean downPressed = false;
-    boolean leftPressed = false;
-    boolean rightPressed = false;
-    boolean shiftPressed = false;
-
-    @Override
-    public void keyTyped(KeyEvent e) {
-
-    }
-
-    @Override
-    public void keyPressed(KeyEvent e) {
-        int keyCode = e.getKeyCode();
-
-        switch (keyCode) {
-            case KeyEvent.VK_Q:
-            case KeyEvent.VK_ESCAPE:
-                System.exit(0); break; // fixme
-            case KeyEvent.VK_W:
-                upPressed = true; break;
-            case KeyEvent.VK_A:
-                leftPressed = true; break;
-            case KeyEvent.VK_S:
-                downPressed = true; break;
-            case KeyEvent.VK_D:
-                rightPressed = true; break;
-            case KeyEvent.VK_SHIFT:
-                shiftPressed = true; break;
-        }
-    }
-
-    @Override
-    public void keyReleased(KeyEvent e) {
-        int keyCode = e.getKeyCode();
-
-        switch (keyCode) {
-            case KeyEvent.VK_W -> upPressed = false;
-            case KeyEvent.VK_A -> leftPressed = false;
-            case KeyEvent.VK_S -> downPressed = false;
-            case KeyEvent.VK_D -> rightPressed = false;
-            case KeyEvent.VK_SHIFT -> shiftPressed = false;
-        }
+        return Command.NONE;
     }
 }

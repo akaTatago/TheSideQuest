@@ -1,0 +1,33 @@
+import com.googlecode.lanterna.graphics.TextGraphics;
+
+public abstract class Element {
+    private Position position;
+    private Sprite sprite;
+
+    public Element() {
+        this.position = new Position(0, 0);
+    }
+
+    public Element(int x, int y) {
+        this.position = new Position(x, y);
+    }
+
+    public Position getPosition() {
+        return position;
+    }
+
+    public void setPosition(Position position) {
+        this.position = position;
+    }
+
+    public Sprite getSprite() {
+        return sprite;
+    }
+
+    public void setSprite(Sprite sprite) {
+        this.sprite = sprite;
+    }
+
+    public abstract void draw(TextGraphics graphics);
+}
+

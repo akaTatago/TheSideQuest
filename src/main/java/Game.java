@@ -19,8 +19,8 @@ public class Game implements Runnable{
             this.keyHandler = new KeyHandler();
             PlayerCharacter player = new PlayerCharacter(10, 10);
             this.player = new PlayerCharacter(10, 10);
-            this.room = new Room(40, 20);
-            TerminalSize terminalSize = new TerminalSize(40, 20);
+            this.room = new Room(180, 60);
+            TerminalSize terminalSize = new TerminalSize(180, 60);
             DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory()
                     .setInitialTerminalSize(terminalSize);
 
@@ -95,7 +95,7 @@ public class Game implements Runnable{
     }
 
     private void update(Command action) {
-        player.update(action);
+        player.update(action,room);
     }
 
     private void draw() {

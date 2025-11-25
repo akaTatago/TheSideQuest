@@ -30,20 +30,21 @@ public class PlayerCharacter extends Element {
     }
 
 
-    public void update(Command action){
-        if(action == Command.UP){
-            setPosition(moveUp());
-        }
-        else if(action == Command.DOWN){
-            setPosition(moveDown());
-        }
-        else if(action == Command.LEFT){
-            setPosition(moveLeft());
-        }
-        else if(action == Command.RIGHT){
-            setPosition(moveRight());
+    public void update(Command action, Room room) {
+        Position newPos = switch(action) {
+            case UP -> moveUp();
+            case DOWN -> moveDown();
+            case LEFT -> moveLeft();
+            case RIGHT -> moveRight();
+            default -> getPosition();
+        };
+
+        // só atualiza se não houver parede
+        if (room.isPositionFree(newPos.getX(), newPos.getY())) {
+            setPosition(newPos);
         }
     }
+
 
     public void draw(TextGraphics graphics) {
         graphics.setForegroundColor(getSprite().getColor());

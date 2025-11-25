@@ -16,6 +16,7 @@ public class PlayerCharacter extends Element {
     public Position moveUp() {
         return new Position(this.getPosition().getX(), this.getPosition().getY() - 1);
     }
+
     public Position moveDown() {
         return new Position(this.getPosition().getX(), this.getPosition().getY() + 1);
     }
@@ -27,6 +28,7 @@ public class PlayerCharacter extends Element {
     public Position moveRight() {
         return new Position(this.getPosition().getX() + 1, this.getPosition().getY());
     }
+
 
     public void update(Command action){
         if(action == Command.UP){
@@ -45,12 +47,14 @@ public class PlayerCharacter extends Element {
 
     public void draw(TextGraphics graphics) {
         graphics.setForegroundColor(getSprite().getColor());
+
         if(this.getSprite().isBold()){
             graphics.enableModifiers(SGR.BOLD);
         }
         if(this.getSprite().isItalic()){
             graphics.enableModifiers(SGR.ITALIC);
         }
+
         graphics.putString(new TerminalPosition(this.getPosition().getX(), this.getPosition().getY()), this.getSprite().getSymbol());
         graphics.clearModifiers();
     }

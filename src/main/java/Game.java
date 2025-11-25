@@ -36,13 +36,13 @@ public class Game implements Runnable{
         }
     }
 
-    private Command handleKey(KeyStroke key) {
+    private Command handleKey(KeyStroke key) throws IOException {
         if(key.getKeyType() == KeyType.Escape || key.getKeyType() == KeyType.EOF) {
             this.running = false;
             return Command.NONE;
         }
         else {
-            return keyHandler.handleKey(key);
+            return keyHandler.handleKey(key, screen);
         }
     }
 
@@ -66,7 +66,12 @@ public class Game implements Runnable{
             if (key != null) {
                 long currentTime = System.currentTimeMillis();
                 if (currentTime - lastMovementTime > movementCooldown) {
-                    Command action = handleKey(key);
+                    Command action = null;
+                    try {
+                        action = handleKey(key);
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
                     if (action != null) {
                         update(action);
                         lastMovementTime = currentTime;

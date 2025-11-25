@@ -1,3 +1,3 @@
 public enum Command {
-    UP, DOWN, LEFT, RIGHT, NONE
+    UP, DOWN, LEFT, RIGHT, NONE, CLOSE_GAME;
 }

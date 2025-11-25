@@ -36,16 +36,6 @@ public class Game implements Runnable{
         }
     }
 
-    private Command handleKey(KeyStroke key) {
-        if(key.getKeyType() == KeyType.Escape || key.getKeyType() == KeyType.EOF) {
-            this.running = false;
-            return Command.NONE;
-        }
-        else {
-            return keyHandler.handleKey(key);
-        }
-    }
-
     public void run() {
         int FPS = 60;
         long frameTime = 1000 / FPS;
@@ -66,8 +56,8 @@ public class Game implements Runnable{
             if (key != null) {
                 long currentTime = System.currentTimeMillis();
                 if (currentTime - lastMovementTime > movementCooldown) {
-                    Command action = handleKey(key);
-                    if (action != null) {
+                    Command action = keyHandler.handleKey(key);
+                    if (action != Command.NONE) {
                         update(action);
                         lastMovementTime = currentTime;
                     }
@@ -90,6 +80,11 @@ public class Game implements Runnable{
     }
 
     private void update(Command action) {
+        if(action == Command.CLOSE_GAME) {
+            running = false;
+            close();
+        }
+
         player.update(action);
     }
 

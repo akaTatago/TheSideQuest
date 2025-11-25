@@ -13,33 +13,18 @@ public class PlayerCharacter extends Element {
         this.setSprite(new Sprite());
     }
 
-    public Position moveUp() {
-        return new Position(this.getPosition().getX(), this.getPosition().getY() - 1);
-    }
-    public Position moveDown() {
-        return new Position(this.getPosition().getX(), this.getPosition().getY() + 1);
-    }
-
-    public Position moveLeft() {
-        return new Position(this.getPosition().getX() - 1, this.getPosition().getY());
-    }
-
-    public Position moveRight() {
-        return new Position(this.getPosition().getX() + 1, this.getPosition().getY());
-    }
-
     public void update(Command action){
         if(action == Command.UP){
-            setPosition(moveUp());
+            this.setPosition(new Position(this.getPosition().getX(), this.getPosition().getY() - 1));
         }
         else if(action == Command.DOWN){
-            setPosition(moveDown());
+            this.setPosition(new Position(this.getPosition().getX(), this.getPosition().getY() + 1));
         }
         else if(action == Command.LEFT){
-            setPosition(moveLeft());
+            this.setPosition(new Position(this.getPosition().getX() - 1, this.getPosition().getY()));
         }
         else if(action == Command.RIGHT){
-            setPosition(moveRight());
+            this.setPosition(new Position(this.getPosition().getX() + 1, this.getPosition().getY()));
         }
     }
 

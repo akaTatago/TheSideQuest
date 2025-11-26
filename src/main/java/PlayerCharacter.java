@@ -10,7 +10,7 @@ public class PlayerCharacter extends Element {
     public PlayerCharacter(int x, int y){
         Position pos = new Position(x,y);
         this.setPosition(pos);
-        this.setSprite(new Sprite());
+        this.setSprite(new Sprite("⦻","#FFFFFF"));
     }
 
     public Position moveUp() {

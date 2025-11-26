@@ -19,8 +19,8 @@ public class Game implements Runnable{
             this.keyHandler = new KeyHandler();
             PlayerCharacter player = new PlayerCharacter(10, 10);
             this.player = new PlayerCharacter(10, 10);
-            this.room = new Room(180, 60);
-            TerminalSize terminalSize = new TerminalSize(180, 60);
+            this.room = new Room(120, 32);
+            TerminalSize terminalSize = new TerminalSize(120, 40);
             DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory()
                     .setInitialTerminalSize(terminalSize);
 
@@ -51,7 +51,7 @@ public class Game implements Runnable{
         long frameTime = 1000 / FPS;
 
         long lastMovementTime = 0;
-        long movementCooldown = 100;
+        long movementCooldown = 10;
 
         while (running) {
             long startTime = System.currentTimeMillis();

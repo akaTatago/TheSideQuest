@@ -2,8 +2,7 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.TerminalSize;
-
-import java.io.IOException;
+import java.io.IOException;import com.googlecode.lanterna.TextColor;
 
 public class MenuScreen {
 
@@ -79,20 +78,50 @@ public class MenuScreen {
         int width = size.getColumns();
         int height = size.getRows();
 
-        // textos do menu
-        String title = "===== The Sidequest =====";
-        String startOption = (selected == Option.START) ? "> START <" : "  Start  ";
-        String exitOption  = (selected == Option.EXIT)  ? "> EXIT <"  : "  Exit  ";
+        // ASCII art do título
+        String[] titleArt = {
+                " ____   _   _   _____           _____   _____   ____    _____   _____   _   _   _____   _____   _____  ",
+                "|_   _| | | | | |  ___|         /  ___| |_   _| |  _ \\  |  ___| |  _  | | | | | |  ___| /  ___| |_   _| ",
+                "  | |   | |_| | | |__           \\ `--.    | |   | | \\ \\ | |__   | | | | | | | | | |__   \\ `--.    | |   ",
+                "  | |   |  _  | |  __|           `--. \\   | |   | | | | |  __|  | | | | | | | | |  __|   `--. \\   | |   ",
+                "  | |   | | | | | |___          /\\__/ /  _| |_  | |_/ / | |___  \\ \\/_/  | |_| | | |___  /\\__/ /   | |   ",
+                "  \\_/   \\_| |_/ \\____/          \\____/  |_____| |____/  \\____/   \\___/   \\___/  \\____/  \\____/    \\_/   "
+        };
 
-        // cálculo de posições centralizadas
-        int titleX = (width - title.length()) / 2;
+        // calcula posição vertical centralizada
+        int startY = height / 2 - titleArt.length - 1;
+        for (int i = 0; i < titleArt.length; i++) {
+            String line = titleArt[i];
+            int x = (width - line.length()) / 2; // centraliza horizontalmente
+            tg.setForegroundColor(TextColor.ANSI.GREEN); // título verde
+            tg.putString(x, startY + i, line);
+        }
+
+        // opções do menu
+        String startOption = "  Start  ";
+        String exitOption  = "  Exit  ";
+
+        int centerY = height / 2;
         int startX = (width - startOption.length()) / 2;
         int exitX  = (width - exitOption.length()) / 2;
-        int centerY = height / 2;
 
-        tg.putString(titleX, centerY - 4, title);
-        tg.putString(startX, centerY, startOption);
-        tg.putString(exitX, centerY + 2, exitOption);
+        // Start
+        if (selected == Option.START) {
+            tg.setForegroundColor(TextColor.ANSI.RED);
+            tg.putString(startX, centerY, "> START <");
+        } else {
+            tg.setForegroundColor(TextColor.ANSI.WHITE);
+            tg.putString(startX, centerY, startOption);
+        }
+
+        // Exit
+        if (selected == Option.EXIT) {
+            tg.setForegroundColor(TextColor.ANSI.RED);
+            tg.putString(exitX, centerY + 2, "> EXIT <");
+        } else {
+            tg.setForegroundColor(TextColor.ANSI.WHITE);
+            tg.putString(exitX, centerY + 2, exitOption);
+        }
 
         screen.refresh();
     }

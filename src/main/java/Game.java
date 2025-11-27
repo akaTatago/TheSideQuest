@@ -7,6 +7,7 @@ import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 import java.io.IOException;
 
+
 public class Game implements Runnable{
     private Screen screen;
     private Room room;
@@ -47,6 +48,22 @@ public class Game implements Runnable{
     }
 
     public void run() {
+        try {
+            screen.doResizeIfNecessary(); // opcional, garante que o terminal está atualizado
+            MenuScreen menu = new MenuScreen();
+            MenuScreen.Option opt = menu.show(screen);
+
+            if (opt == MenuScreen.Option.EXIT) {
+                running = false;
+                close();
+                return;
+            }
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        // continua com o loop do jogo
         int FPS = 60;
         long frameTime = 1000 / FPS;
 
@@ -87,12 +104,13 @@ public class Game implements Runnable{
             if (sleepTime > 0) {
                 try {
                     Thread.sleep(sleepTime);
-                } catch (InterruptedException e) {
-                }
+                } catch (InterruptedException e) {}
             }
         }
         this.close();
     }
+
+
 
     private void update(Command action) {
         player.update(action,room);

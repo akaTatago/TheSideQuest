@@ -1,7 +1,4 @@
 import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.terminal.swing.TerminalScrollController;
-
-import com.googlecode.lanterna.TextColor;
 
 public class Sprite {
     private String symbol;
@@ -26,6 +23,7 @@ public class Sprite {
         this.italic = false;
     }
 
+    // Getters
     public String getSymbol() {
         return symbol;
     }
@@ -34,11 +32,36 @@ public class Sprite {
         return color;
     }
 
+    public TextColor getBackgroundColor() {
+        return backgroundColor;
+    }
+
     public boolean isBold() {
         return bold;
     }
 
     public boolean isItalic() {
         return italic;
+    }
+
+    // Setters
+    public void setSymbol(String symbol) {
+        this.symbol = symbol;
+    }
+
+    public void setColor(TextColor color) {
+        this.color = color;
+    }
+
+    public void setBackgroundColor(TextColor backgroundColor) {
+        this.backgroundColor = backgroundColor;
+    }
+
+    public void setBold(boolean bold) {
+        this.bold = bold;
+    }
+
+    public void setItalic(boolean italic) {
+        this.italic = italic;
     }
 }

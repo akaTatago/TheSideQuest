@@ -15,17 +15,18 @@ public class Room {
         this.width = width;
         this.height = height;
         this.walls = createWalls();
-
     }
 
     private List<Wall> createWalls() {
         List<Wall> walls = new ArrayList<>();
 
+        // paredes horizontais (topo e fundo)
         for (int c = 0; c < width; c++) {
             walls.add(new Wall(c, 0));
             walls.add(new Wall(c, height - 1));
         }
 
+        // paredes verticais (laterais)
         for (int r = 1; r < height - 1; r++) {
             walls.add(new Wall(0, r));
             walls.add(new Wall(width - 1, r));
@@ -43,8 +44,6 @@ public class Room {
         return true; // espaço livre
     }
 
-
-
     public int getWidth() {
         return width;
     }
@@ -53,12 +52,18 @@ public class Room {
         return height;
     }
 
+    public List<Wall> getWalls() {
+        return walls;
+    }
+
     public void draw(TextGraphics graphics) {
+        // fundo branco
         graphics.setBackgroundColor(TextColor.Factory.fromString("#FFFFFF"));
         graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(width, height), ' ');
 
-
-        for (Wall wall : walls)
+        // desenha todas as paredes
+        for (Wall wall : walls) {
             wall.draw(graphics);
+        }
     }
 }

@@ -1,3 +1,5 @@
+package elements;
+
 import com.googlecode.lanterna.TextColor;
 
 public class Sprite {

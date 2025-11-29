@@ -1,4 +1,4 @@
-package elements;
+package model.elements;
 
 import World.Room;
 import model.Command;
@@ -45,21 +45,6 @@ public class PlayerCharacter extends Element {
         if (room.isPositionFree(newPos.getX(), newPos.getY())) {
             setPosition(newPos);
         }
-    }
-
-
-    public void draw(TextGraphics graphics) {
-        graphics.setForegroundColor(getSprite().getColor());
-
-        if(this.getSprite().isBold()){
-            graphics.enableModifiers(SGR.BOLD);
-        }
-        if(this.getSprite().isItalic()){
-            graphics.enableModifiers(SGR.ITALIC);
-        }
-
-        graphics.putString(new TerminalPosition(this.getPosition().getX(), this.getPosition().getY()), this.getSprite().getSymbol());
-        graphics.clearModifiers();
     }
 }
 

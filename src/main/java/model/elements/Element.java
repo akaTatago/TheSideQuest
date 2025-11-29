@@ -1,9 +1,9 @@
-package elements;
+package model.elements;
 
 import model.Position;
 import com.googlecode.lanterna.graphics.TextGraphics;
 
-public abstract class Element {
+public class Element {
     private Position position;
     private Sprite sprite;
 
@@ -35,7 +35,5 @@ public abstract class Element {
     public void setSprite(Sprite sprite) {
         this.sprite = sprite;
     }
-
-    public abstract void draw(TextGraphics graphics);
 }
 

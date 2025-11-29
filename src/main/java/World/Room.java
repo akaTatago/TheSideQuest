@@ -4,7 +4,8 @@ import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import elements.obstacles.Wall;
+import model.elements.obstacles.Wall;
+import viewer.elements.obstacles.WallViewer;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -64,9 +65,11 @@ public class Room {
         graphics.setBackgroundColor(TextColor.Factory.fromString("#FFFFFF"));
         graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(width, height), ' ');
 
+        WallViewer wallViewer = new WallViewer();
+
         // desenha todas as paredes
         for (Wall wall : walls) {
-            wall.draw(graphics);
+            wallViewer.draw(wall, graphics);
         }
     }
 }

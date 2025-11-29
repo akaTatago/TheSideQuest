@@ -1,6 +1,6 @@
-package quests;
+package model.quests;
 
-import elements.Enemy;
+import model.elements.Enemy;
 
 public class HuntQuest extends Quest {
     private Enemy enemy; // fixme should it be (just) its name instead?

@@ -1,8 +1,7 @@
-package elements;
+package model.elements;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
 import model.Position;
-import quests.Quest;
 
 public class Enemy extends Element {
     private String name;
@@ -17,9 +16,4 @@ public class Enemy extends Element {
     public String getName() { return name; }
 
     public void setName(String name) { this.name = name; }
-
-    @Override
-    public void draw(TextGraphics graphics) {
-
-    }
 }

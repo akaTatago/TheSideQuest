@@ -1,4 +1,4 @@
-package quests;
+package model.quests;
 
 public class Quest {
     private String description;

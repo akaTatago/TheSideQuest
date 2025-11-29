@@ -1,10 +1,10 @@
-package elements;
+package model.elements;
 
 import model.Position;
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import quests.Quest;
+import model.quests.Quest;
 
 public class NPC extends Element {
     private String name;
@@ -32,20 +32,6 @@ public class NPC extends Element {
     public Quest getQuest() { return quest; }
 
     public void setQuest(Quest quest) { this.quest = quest; }
-
-    public void draw(TextGraphics graphics) { // fixme copied from player just to 'test'
-        graphics.setForegroundColor(getSprite().getColor());
-
-        if(this.getSprite().isBold()){
-            graphics.enableModifiers(SGR.BOLD);
-        }
-        if(this.getSprite().isItalic()){
-            graphics.enableModifiers(SGR.ITALIC);
-        }
-
-        graphics.putString(new TerminalPosition(this.getPosition().getX(), this.getPosition().getY()), this.getSprite().getSymbol());
-        graphics.clearModifiers();
-    }
 }
 
 

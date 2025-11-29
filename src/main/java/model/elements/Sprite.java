@@ -1,4 +1,4 @@
-package elements;
+package model.elements;
 
 import com.googlecode.lanterna.TextColor;
 

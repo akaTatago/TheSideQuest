@@ -1,8 +1,11 @@
-package viewer;
+package viewer.world;
 
+import com.googlecode.lanterna.TerminalPosition;
+import com.googlecode.lanterna.TerminalSize;
+import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import model.elements.obstacles.Wall;
-import World.Room;
+import model.World.Room;
 import viewer.elements.obstacles.WallViewer;
 
 public class RoomViewer {
@@ -13,15 +16,13 @@ public class RoomViewer {
     }
 
     public void draw(TextGraphics graphics) {
-        // fundo
-        graphics.fillRectangle(
-                new com.googlecode.lanterna.TerminalPosition(0, 0),
-                new com.googlecode.lanterna.TerminalSize(room.getWidth(), room.getHeight()),
-                ' '
-        );
+        // fundo branco
+        graphics.setBackgroundColor(TextColor.Factory.fromString("#FFFFFF"));
+        graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(room.getWidth(), room.getHeight()), ' ');
 
         WallViewer wallViewer = new WallViewer();
 
+        // desenha todas as paredes
         for (Wall wall : room.getWalls()) {
             wallViewer.draw(wall, graphics);
         }

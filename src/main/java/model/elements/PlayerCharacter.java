@@ -1,11 +1,8 @@
 package model.elements;
 
-import World.Room;
+import model.World.Room;
 import model.Command;
 import model.Position;
-import com.googlecode.lanterna.SGR;
-import com.googlecode.lanterna.TerminalPosition;
-import com.googlecode.lanterna.graphics.TextGraphics;
 
 
 public class PlayerCharacter extends Element {

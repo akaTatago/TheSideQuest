@@ -1,4 +1,4 @@
-package model.World;
+package model.world;
 
 import model.elements.obstacles.Wall;
 

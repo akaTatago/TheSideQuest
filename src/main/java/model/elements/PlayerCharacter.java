@@ -1,6 +1,6 @@
 package model.elements;
 
-import model.World.Room;
+import model.world.Room;
 import model.Command;
 import model.Position;
 

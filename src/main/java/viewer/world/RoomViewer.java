@@ -5,7 +5,7 @@ import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import model.elements.obstacles.Wall;
-import model.World.Room;
+import model.world.Room;
 import viewer.elements.obstacles.WallViewer;
 
 public class RoomViewer {

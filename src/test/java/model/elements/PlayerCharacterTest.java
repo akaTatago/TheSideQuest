@@ -1,6 +1,7 @@
 package model.elements;
 
-import model.World.Room;
+import com.googlecode.lanterna.TextColor;
+import model.world.Room;
 import model.Command;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -19,6 +20,15 @@ public class PlayerCharacterTest {
         player = new PlayerCharacter(10, 10);
         room = mock(Room.class);
 //        graphics = mock(TextGraphics.class);
+    }
+
+    @Test
+    void testSprite() {
+        assertEquals("⦻", player.getSprite().getSymbol());
+        TextColor.RGB color = (TextColor.RGB) player.getSprite().getColor();
+        assertEquals(255, color.getRed());
+        assertEquals(255, color.getGreen());
+        assertEquals(255, color.getBlue());
     }
 
     @Test

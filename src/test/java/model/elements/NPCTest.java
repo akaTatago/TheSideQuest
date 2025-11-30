@@ -1,5 +1,7 @@
 package model.elements;
 
+import com.googlecode.lanterna.TextColor;
+import model.Position;
 import model.quests.Quest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -11,7 +13,35 @@ public class NPCTest {
 
     @BeforeEach
     void setup() {
-        npc = new NPC(10, 10, "Robin");
+        npc = new NPC(10, 11, "Robin");
+    }
+
+    @Test
+    void testConstructorNOquest() {
+        assertEquals(new Position(10, 11), npc.getPosition());
+        assertEquals("Robin", npc.getName());
+
+        assertEquals("N", npc.getSprite().getSymbol());
+        TextColor.RGB color = (TextColor.RGB) npc.getSprite().getColor();
+        assertEquals(0, color.getRed());
+        assertEquals(255, color.getGreen());
+        assertEquals(0, color.getBlue());
+    }
+
+    @Test
+    void testConstructorWITHquest() {
+        Quest quest = new Quest("Help Batman", 1, 0);
+        npc = new NPC(10, 11, "Robin", quest);
+
+        assertEquals(new Position(10, 11), npc.getPosition());
+        assertEquals("Robin", npc.getName());
+        assertEquals(quest, npc.getQuest());
+
+        assertEquals("N", npc.getSprite().getSymbol());
+        TextColor.RGB color = (TextColor.RGB) npc.getSprite().getColor();
+        assertEquals(0, color.getRed());
+        assertEquals(255, color.getGreen());
+        assertEquals(15, color.getBlue());
     }
 
     @Test
@@ -25,13 +55,6 @@ public class NPCTest {
     void testGetAndSetQuest() {
         Quest quest = new Quest("Defeat JOKER", 0, 0);
         npc.setQuest(quest);
-        assertEquals(quest, npc.getQuest());
-    }
-
-    @Test
-    void testOtherContructer() {
-        Quest quest = new Quest("Defeat JOKER", 0, 0);
-        npc = new NPC(10, 10, "Robin", quest);
         assertEquals(quest, npc.getQuest());
     }
 

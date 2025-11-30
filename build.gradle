@@ -1,6 +1,7 @@
 plugins {
     id 'java'
     id 'application'
+    id 'info.solidsoft.pitest' version '1.15.0'
 }
 
 group = 'com.tatago.thesidequest'
@@ -24,4 +25,10 @@ test {
 
 application {
     mainClass.set("Main")
+}
+
+pitest {
+    targetClasses = ['model.*', 'states.*', 'viewer.*']
+    targetTests = ['model.*', 'states.*', 'viewer.*']
+    junit5PluginVersion = '1.2.1'
 }

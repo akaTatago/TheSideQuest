@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 public class GUITest {
@@ -20,6 +20,17 @@ public class GUITest {
     void setup() {
         screen = mock(Screen.class);
         gui = new GUI(screen);
+    }
+
+    // Test main constructor
+    @Test
+    void testConstructor() {
+        assertDoesNotThrow(() -> {
+            GUI realGui = new GUI();
+            assertNotNull(realGui.getScreen());
+
+            realGui.close();
+        });
     }
 
     // Test arrow keys
@@ -88,10 +99,42 @@ public class GUITest {
     }
     // end of CLOSE_GAME keys tests
 
-    // Test a character with no associated command, e.g. "x"
+    // Test a character with no associated command
     @Test
     void testOtherCharacterReturnsNone() throws IOException {
         when(screen.pollInput()).thenReturn( new KeyStroke('x', false, false, false) );
         assertEquals(Command.NONE, gui.getNextCommand());
     }
+
+    @Test
+    void testNullKeyReturnsNone() throws IOException {
+        when(screen.pollInput()).thenReturn(null);
+        assertEquals(Command.NONE, gui.getNextCommand());
+    }
+    // end
+
+    // Test screen methods
+    @Test
+    void testClearCallsScreenClear() {
+        gui.clear();
+        verify(screen).clear();
+    }
+
+    @Test
+    void testRefreshCallsScreenRefresh() throws IOException {
+        gui.refresh();
+        verify(screen).refresh();
+    }
+
+    @Test
+    void testCloseCallsScreenClose() throws IOException {
+        gui.close();
+        verify(screen).close();
+    }
+
+    @Test
+    void testGetScreenReturnsInjectedScreen() {
+        assertEquals(screen, gui.getScreen());
+    }
+    //end
 }

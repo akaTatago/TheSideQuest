@@ -12,7 +12,7 @@ More details about the features, design patterbs and UMLs can be found in th [do
 ## Screenshots
 - Title Menu
 <p align="center" justify="center">
-  <img src="images/TitleMenu.png"/>
+  <img src="docs/images/TitleMenu.png"/>
 </p>
 <p align="center">
   <b><i>Fig 1. Title Menu</i></b>

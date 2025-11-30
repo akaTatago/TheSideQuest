@@ -96,7 +96,7 @@ The loop is implemented in the Game class, inside the run() method. It uses Thre
 - Consistency: The game now runs at the same speed on any computer.
 - Autonomy: The game elements keep being updated even when there’s no user input.
 
-### Future Design
+## Future Design
 By the end of this project we expect to have a game structure similar to this:
 <p align="center" justify="center">
   <img src="images/Future.png"/>

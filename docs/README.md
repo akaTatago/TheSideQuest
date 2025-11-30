@@ -42,10 +42,10 @@ The following diagram illustrates how the MVC pattern is structured in our Title
 </p>
 
 The classes can be found in the following files:
-- [Model Interface](src/main/java/model/Model.java)
-- [Viewer Abstract Class](src/main/java/viewer/Viewer.java)
-- [TitleMenu (Model + Controller)](src/main/java/model/TitleMenu.java) - Contains the data (buttons).
-- [TitleMenuViewer (View)](src/main/java/viewer/TitleMenuViewer.java) - Knows how to draw the menu.
+- [Model Interface](../src/main/java/model/Model.java)
+- [Viewer Abstract Class](../src/main/java/viewer/Viewer.java)
+- [TitleMenu (Model + Controller)](../src/main/java/model/TitleMenu.java) - Contains the data (buttons).
+- [TitleMenuViewer (View)](../src/main/java/viewer/TitleMenuViewer.java) - Knows how to draw the menu.
 
 #### Consequences
 - Testability: The game logic can be tested independently of the user interface.
@@ -70,9 +70,9 @@ The following diagram illustrates how our implementation of the State pattern is
 </p>
 
 The classes can be found in the following files:
-- [Game](src/main/java/model/Game.java)
-- [State Abstract Class](src/main/java/states/State.java)
-- [TitleMenuState](src/main/java/states/TitleMenuState.java)
+- [Game](../src/main/java/model/Game.java)
+- [State Abstract Class](../src/main/java/states/State.java)
+- [TitleMenuState](../src/main/java/states/TitleMenuState.java)
 
 #### Consequences
 - Organization: Logic specific to one state (like menu navigation) is contained within its own class.

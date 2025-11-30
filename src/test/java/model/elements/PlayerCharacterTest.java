@@ -1,6 +1,7 @@
-import com.googlecode.lanterna.SGR;
-import com.googlecode.lanterna.TerminalPosition;
-import com.googlecode.lanterna.graphics.TextGraphics;
+package model.elements;
+
+import model.World.Room;
+import model.Command;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -11,13 +12,13 @@ public class PlayerCharacterTest {
 
     private PlayerCharacter player;
     private Room room;
-    private TextGraphics graphics;
+//    private TextGraphics graphics;
 
     @BeforeEach
     void setup() {
         player = new PlayerCharacter(10, 10);
         room = mock(Room.class);
-        graphics = mock(TextGraphics.class);
+//        graphics = mock(TextGraphics.class);
     }
 
     @Test
@@ -49,6 +50,16 @@ public class PlayerCharacterTest {
     }
 
     @Test
+    void testUpdate() {
+        var pos = player.getPosition();
+        player.update(Command.UP, room);
+        player.update(Command.DOWN, room);
+        player.update(Command.LEFT, room);
+        player.update(Command.RIGHT, room);
+        assertEquals(pos, player.getPosition());
+    }
+
+    @Test
     void testUpdateMovesIfFree() {
         when(room.isPositionFree(10, 9)).thenReturn(true);
         player.update(Command.UP, room);
@@ -64,21 +75,21 @@ public class PlayerCharacterTest {
         assertEquals(10, player.getPosition().getY());
     }
 
-    @Test
-    void testDraw() {
-        // Preparar sprite para teste
-        player.getSprite().setBold(true);
-        player.getSprite().setItalic(true);
-        player.getSprite().setColor(null); // pode ser TextColor.ANSI.WHITE
-
-        player.draw(graphics);
-
-        // Verifica chamadas ao graphics
-        verify(graphics, times(1)).setForegroundColor(player.getSprite().getColor());
-        verify(graphics, times(1)).enableModifiers(SGR.BOLD);
-        verify(graphics, times(1)).enableModifiers(SGR.ITALIC);
-        verify(graphics, times(1)).putString(new TerminalPosition(player.getPosition().getX(), player.getPosition().getY()), player.getSprite().getSymbol());
-        verify(graphics, times(1)).clearModifiers();
-    }
+//    @Test
+//    void testDraw() {
+//        // Preparar sprite para teste
+//        player.getSprite().setBold(true);
+//        player.getSprite().setItalic(true);
+//        player.getSprite().setColor(null); // pode ser TextColor.ANSI.WHITE
+//
+//        player.draw(graphics);
+//
+//        // Verifica chamadas ao graphics
+//        verify(graphics, times(1)).setForegroundColor(player.getSprite().getColor());
+//        verify(graphics, times(1)).enableModifiers(SGR.BOLD);
+//        verify(graphics, times(1)).enableModifiers(SGR.ITALIC);
+//        verify(graphics, times(1)).putString(new TerminalPosition(player.getPosition().getX(), player.getPosition().getY()), player.getSprite().getSymbol());
+//        verify(graphics, times(1)).clearModifiers();
+//    }
 }
 

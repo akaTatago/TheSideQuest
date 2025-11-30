@@ -1,4 +1,5 @@
 import com.googlecode.lanterna.TextColor;
+import model.elements.Sprite;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

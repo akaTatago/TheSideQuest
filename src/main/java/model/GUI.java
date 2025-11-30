@@ -38,6 +38,11 @@ public class GUI {
         }
     }
 
+    // Constructor for tests and tests only!
+    public GUI(Screen screen) {
+        this.screen = screen;
+    }
+
     public Command getNextCommand() throws IOException {
         KeyStroke key = screen.pollInput();
         if (key == null) return Command.NONE;

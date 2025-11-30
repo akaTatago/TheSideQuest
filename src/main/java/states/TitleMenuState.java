@@ -1,6 +1,5 @@
 package states;
 
-import model.Menu;
 import model.TitleMenu;
 import viewer.TitleMenuViewer;
 import viewer.Viewer;

@@ -16,7 +16,9 @@ public class GUI {
     int height;
 
     public GUI() {
-        TerminalSize terminalSize = new TerminalSize(120, 40);
+        this.width = 120;
+        this.height = 40;
+        TerminalSize terminalSize = new TerminalSize(this.width, this.height);
         DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory()
                 .setInitialTerminalSize(terminalSize);
 
@@ -51,6 +53,7 @@ public class GUI {
         if (key.getKeyType() == KeyType.ArrowDown) return Command.DOWN;
         if (key.getKeyType() == KeyType.ArrowLeft) return Command.LEFT;
         if (key.getKeyType() == KeyType.ArrowRight) return Command.RIGHT;
+        if (key.getKeyType() == KeyType.Enter) return Command.SELECT;
         if (key.getKeyType() == KeyType.EOF) return Command.CLOSE_GAME;
 
         if (key.getKeyType() == KeyType.Character && key.getCharacter() != null) {
@@ -59,6 +62,7 @@ public class GUI {
             if (c == 's') return Command.DOWN;
             if (c == 'a') return Command.LEFT;
             if (c == 'd') return Command.RIGHT;
+            if (c == 'z') return Command.SELECT;
 
             if (c == 'q') {
                 return Command.CLOSE_GAME;
@@ -81,5 +85,13 @@ public class GUI {
 
     public Screen getScreen() {
         return screen;
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
     }
 }

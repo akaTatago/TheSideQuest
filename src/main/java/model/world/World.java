@@ -1,0 +1,56 @@
+package model.world;
+
+import model.elements.PlayerCharacter;
+
+public class World {
+    private Room[][] rooms;
+    private int width;
+    private int height;
+    private int roomWidth;
+    private int roomHeight;
+    private int currentRoomX;
+    private int currentRoomY;
+    private PlayerCharacter player;
+
+    public World(int width, int height, int roomWidth, int roomHeight) {
+        this.width = width;
+        this.height = height;
+        this.roomWidth = roomWidth;
+        this.roomHeight = roomHeight;
+
+        this.rooms = new Room[width][height];
+
+        this.player = new PlayerCharacter(roomWidth / 2, roomHeight / 2);
+
+        generateRooms();
+
+        this.currentRoomX = 0;
+        this.currentRoomY = 0;
+    }
+
+    private void generateRooms() {
+        for (int x = 0; x < width; x++) {
+            for (int y = 0; y < height; y++) {
+                rooms[x][y] = new Room(roomWidth, roomHeight);
+            }
+        }
+    }
+
+    public Room getCurrentRoom() {
+        return rooms[currentRoomX][currentRoomY];
+    }
+
+    public void changeRoom(int dx, int dy) {
+        int newX = currentRoomX + dx;
+        int newY = currentRoomY + dy;
+
+        if (newX >= 0 && newX < width && newY >= 0 && newY < height) {
+            currentRoomX = newX;
+            currentRoomY = newY;
+        }
+    }
+
+    public PlayerCharacter getPlayer() {
+        return player;
+    }
+}

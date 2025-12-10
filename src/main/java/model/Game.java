@@ -47,4 +47,8 @@ public class Game implements Runnable{
     public void setState(State state) {
         this.state = state;
     }
+
+    public GUI getGui() {
+        return gui;
+    }
 }

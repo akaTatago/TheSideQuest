@@ -3,6 +3,8 @@ package controller;
 import model.Command;
 import model.Game;
 import model.TitleMenu;
+import states.PlayingState;
+import model.world.World;
 
 public class TitleMenuController extends Controller<TitleMenu>{
     public TitleMenuController(TitleMenu model) {
@@ -19,6 +21,19 @@ public class TitleMenuController extends Controller<TitleMenu>{
 
         if(command == Command.CLOSE_GAME) {
             game.setState(null);
+        }
+
+
+        if (command == Command.SELECT) {
+            int windowWidth = game.getGui().getWidth();
+            int windowHeight = game.getGui().getHeight();
+
+             if (getModel().getSelectedButton().getName().equals("  Start  ")) {
+                 game.setState(new PlayingState(new World(3, 3, windowWidth, windowHeight)));
+             }
+             if (getModel().getSelectedButton().getName().equals("  Exit  ")) {
+                 game.setState(null);
+             }
         }
     }
 }

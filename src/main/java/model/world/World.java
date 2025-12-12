@@ -1,6 +1,7 @@
 package model.world;
 
 import model.elements.PlayerCharacter;
+import model.elements.SwordAttack;
 
 public class World {
     private Room[][] rooms;
@@ -11,6 +12,7 @@ public class World {
     private int currentRoomX;
     private int currentRoomY;
     private PlayerCharacter player;
+    private SwordAttack currentAttack;
 
     public World(int width, int height, int roomWidth, int roomHeight) {
         this.width = width;
@@ -21,6 +23,7 @@ public class World {
         this.rooms = new Room[width][height];
 
         this.player = new PlayerCharacter(roomWidth / 2, roomHeight / 2);
+        this.currentAttack = null;
 
         generateRooms();
 
@@ -52,5 +55,13 @@ public class World {
 
     public PlayerCharacter getPlayer() {
         return player;
+    }
+
+    public SwordAttack getCurrentAttack() {
+        return currentAttack;
+    }
+
+    public void setAttack(SwordAttack attack) {
+        this.currentAttack = attack;
     }
 }

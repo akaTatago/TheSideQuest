@@ -3,7 +3,7 @@ package model.elements;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import model.Position;
 
-public class Enemy extends Element {
+public class Enemy extends Entity {
     private String name;
 
     public Enemy(int x, int y, String name) {

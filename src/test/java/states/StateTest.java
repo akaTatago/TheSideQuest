@@ -1,6 +1,7 @@
 package states;
 
 import model.*;
+import model.enums.Command;
 import org.junit.jupiter.api.Test;
 import viewer.Viewer;
 

@@ -2,7 +2,7 @@ package model.elements;
 
 import com.googlecode.lanterna.TextColor;
 import model.world.Room;
-import model.Command;
+import model.enums.Command;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

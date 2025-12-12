@@ -1,9 +1,11 @@
 package viewer.world;
 
 import model.GUI;
+import model.elements.SwordAttack;
 import model.world.World;
 import viewer.Viewer;
 import viewer.elements.PlayerCharacterViewer;
+import viewer.elements.SwordAttackViewer;
 import viewer.world.RoomViewer;
 
 public class WorldViewer extends Viewer<World> {
@@ -20,5 +22,11 @@ public class WorldViewer extends Viewer<World> {
 
         PlayerCharacterViewer playerViewer = new PlayerCharacterViewer();
         playerViewer.draw(getModel().getPlayer(), graphics);
+
+        SwordAttack attack = getModel().getCurrentAttack();
+        if (attack != null) {
+            SwordAttackViewer attackViewer = new SwordAttackViewer();
+            attackViewer.draw(attack, getModel().getPlayer(), graphics);
+        }
     }
 }

@@ -1,10 +1,9 @@
 package controller;
 
-import controller.PlayerCharacterController;
-import model.Command;
+import model.elements.SwordAttack;
+import model.enums.Command;
 import model.Game;
 import model.Position;
-import model.elements.PlayerCharacter;
 import model.world.World;
 
 public class WorldController extends Controller<World> {
@@ -23,6 +22,16 @@ public class WorldController extends Controller<World> {
         }
 
         playerController.update(game, command);
+
+        // Gerir o tempo de vida do ataque
+        SwordAttack attack = getModel().getCurrentAttack();
+        if (attack != null) {
+            attack.decreaseDuration();
+            if (!attack.isActive()) {
+                getModel().setAttack(null);
+            }
+        }
+
         checkRoomTransition();
     }
 

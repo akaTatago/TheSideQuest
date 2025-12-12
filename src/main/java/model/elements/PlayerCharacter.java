@@ -1,14 +1,30 @@
 package model.elements;
 
-import model.world.Room;
-import model.Command;
-import model.Position;
-
-public class PlayerCharacter extends Element {
+public class PlayerCharacter extends Entity {
+    private int attackCooldown;
 
     public PlayerCharacter(int x, int y) {
         super(x, y);
         this.setSprite(new Sprite("#","#000000"));
+        this.attackCooldown = 0;
+    }
+
+    public int getAttackCooldown() {
+        return attackCooldown;
+    }
+
+    public void setAttackCooldown(int attackCooldown) {
+        this.attackCooldown = attackCooldown;
+    }
+
+    public void decreaseCooldown() {
+        if (attackCooldown > 0) {
+            attackCooldown--;
+        }
+    }
+
+    public boolean canAttack() {
+        return attackCooldown == 0;
     }
 }
 

@@ -13,7 +13,7 @@ public class Room {
     public Room(int width, int height) {
         this.width = width;
         this.height = height;
-        this.walls = createWalls();
+        this.walls = createWalls(); // default walls (all around)
     }
 
     private List<Wall> createWalls() {
@@ -54,4 +54,6 @@ public class Room {
     public List<Wall> getWalls() {
         return walls;
     }
+
+    public void setWalls(List<Wall> walls) { this.walls = walls; }
 }

@@ -2,6 +2,8 @@ package model.world;
 
 import model.elements.PlayerCharacter;
 
+import java.io.IOException;
+
 public class World {
     private Room[][] rooms;
     private int width;
@@ -22,18 +24,26 @@ public class World {
 
         this.player = new PlayerCharacter(roomWidth / 2, roomHeight / 2);
 
-        generateRooms();
+        try {
+            generateRooms();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
         this.currentRoomX = 0;
         this.currentRoomY = 0;
     }
 
-    private void generateRooms() {
+    private void generateRooms() throws IOException {
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
-                rooms[x][y] = new Room(roomWidth, roomHeight);
+                rooms[x][y] = new Room(roomWidth, roomHeight); //fill with default rooms
             }
         }
+
+        RoomParser roomParser = new RoomParser("/Rooms/rooms.txt", rooms, roomWidth, roomHeight);
+        roomParser.parseRooms();
+        this.rooms = roomParser.getRooms();
     }
 
     public Room getCurrentRoom() {
@@ -48,6 +58,8 @@ public class World {
             currentRoomX = newX;
             currentRoomY = newY;
         }
+
+        System.out.println( rooms[currentRoomX][currentRoomY].getWalls() );
     }
 
     public PlayerCharacter getPlayer() {

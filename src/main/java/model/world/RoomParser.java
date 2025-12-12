@@ -1,0 +1,101 @@
+package model.world;
+
+import model.elements.obstacles.Wall;
+
+import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+public class RoomParser {
+    private BufferedReader bufferedReader;
+    private Room[][] rooms;
+    private int roomWidth;
+    private int roomHeight;
+    private enum states {READY, POS, EXTRA, DESIGN};
+
+    public RoomParser(String fileName, Room[][] rooms, int roomWidth, int roomHeight) throws IOException {
+        InputStream inputStream = getClass().getResourceAsStream(fileName);
+        bufferedReader = new BufferedReader(new InputStreamReader(Objects.requireNonNull(inputStream)));
+        this.rooms = rooms;
+        this.roomWidth = roomWidth;
+        this.roomHeight = roomHeight;
+    }
+
+    public void parseRooms() throws IOException {
+        String line;
+        int x = -1, y = -1;
+        int roomY = 0;
+        states state = states.READY;
+        Room room = null;
+        List<Wall> walls = null;
+
+        while( (line = bufferedReader.readLine()) != null)
+        {
+            if (line.contains("new room")) { // Prepare to read the room's position
+                if (state != states.READY) throw new RuntimeException();
+                room = new Room(roomWidth, roomHeight);
+                walls = new ArrayList<>();
+                roomY = 0;
+
+                state = states.POS;
+                continue;
+            }
+            if (line.contains("end room")) { // Nothing more to read; Prepare for next room (if next room exists)
+                if (room == null || x == -1 || y == -1 || state != states.DESIGN) throw new RuntimeException();
+
+                room.setWalls(walls);
+
+                rooms[x][y] = room;
+
+                room = null;
+                walls = null;
+
+                state = states.READY;
+                continue;
+            }
+
+            if (line.contains("end extra")) {
+                state = states.DESIGN;
+                continue;
+            } else if (line.contains("extra")) {
+                if (state != states.EXTRA) throw new RuntimeException();
+                state = states.EXTRA;
+                continue;
+            }
+
+            if (line.contains("design") && (state == states.EXTRA || state == states.DESIGN)) {
+                state = states.DESIGN;
+                continue;
+            }
+
+            if (state == states.POS) { // Read the room's position and prepare to read its contents
+                String[] StrXY = line.split(",");
+                x = Integer.parseInt(StrXY[0]);
+                y = Integer.parseInt(StrXY[1]);
+                state = states.EXTRA;
+                continue;
+            }
+
+            if (state == states.EXTRA) {
+                // use extras to store information such as NPC and ENEMY data, for example
+                // the data can be stored in the order that the chars appear (left->right; top->bottom)
+                // any number of lines can be used
+            }
+
+            if (state == states.DESIGN) { // "Build" the room
+                for(int i = 0; i < line.length(); i++) {
+                    char c = line.charAt(i);
+                    if (c == '#') {
+                        walls.add(new Wall(i, roomY));
+                    }
+                }
+                roomY++;
+            }
+        }
+    }
+
+    public Room[][] getRooms() {
+        return rooms;
+    }
+}

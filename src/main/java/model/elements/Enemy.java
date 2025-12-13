@@ -1,19 +1,17 @@
 package model.elements;
-
-import com.googlecode.lanterna.graphics.TextGraphics;
-import model.Position;
+import model.strategies.MoveStrategy;
 
 public class Enemy extends Entity {
-    private String name;
+    private int damage;
+    private MoveStrategy moveStrategy;
 
-    public Enemy(int x, int y, String name) {
-        Position pos = new Position(x,y);
-        this.setPosition(pos);
-        this.setSprite(new Sprite("E","#FF0000"));
-        this.name = name;
+    public Enemy(int x, int y, int health, int damage, MoveStrategy moveStrategy) {
+        super(x, y, health);
+        this.damage = damage;
+        this.moveStrategy = moveStrategy;
     }
 
-    public String getName() { return name; }
-
-    public void setName(String name) { this.name = name; }
+    public int getDamage() { return damage; }
+    public MoveStrategy getMoveStrategy() { return moveStrategy; }
+    public int getHealth() { return health;}
 }

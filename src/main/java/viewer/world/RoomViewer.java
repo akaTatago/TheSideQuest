@@ -4,8 +4,10 @@ import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
+import model.elements.Enemy;
 import model.elements.obstacles.Wall;
 import model.world.Room;
+import viewer.elements.EnemyViewer;
 import viewer.elements.obstacles.WallViewer;
 
 public class RoomViewer {
@@ -25,6 +27,11 @@ public class RoomViewer {
         // desenha todas as paredes
         for (Wall wall : room.getWalls()) {
             wallViewer.draw(wall, graphics);
+        }
+
+        EnemyViewer enemyViewer = new EnemyViewer();
+        for (Enemy enemy : room.getEnemies()) {
+            enemyViewer.draw(enemy, graphics);
         }
     }
 }

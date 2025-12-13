@@ -4,7 +4,7 @@ public class PlayerCharacter extends Entity {
     private int attackCooldown;
 
     public PlayerCharacter(int x, int y) {
-        super(x, y);
+        super(x, y, 5);
         this.setSprite(new Sprite("#","#000000"));
         this.attackCooldown = 0;
     }

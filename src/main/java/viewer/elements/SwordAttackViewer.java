@@ -16,7 +16,7 @@ public class SwordAttackViewer {
         int dx = attack.getPosition().getX() - player.getPosition().getX();
         int dy = attack.getPosition().getY() - player.getPosition().getY();
 
-        String symbol = "*";
+        String symbol="";
         if (dx != 0) symbol = "-"; // Horizontal
         if (dy != 0) symbol = "|"; // Vertical
 

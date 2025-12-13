@@ -1,5 +1,6 @@
 package viewer;
 
+import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.screen.Screen;
@@ -43,17 +44,26 @@ public class TitleMenuViewer extends Viewer<TitleMenu>{
         int startX = (width - getModel().getOptions().get(0).getName().length()) / 2;
 
         int sep = 0;
-        for(OptionButton b : getModel().getOptions()){
+        for (OptionButton b : getModel().getOptions()) {
             int xPos = (width - b.getName().length()) / 2;
 
-            if(b == getModel().getSelectedButton()){
-                tg.setForegroundColor(b.getSelectedColor());
+            if (b == getModel().getSelectedButton()) {
+                tg.setForegroundColor(TextColor.ANSI.RED);
+                tg.enableModifiers(SGR.BOLD);
+
+                String decorated = ">" + b.getName() + "<";
+                int xDecorated = (width - decorated.length()) / 2;
+
+                tg.putString(xDecorated, centerY + sep, decorated);
+
+                tg.disableModifiers(SGR.BOLD);
             }
-            else{
+            else {
                 tg.setForegroundColor(b.getColor());
+                tg.putString(xPos, centerY + sep, b.getName());
             }
-            tg.putString(startX, centerY+sep, b.getName());
-            sep +=2;
+            sep += 2;
         }
+
     }
 }

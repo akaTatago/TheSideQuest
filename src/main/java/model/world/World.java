@@ -1,6 +1,8 @@
 package model.world;
 
+import model.elements.EnemyFactory;
 import model.elements.PlayerCharacter;
+import model.elements.SwordAttack;
 
 import java.io.IOException;
 
@@ -13,6 +15,7 @@ public class World {
     private int currentRoomX;
     private int currentRoomY;
     private PlayerCharacter player;
+    private SwordAttack currentAttack;
 
     public World(int width, int height, int roomWidth, int roomHeight) {
         this.width = width;
@@ -23,6 +26,7 @@ public class World {
         this.rooms = new Room[width][height];
 
         this.player = new PlayerCharacter(roomWidth / 2, roomHeight / 2);
+        this.currentAttack = null;
 
         try {
             generateRooms();
@@ -37,7 +41,8 @@ public class World {
     private void generateRooms() throws IOException {
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
-                rooms[x][y] = new Room(roomWidth, roomHeight); //fill with default rooms
+                rooms[x][y] = new Room(roomWidth, roomHeight);
+                rooms[x][y].addEnemy(EnemyFactory.createZombie(roomWidth / 2 + 10, roomHeight / 2 + 10));
             }
         }
 
@@ -58,11 +63,17 @@ public class World {
             currentRoomX = newX;
             currentRoomY = newY;
         }
-
-        System.out.println( rooms[currentRoomX][currentRoomY].getWalls() );
     }
 
     public PlayerCharacter getPlayer() {
         return player;
+    }
+
+    public SwordAttack getCurrentAttack() {
+        return currentAttack;
+    }
+
+    public void setAttack(SwordAttack attack) {
+        this.currentAttack = attack;
     }
 }

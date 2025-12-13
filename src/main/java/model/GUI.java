@@ -7,6 +7,7 @@ import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
+import model.enums.Command;
 
 import java.io.IOException;
 
@@ -45,7 +46,12 @@ public class GUI {
         this.screen = screen;
     }
 
-    public Command getNextCommand() throws IOException {
+    public KeyStroke getNextAction() throws IOException {
+        KeyStroke key = screen.pollInput();
+        return key;
+    }
+
+    /*public Command getNextCommand() throws IOException {
         KeyStroke key = screen.pollInput();
         if (key == null) return Command.NONE;
 
@@ -69,7 +75,7 @@ public class GUI {
             }
         }
         return Command.NONE;
-    }
+    }*/
 
     public void clear(){
         screen.clear();

@@ -6,6 +6,7 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
 import model.GUI;
 import model.TitleMenu;
+import model.enums.Command;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -56,7 +57,7 @@ class TitleMenuViewerTest {
 
     @Test
     void testNonSelectedOptionUsesNormalColor() throws IOException {
-        menu.update(null, model.Command.DOWN);
+        menu.update(null, Command.DOWN);
 
         TitleMenuViewer viewer = new TitleMenuViewer(menu);
 

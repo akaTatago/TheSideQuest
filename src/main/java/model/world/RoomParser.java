@@ -55,16 +55,16 @@ public class RoomParser {
                 continue;
             }
 
-            if (line.contains("end extra")) {
+            if (line.contains("end extra")) { // No more extras; Change state to design
                 state = states.DESIGN;
                 continue;
-            } else if (line.contains("extra")) {
+            } else if (line.contains("extra")) { // Prepare to read extras
                 if (state != states.EXTRA) throw new RuntimeException();
                 state = states.EXTRA;
                 continue;
             }
 
-            if (line.contains("design") && (state == states.EXTRA || state == states.DESIGN)) {
+            if (line.contains("design") && (state == states.EXTRA || state == states.DESIGN)) { // Prepare to read design
                 state = states.DESIGN;
                 continue;
             }
@@ -77,7 +77,7 @@ public class RoomParser {
                 continue;
             }
 
-            if (state == states.EXTRA) {
+            if (state == states.EXTRA) { // Read the extras
                 // use extras to store information such as NPC and ENEMY data, for example
                 // the data can be stored in the order that the chars appear (left->right; top->bottom)
                 // any number of lines can be used

@@ -1,18 +1,22 @@
 package controller;
 
-import controller.PlayerCharacterController;
-import model.Command;
+import model.elements.Enemy;
+import model.elements.SwordAttack;
+import model.enums.Command;
 import model.Game;
 import model.Position;
-import model.elements.PlayerCharacter;
 import model.world.World;
+
+import java.util.List;
 
 public class WorldController extends Controller<World> {
     private final PlayerCharacterController playerController;
+    private final EnemyController enemyController;
 
     public WorldController(World world) {
         super(world);
         this.playerController = new PlayerCharacterController(world.getPlayer(), world);
+        this.enemyController = new EnemyController(world);
     }
 
     @Override
@@ -23,7 +27,22 @@ public class WorldController extends Controller<World> {
         }
 
         playerController.update(game, command);
+        enemyController.update(game, command);
+        manageSwordAttack();
         checkRoomTransition();
+    }
+
+    private void manageSwordAttack() {
+        SwordAttack attack = getModel().getCurrentAttack();
+
+        if (attack != null) {
+            attack.decreaseDuration();
+            if (!attack.isActive()) {
+                getModel().setAttack(null);
+            } else {
+                checkAttackHitEnemy(attack);
+            }
+        }
     }
 
     private void checkRoomTransition() {
@@ -47,6 +66,39 @@ public class WorldController extends Controller<World> {
         else if (playerPos.getY() >= roomHeight - 1) {
             world.changeRoom(0, 1);
             playerPos.setY(1);
+        }
+    }
+
+    private void checkAttackHitEnemy(SwordAttack attack) {
+        if (attack.hasHit()) {
+            return;
+        }
+
+        List<Enemy> enemies = getModel().getCurrentRoom().getEnemies();
+
+        for (int i = enemies.size() - 1; i >= 0; i--) {
+            Enemy enemy = enemies.get(i);
+
+            if (enemy.getPosition().equals(attack.getPosition())) {
+                enemy.decreaseHealth(attack.getDamage());
+
+                int dx = enemy.getPosition().getX() - playerController.getModel().getPosition().getX();
+                int dy = enemy.getPosition().getY() - playerController.getModel().getPosition().getY();
+
+                Position knockbackPos = new Position(enemy.getPosition().getX() + dx, enemy.getPosition().getY() + dy);
+
+                if (getModel().getCurrentRoom().isPositionFree(knockbackPos.getX(), knockbackPos.getY())) {
+                    enemy.setPosition(knockbackPos);
+                }
+
+                if (enemy.getHealth() <= 0) {
+                    enemies.remove(i);
+                    continue;
+                }
+
+                attack.setHasHit(true);
+                return;
+            }
         }
     }
 }

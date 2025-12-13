@@ -1,6 +1,6 @@
 package controller;
 
-import model.Command;
+import model.enums.Command;
 import model.Game;
 import model.TitleMenu;
 import states.PlayingState;

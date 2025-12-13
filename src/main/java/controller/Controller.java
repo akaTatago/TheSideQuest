@@ -1,6 +1,6 @@
 package controller;
 
-import model.Command;
+import model.enums.Command;
 import model.Game;
 
 public abstract class Controller<T> {

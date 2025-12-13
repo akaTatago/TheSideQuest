@@ -1,7 +1,9 @@
 package states;
 
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
 import controller.Controller;
-import model.Command;
+import model.enums.Command;
 import model.GUI;
 import model.Game;
 import viewer.Viewer;
@@ -27,8 +29,18 @@ public abstract class State<T> {
     public abstract Viewer<T> getViewer();
 
     public void update(Game game, GUI gui) throws IOException {
-        Command command = gui.getNextCommand();
+        KeyStroke key = gui.getNextAction();
+        Command command = getCommand(key);
         controller.update(game, command);
         viewer.draw(gui);
+    }
+
+    protected Command getCommand(KeyStroke key) {
+        if (key == null) return Command.NONE;
+
+        if (key.getKeyType() == KeyType.EOF) return Command.CLOSE_GAME;
+        if (key.getKeyType() == KeyType.Character && key.getCharacter() == 'q') return Command.CLOSE_GAME;
+
+        return Command.NONE;
     }
 }

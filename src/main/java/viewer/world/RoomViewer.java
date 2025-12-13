@@ -18,7 +18,7 @@ public class RoomViewer {
     public void draw(TextGraphics graphics) {
         // fundo branco
         graphics.setBackgroundColor(TextColor.Factory.fromString("#FFFFFF"));
-        graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(room.getWidth(), room.getHeight()), ' ');
+        graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(room.getWidth(), room.getHeight()-8), ' ');
 
         WallViewer wallViewer = new WallViewer();
 

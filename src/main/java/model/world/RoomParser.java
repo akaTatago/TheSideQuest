@@ -4,6 +4,8 @@ import model.Position;
 import model.elements.Item;
 import model.elements.obstacles.LockedDoor;
 import model.elements.obstacles.Obstacle;
+import model.elements.Enemy;
+import model.elements.EnemyFactory;
 import model.elements.obstacles.Wall;
 import model.elements.obstacles.Water;
 
@@ -95,13 +97,11 @@ public class RoomParser {
                 if (!line.isEmpty()) {
                     String[] extra = line.split(":");
                     String type = extra[0];
-                    //System.out.println(type);
                     String[] properties = extra[1].split(",");
                     for (String propertyS : properties) {
                         String[] property = propertyS.split("-");
                         String attribute = property[0];
                         String value = property[1];
-                        //System.out.println(attribute + "->" + value);
                         if (type.equals("lockedDoor") && attribute.equals("key")) {
                             Item key = new Item(value);
                             lockedDoors.add(new LockedDoor(0, 0, key));
@@ -122,6 +122,10 @@ public class RoomParser {
                     if (c == 'L') {
                         Objects.requireNonNull(lockedDoors).get(ld).setPosition(new Position(i, roomY));
                         ld++;
+                    }
+                    if(c == 'Z'){
+                        Enemy enemy = EnemyFactory.createEnemy(c, i, roomY);
+                        room.addEnemy(enemy);
                     }
                 }
                 roomY++;

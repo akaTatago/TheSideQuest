@@ -21,7 +21,7 @@ public class World {
         this.width = width;
         this.height = height;
         this.roomWidth = roomWidth;
-        this.roomHeight = roomHeight;
+        this.roomHeight = roomHeight-8;
 
         this.rooms = new Room[width][height];
 

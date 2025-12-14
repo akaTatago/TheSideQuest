@@ -33,11 +33,11 @@ public class Room {
         // paredes horizontais (topo e fundo)
         for (int c = 0; c < width; c++) {
             walls.add(new Wall(c, 0));
-            walls.add(new Wall(c, height - 1));
+            walls.add(new Wall(c, height - 1 ));
         }
 
         // paredes verticais (laterais)
-        for (int r = 1; r < height - 1; r++) {
+        for (int r = 1; r < height - 1 ; r++) {
             walls.add(new Wall(0, r));
             walls.add(new Wall(width - 1, r));
         }

@@ -29,7 +29,8 @@ public class TitleMenuController extends Controller<TitleMenu>{
             int windowHeight = game.getGui().getHeight();
 
              if (getModel().getSelectedButton().getName().equals("  Start  ")) {
-                 game.setState(new PlayingState(new World(3, 3, windowWidth, windowHeight)));
+                 game.setState(new PlayingState(new World(3, 3, windowWidth, windowHeight), game.getGui()));
+
              }
              if (getModel().getSelectedButton().getName().equals("  Exit  ")) {
                  game.setState(null);

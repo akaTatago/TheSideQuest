@@ -4,24 +4,55 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import controller.Controller;
 import controller.WorldController;
+import model.GUI;
+import model.Game;
+import model.InfoBar;
 import model.enums.Command;
 import model.world.World;
+import viewer.InfoBarViewer;
 import viewer.Viewer;
 import viewer.world.WorldViewer;
 
-public class PlayingState extends State<World>{
-    public PlayingState(World world) {
+import java.io.IOException;
+
+public class PlayingState extends State<World> {
+    private final WorldController worldController;
+    private final WorldViewer worldViewer;
+
+    private final InfoBar infoBar;
+    private final InfoBarViewer infoViewer;
+
+    public PlayingState(World world, GUI gui) {
         super(world);
+
+        this.worldController = new WorldController(world);
+        this.worldViewer = new WorldViewer(world);
+
+
+        this.infoBar = new InfoBar(67, "o gpt é estupido ");
+
+        this.infoViewer = new InfoBarViewer(40, gui.getWidth(), 8);
     }
 
     @Override
     public Viewer<World> getViewer() {
-        return new WorldViewer(getModel());
+        return worldViewer;
     }
 
     @Override
     public Controller<World> getController() {
-        return new WorldController(getModel());
+        return worldController;
+    }
+
+    @Override
+    public void update(Game game, GUI gui) throws IOException {
+        Command command = getCommand(gui.getNextAction());
+
+        // Update the world
+        getController().update(game, command);
+
+        // Draw world with infoBar below
+        getViewer().draw(gui, infoBar);
     }
 
     protected Command getCommand(KeyStroke key) {

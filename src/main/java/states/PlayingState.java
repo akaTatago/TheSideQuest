@@ -29,7 +29,7 @@ public class PlayingState extends State<World> {
         this.worldViewer = new WorldViewer(world);
 
 
-        this.infoBar = new InfoBar(67, "o gpt é estupido ");
+        this.infoBar = new InfoBar(67, "GO TALK TO THE NPC ");
 
         this.infoViewer = new InfoBarViewer(40, gui.getWidth(), 8);
     }
@@ -68,11 +68,16 @@ public class PlayingState extends State<World> {
         if (key.getKeyType() == KeyType.Character) {
             char c = Character.toLowerCase(key.getCharacter());
             if (c == 'z') return Command.ATTACK;
+            if (c == 'x') return Command.INTERACT;
             if (c == 'w') return Command.UP;
             if (c == 's') return Command.DOWN;
             if (c == 'a') return Command.LEFT;
             if (c == 'd') return Command.RIGHT;
+
+            if (key.isShiftDown()) return Command.INTERACT;
         }
+
+
 
         return super.getCommand(key);
     }

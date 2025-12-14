@@ -46,6 +46,11 @@ public class Room {
                 return false; // há uma parede aqui
             }
         }
+        for (NPC npc: npcs) {
+            if (npc.getPosition().getX() == x && npc.getPosition().getY() == y) {
+                return false; // há um npc aqui
+            }
+        }
         return true; // espaço livre
     }
 

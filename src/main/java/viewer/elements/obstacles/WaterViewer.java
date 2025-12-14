@@ -13,5 +13,7 @@ public class WaterViewer extends ObstacleViewer<Water> {
         graphics.enableModifiers(SGR.BOLD);
         graphics.putString(
                 new TerminalPosition(water.getPosition().getX(), water.getPosition().getY()), "█");
+
+        graphics.clearModifiers();
     }
 }

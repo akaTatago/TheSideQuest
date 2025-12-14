@@ -13,5 +13,7 @@ public class WallViewer extends ObstacleViewer<Wall> {
         graphics.enableModifiers(SGR.BOLD);
         graphics.putString(
                 new TerminalPosition(wall.getPosition().getX(), wall.getPosition().getY()), "█");
+
+        graphics.clearModifiers();
     }
 }

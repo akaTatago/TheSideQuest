@@ -16,6 +16,8 @@ public class LockedDoorViewer extends ObstacleViewer<LockedDoor> {
             graphics.enableModifiers(SGR.BOLD);
             graphics.putString(
                     new TerminalPosition(lockedDoor.getPosition().getX(), lockedDoor.getPosition().getY()), "█");
+
+            graphics.clearModifiers();
         }
     }
 }

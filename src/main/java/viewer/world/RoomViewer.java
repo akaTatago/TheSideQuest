@@ -5,9 +5,11 @@ import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import model.elements.Enemy;
+import model.elements.NPC;
 import model.elements.obstacles.Wall;
 import model.world.Room;
 import viewer.elements.EnemyViewer;
+import viewer.elements.NPCViewer;
 import viewer.elements.obstacles.WallViewer;
 
 public class RoomViewer {
@@ -32,6 +34,11 @@ public class RoomViewer {
         EnemyViewer enemyViewer = new EnemyViewer();
         for (Enemy enemy : room.getEnemies()) {
             enemyViewer.draw(enemy, graphics);
+        }
+
+        NPCViewer npcViewer = new NPCViewer();
+        for (NPC npc : room.getNPC()) {
+            npcViewer.draw(npc, graphics);
         }
     }
 }

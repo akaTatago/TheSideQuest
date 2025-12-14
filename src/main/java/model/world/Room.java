@@ -1,6 +1,7 @@
 package model.world;
 
 import model.elements.Enemy;
+import model.elements.NPC;
 import model.elements.obstacles.Wall;
 
 import java.util.ArrayList;
@@ -11,11 +12,13 @@ public class Room {
     private int height;
     private List<Wall> walls;
     private List<Enemy> enemies;
+    private List<NPC> npcs;
 
     public Room(int width, int height) {
         this.width = width;
         this.height = height;
         this.enemies = new ArrayList<>();
+        this.npcs = new ArrayList<>();
         this.walls = createWalls(); // default walls (all around)
     }
 
@@ -66,5 +69,11 @@ public class Room {
 
     public List<Enemy> getEnemies() {
         return enemies;
+    }
+
+    public void addNPC(NPC npc){ this.npcs.add(npc);}
+
+    public List<NPC> getNPC() {
+        return npcs;
     }
 }

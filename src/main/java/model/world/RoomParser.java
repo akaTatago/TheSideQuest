@@ -1,6 +1,8 @@
 package model.world;
 
 import model.elements.Enemy;
+import model.elements.NPC;
+import model.elements.NPCFactory;
 import model.elements.obstacles.Wall;
 
 import java.io.*;
@@ -94,6 +96,10 @@ public class RoomParser {
                     if(c == 'Z'){
                         Enemy enemy = EnemyFactory.createEnemy(c, i, roomY);
                         room.addEnemy(enemy);
+                    }
+                    if(c == 'N'){
+                        NPC npc = NPCFactory.createNPC(c, i, roomY);
+                        room.addNPC(npc);
                     }
                 }
                 roomY++;

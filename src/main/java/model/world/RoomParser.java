@@ -1,11 +1,13 @@
 package model.world;
 
+import model.elements.Enemy;
 import model.elements.obstacles.Wall;
 
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import model.elements.EnemyFactory;
 
 public class RoomParser {
     private BufferedReader bufferedReader;
@@ -88,6 +90,10 @@ public class RoomParser {
                     char c = line.charAt(i);
                     if (c == '#') {
                         walls.add(new Wall(i, roomY));
+                    }
+                    if(c == 'Z'){
+                        Enemy enemy = EnemyFactory.createEnemy(c, i, roomY);
+                        room.addEnemy(enemy);
                     }
                 }
                 roomY++;

@@ -1,7 +1,5 @@
 package model.elements;
 
-import com.googlecode.lanterna.graphics.TextGraphics;
-
 public class Item extends Element{
     private String name;
 

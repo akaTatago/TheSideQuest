@@ -48,13 +48,11 @@ public class PlayingState extends State<World> {
     public void update(Game game, GUI gui) throws IOException {
         Command command = getCommand(gui.getNextAction());
 
-        // Atualiza o mundo
+        // Update the world
         getController().update(game, command);
 
-        // Desenha mundo + InfoBar
-
+        // Draw world with infoBar below
         getViewer().draw(gui, infoBar);
-        gui.refresh();
     }
 
     protected Command getCommand(KeyStroke key) {

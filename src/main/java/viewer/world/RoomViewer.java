@@ -5,12 +5,16 @@ import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import model.elements.Enemy;
+import model.elements.obstacles.LockedDoor;
 import model.elements.NPC;
 import model.elements.obstacles.Wall;
+import model.elements.obstacles.Water;
 import model.world.Room;
 import viewer.elements.EnemyViewer;
+import viewer.elements.obstacles.LockedDoorViewer;
 import viewer.elements.NPCViewer;
 import viewer.elements.obstacles.WallViewer;
+import viewer.elements.obstacles.WaterViewer;
 
 public class RoomViewer {
     private final Room room;
@@ -24,11 +28,22 @@ public class RoomViewer {
         graphics.setBackgroundColor(TextColor.Factory.fromString("#FFFFFF"));
         graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(room.getWidth(), room.getHeight()), ' ');
 
+        // Draw all the walls
         WallViewer wallViewer = new WallViewer();
-
-        // desenha todas as paredes
         for (Wall wall : room.getWalls()) {
             wallViewer.draw(wall, graphics);
+        }
+
+        // Draw all the waters
+        WaterViewer waterViewer = new WaterViewer();
+        for (Water water : room.getWaters()) {
+            waterViewer.draw(water, graphics);
+        }
+
+        // Draw all the lockedDoors
+        LockedDoorViewer lockedDoorViewer = new LockedDoorViewer();
+        for (LockedDoor lockedDoor : room.getLockedDoors()) {
+            lockedDoorViewer.draw(lockedDoor, graphics);
         }
 
         EnemyViewer enemyViewer = new EnemyViewer();

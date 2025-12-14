@@ -9,8 +9,8 @@ import model.elements.obstacles.Wall;
 public class WallViewer extends ObstacleViewer<Wall> {
 
     public void draw(Wall wall, TextGraphics graphics) {
-        graphics.setForegroundColor(TextColor.Factory.fromString("#FF0000")); // vermelho
-        graphics.enableModifiers(SGR.BOLD); // negrito
+        graphics.setForegroundColor(TextColor.Factory.fromString("#FF0000")); // red
+        graphics.enableModifiers(SGR.BOLD);
         graphics.putString(
                 new TerminalPosition(wall.getPosition().getX(), wall.getPosition().getY()), "█");
     }

@@ -1,9 +1,42 @@
 package model.elements.obstacles;
 
-public class LockedDoor extends Obstacle {
+import model.elements.Item;
 
-    // Constructor
-    public LockedDoor(int x, int y) {
+public class LockedDoor extends Obstacle {
+    private Item key;
+    private boolean opened;
+
+    // Default constructor
+    public LockedDoor(int x, int y, Item key) {
         super(x, y);
+        this.key = key;
+        opened = false; // Default state
+    }
+
+    // Other constructor
+    public LockedDoor(int x, int y, Item key, boolean opened) {
+        super(x, y);
+        this.key = key;
+        this.opened = opened;
+    }
+
+    public boolean matchingKey(Item key) {
+        return this.key == key;
+    }
+
+    public void setKey(Item key) {
+        this.key = key;
+    }
+
+    public Item getKey() {
+        return this.key;
+    }
+
+    public boolean isOpen() {
+        return opened;
+    }
+
+    public void setOpened(boolean opened) {
+        this.opened = opened;
     }
 }

@@ -1,6 +1,11 @@
 package model.world;
 
+import model.Position;
+import model.elements.Item;
+import model.elements.obstacles.LockedDoor;
+import model.elements.obstacles.Obstacle;
 import model.elements.obstacles.Wall;
+import model.elements.obstacles.Water;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -26,9 +31,12 @@ public class RoomParser {
         String line;
         int x = -1, y = -1;
         int roomY = 0;
+        int ld = 0;
         states state = states.READY;
         Room room = null;
         List<Wall> walls = null;
+        List<Water> waters = null;
+        List<LockedDoor> lockedDoors = null;
 
         while( (line = bufferedReader.readLine()) != null)
         {
@@ -36,6 +44,8 @@ public class RoomParser {
                 if (state != states.READY) throw new RuntimeException();
                 room = new Room(roomWidth, roomHeight);
                 walls = new ArrayList<>();
+                waters = new ArrayList<>();
+                lockedDoors = new ArrayList<>();
                 roomY = 0;
 
                 state = states.POS;
@@ -45,11 +55,15 @@ public class RoomParser {
                 if (room == null || x == -1 || y == -1 || state != states.DESIGN) throw new RuntimeException();
 
                 room.setWalls(walls);
+                room.setWaters(waters);
+                room.setLockedDoors(lockedDoors);
 
                 rooms[x][y] = room;
 
                 room = null;
                 walls = null;
+                waters = null;
+                lockedDoors = null;
 
                 state = states.READY;
                 continue;
@@ -78,9 +92,22 @@ public class RoomParser {
             }
 
             if (state == states.EXTRA) { // Read the extras
-                // use extras to store information such as NPC and ENEMY data, for example
-                // the data can be stored in the order that the chars appear (left->right; top->bottom)
-                // any number of lines can be used
+                if (!line.isEmpty()) {
+                    String[] extra = line.split(":");
+                    String type = extra[0];
+                    //System.out.println(type);
+                    String[] properties = extra[1].split(",");
+                    for (String propertyS : properties) {
+                        String[] property = propertyS.split("-");
+                        String attribute = property[0];
+                        String value = property[1];
+                        //System.out.println(attribute + "->" + value);
+                        if (type.equals("lockedDoor") && attribute.equals("key")) {
+                            Item key = new Item(value);
+                            lockedDoors.add(new LockedDoor(0, 0, key));
+                        }
+                    }
+                }
             }
 
             if (state == states.DESIGN) { // "Build" the room
@@ -88,6 +115,13 @@ public class RoomParser {
                     char c = line.charAt(i);
                     if (c == '#') {
                         walls.add(new Wall(i, roomY));
+                    } else
+                    if (c == 'W') {
+                        waters.add(new Water(i, roomY));
+                    } else
+                    if (c == 'L') {
+                        Objects.requireNonNull(lockedDoors).get(ld).setPosition(new Position(i, roomY));
+                        ld++;
                     }
                 }
                 roomY++;

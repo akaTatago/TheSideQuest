@@ -1,19 +1,24 @@
 package controller;
 
+import model.Game;
 import model.InfoBar;
+import model.elements.PlayerCharacter;
+import model.enums.Command;
 
-public class InfoBarController {
-    private InfoBar infoBar;
+public class InfoBarController extends Controller<InfoBar> {
+    private final PlayerCharacter player;
 
-    public InfoBarController(InfoBar infoBar) {
-        this.infoBar = infoBar;
+    public InfoBarController(InfoBar infoBar, PlayerCharacter player) {
+        super(infoBar);
+        this.player = player;
     }
 
-    public void updateHealth(int delta) {
-        infoBar.setHealth(infoBar.getHealth() + delta);
+    @Override
+    public void update(Game game, Command command) {
+        getModel().setHealth(player.getHealth());
     }
 
-    public void updateQuest(String quest) {
-        infoBar.setQuest(quest);
-    }
+    /*public void updateQuest(String newQuest) {
+        getModel().setQuest(newQuest);                  IMPLEMENTAR CLASSE QUEST PRIMEIRO
+    }*/
 }

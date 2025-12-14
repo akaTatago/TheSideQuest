@@ -35,6 +35,7 @@ public abstract class State<T> {
         viewer.draw(gui);
     }
 
+
     protected Command getCommand(KeyStroke key) {
         if (key == null) return Command.NONE;
 

@@ -6,7 +6,6 @@ import model.world.World;
 import viewer.Viewer;
 import viewer.elements.PlayerCharacterViewer;
 import viewer.elements.SwordAttackViewer;
-import viewer.world.RoomViewer;
 
 public class WorldViewer extends Viewer<World> {
     public WorldViewer(World world) {

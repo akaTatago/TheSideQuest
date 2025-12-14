@@ -15,8 +15,9 @@ public class GUI {
     private int height;
 
     public GUI() {
-        this.width = 120;   // largura padrão
-        this.height = 48;   // altura padrão
+        this.width = 120;   // default width
+        this.height = 48;   // default height
+        //FIXME when one of the dimensions exceeds the computer's screen size, Lanterna(?) auto fullscreens
         try {
             Terminal terminal = new DefaultTerminalFactory()
                     .setInitialTerminalSize(new TerminalSize(width, height))

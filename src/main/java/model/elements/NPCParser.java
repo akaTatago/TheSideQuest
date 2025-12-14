@@ -1,14 +1,7 @@
 package model.elements;
 
 import model.Position;
-import model.elements.Item;
-import model.elements.obstacles.LockedDoor;
-import model.elements.Enemy;
-import model.elements.EnemyFactory;
-import model.elements.NPC;
-import model.elements.NPCFactory;
-import model.elements.obstacles.Wall;
-import model.elements.obstacles.Water;
+import model.quests.FindQuest;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -40,15 +33,23 @@ public class NPCParser {
             int y = Integer.parseInt(StrXY[1]);
             Position position = new Position(x, y);
 
-            String type = data[2];
-            String description = data[3];
-            int goal = Integer.parseInt(data[4]);
-            int currentState = Integer.parseInt(data[5]);
+            if (data.length >= 3) {
+                String type = data[2];
+                String description = data[3];
+                int goal = Integer.parseInt(data[4]);
+                int currentState = Integer.parseInt(data[5]);
 
-            if (type.equals("FindQuest")) {
-                String itemName = data[5];
-            } else if (type.equals("HuntQuest")) {
-                String info = data[5];
+                if (type.equals("FindQuest")) {
+                    String itemName = data[5];
+                    Item item = new Item(itemName);
+                    FindQuest findQuest = new FindQuest(description, goal, currentState, item);
+                    NPCs.add(new NPC(x, y, name, findQuest));
+                } else if (type.equals("HuntQuest")) {
+                    String info = data[5];
+                    //fixme add huntquest
+                }
+            } else {
+                NPCs.add(new NPC(x, y, name));
             }
 
         }

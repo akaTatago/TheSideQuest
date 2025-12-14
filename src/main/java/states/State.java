@@ -29,10 +29,14 @@ public abstract class State<T> {
     public abstract Viewer<T> getViewer();
 
     public void update(Game game, GUI gui) throws IOException {
+        gui.clear();
+
         KeyStroke key = gui.getNextAction();
         Command command = getCommand(key);
         controller.update(game, command);
         viewer.draw(gui);
+
+        gui.refresh();
     }
 
 

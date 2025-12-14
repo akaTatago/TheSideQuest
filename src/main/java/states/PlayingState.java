@@ -3,6 +3,7 @@ package states;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import controller.Controller;
+import controller.InfoBarController;
 import controller.WorldController;
 import model.GUI;
 import model.Game;
@@ -20,6 +21,7 @@ public class PlayingState extends State<World> {
     private final WorldViewer worldViewer;
 
     private final InfoBar infoBar;
+    private final InfoBarController infoController;
     private final InfoBarViewer infoViewer;
 
     public PlayingState(World world, GUI gui) {
@@ -29,9 +31,9 @@ public class PlayingState extends State<World> {
         this.worldViewer = new WorldViewer(world);
 
 
-        this.infoBar = new InfoBar(67, "o gpt é estupido ");
-
-        this.infoViewer = new InfoBarViewer(40, gui.getWidth(), 8);
+        this.infoBar = new InfoBar(world.getPlayer().getHealth(), "NO QUESTS");
+        this.infoController = new InfoBarController(infoBar, world.getPlayer());
+        this.infoViewer = new InfoBarViewer(infoBar, gui.getHeight()-8, gui.getWidth(), 8);
     }
 
     @Override
@@ -48,11 +50,15 @@ public class PlayingState extends State<World> {
     public void update(Game game, GUI gui) throws IOException {
         Command command = getCommand(gui.getNextAction());
 
-        // Update the world
-        getController().update(game, command);
+        worldController.update(game, command);
+        infoController.update(game, command);
 
-        // Draw world with infoBar below
-        getViewer().draw(gui, infoBar);
+        gui.clear();
+
+        worldViewer.draw(gui);
+        infoViewer.draw(gui);
+
+        gui.refresh();
     }
 
     protected Command getCommand(KeyStroke key) {

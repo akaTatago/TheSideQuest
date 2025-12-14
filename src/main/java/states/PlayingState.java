@@ -1,5 +1,7 @@
 package states;
 
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
 import controller.Controller;
 import controller.WorldController;
 import model.GUI;
@@ -27,7 +29,7 @@ public class PlayingState extends State<World> {
         this.worldViewer = new WorldViewer(world);
 
 
-        this.infoBar = new InfoBar(100, "Find the sword");
+        this.infoBar = new InfoBar(67, "o gpt é estupido ");
 
         this.infoViewer = new InfoBarViewer(40, gui.getWidth(), 8);
     }
@@ -50,9 +52,28 @@ public class PlayingState extends State<World> {
         getController().update(game, command);
 
         // Desenha mundo + InfoBar
-        gui.clear();
-        getViewer().draw(gui);
-        infoViewer.draw(infoBar, gui.getScreen());
+
+        getViewer().draw(gui, infoBar);
         gui.refresh();
+    }
+
+    protected Command getCommand(KeyStroke key) {
+        if (key == null) return Command.NONE;
+
+        if (key.getKeyType() == KeyType.ArrowUp) return Command.UP;
+        if (key.getKeyType() == KeyType.ArrowDown) return Command.DOWN;
+        if (key.getKeyType() == KeyType.ArrowLeft) return Command.LEFT;
+        if (key.getKeyType() == KeyType.ArrowRight) return Command.RIGHT;
+
+        if (key.getKeyType() == KeyType.Character) {
+            char c = Character.toLowerCase(key.getCharacter());
+            if (c == 'z') return Command.ATTACK;
+            if (c == 'w') return Command.UP;
+            if (c == 's') return Command.DOWN;
+            if (c == 'a') return Command.LEFT;
+            if (c == 'd') return Command.RIGHT;
+        }
+
+        return super.getCommand(key);
     }
 }

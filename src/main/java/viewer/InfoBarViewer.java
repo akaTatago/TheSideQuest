@@ -18,8 +18,8 @@ public class InfoBarViewer {
         this.height = height;
     }
 
-    public void draw(InfoBar infoBar, Screen screen) {
-        TextGraphics tg = screen.newTextGraphics();
+    public void draw(InfoBar infoBar, TextGraphics tg) {
+
 
         // Limpa a área da HUD
         tg.setBackgroundColor(TextColor.ANSI.BLACK);
@@ -28,5 +28,6 @@ public class InfoBarViewer {
         // Desenha os dados da HUD
         tg.setForegroundColor(TextColor.ANSI.WHITE);
         tg.putString(1, startRow, "Health: " + infoBar.getHealth() + " | Quest: " + infoBar.getQuest());
+
     }
 }

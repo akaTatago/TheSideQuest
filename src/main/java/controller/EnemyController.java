@@ -36,7 +36,6 @@ public class EnemyController extends Controller<World> {
 
         if (nextPos.equals(playerPos)) {
             getModel().getPlayer().decreaseHealth(enemy.getDamage());
-            System.out.println("vida restante do player: " + getModel().getPlayer().getHealth());
 
             int dx = playerPos.getX() - enemy.getPosition().getX();
             int dy = playerPos.getY() - enemy.getPosition().getY();

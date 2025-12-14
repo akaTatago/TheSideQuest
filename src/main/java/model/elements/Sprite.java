@@ -25,6 +25,14 @@ public class Sprite {
         this.italic = false;
     }
 
+    public Sprite(String symbol, String colorHex, TextColor backgroundColorHex, boolean bold, boolean italic) {
+        this.symbol = symbol;
+        this.color = TextColor.Factory.fromString(colorHex);
+        this.backgroundColor = backgroundColorHex;
+        this.bold = bold;
+        this.italic = italic;
+    }
+
     // Getters
     public String getSymbol() {
         return symbol;

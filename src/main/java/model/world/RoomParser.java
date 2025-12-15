@@ -36,8 +36,6 @@ public class RoomParser {
         int ld = 0;
         states state = states.READY;
         Room room = null;
-        List<Wall> walls = null;
-        List<Water> waters = null;
         List<LockedDoor> lockedDoors = null;
 
         while( (line = bufferedReader.readLine()) != null)
@@ -45,8 +43,7 @@ public class RoomParser {
             if (line.contains("new room")) { // Prepare to read the room's position
                 if (state != states.READY) throw new RuntimeException();
                 room = new Room(roomWidth, roomHeight);
-                walls = new ArrayList<>();
-                waters = new ArrayList<>();
+                room.setWalls(new ArrayList<>()); // remove the default walls all round
                 lockedDoors = new ArrayList<>();
                 roomY = 0;
 
@@ -56,15 +53,11 @@ public class RoomParser {
             if (line.contains("end room")) { // Nothing more to read; Prepare for next room (if next room exists)
                 if (room == null || x == -1 || y == -1 || state != states.DESIGN) throw new RuntimeException();
 
-                room.setWalls(walls);
-                room.setWaters(waters);
                 room.setLockedDoors(lockedDoors);
 
                 rooms[x][y] = room;
 
                 room = null;
-                walls = null;
-                waters = null;
                 lockedDoors = null;
 
                 state = states.READY;
@@ -114,10 +107,10 @@ public class RoomParser {
                 for(int i = 0; i < line.length(); i++) {
                     char c = line.charAt(i);
                     if (c == '#') {
-                        walls.add(new Wall(i, roomY));
+                        room.addWall(new Wall(i, roomY));
                     } else
                     if (c == 'W') {
-                        waters.add(new Water(i, roomY));
+                        room.addWater(new Water(i, roomY));
                     } else
                     if (c == 'L') {
                         Objects.requireNonNull(lockedDoors).get(ld).setPosition(new Position(i, roomY));

@@ -1,15 +1,15 @@
 package controller;
 
 import model.elements.SwordAttack;
+import model.elements.obstacles.EmptySpace;
 import model.elements.obstacles.LockedDoor;
+import model.elements.obstacles.Obstacle;
 import model.enums.Command;
 import model.Game;
 import model.Position;
 import model.elements.PlayerCharacter;
 import model.enums.Direction;
 import model.world.World;
-
-import java.util.List;
 
 public class PlayerCharacterController extends Controller<PlayerCharacter> {
     private World world;
@@ -51,13 +51,15 @@ public class PlayerCharacterController extends Controller<PlayerCharacter> {
         int nextX = currentPos.getX() + dx;
         int nextY = currentPos.getY() + dy;
 
-        if (world.getCurrentRoom().isPositionFree(nextX, nextY)) {
+        Obstacle obstacle = world.getCurrentRoom().positionObstacle(nextX, nextY);
+
+        boolean canMoveThrough = obstacle instanceof EmptySpace || (obstacle instanceof LockedDoor lockedDoor && lockedDoor.isOpen());
+
+        if (canMoveThrough) {
             getModel().setPosition(new Position(nextX, nextY));
-        } else {
-            if (world.getCurrentRoom().positionObstacle(nextX, nextY).equals("lockedDoor")) {
-                // fixme add code to check the door key!
-                world.getCurrentRoom().positionLockedDoor(nextX, nextY).setOpened(true);
-            }
+        } else if (obstacle instanceof LockedDoor lockedDoor) {
+            // fixme add code to check the door key!
+            lockedDoor.setOpened(true);
         }
     }
 

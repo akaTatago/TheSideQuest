@@ -2,10 +2,7 @@ package model.world;
 
 import model.elements.Enemy;
 import model.elements.Item;
-import model.elements.obstacles.LockedDoor;
-import model.elements.obstacles.Obstacle;
-import model.elements.obstacles.Wall;
-import model.elements.obstacles.Water;
+import model.elements.obstacles.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -65,32 +62,23 @@ public class Room {
         return true; // Empty space
     }
 
-    public String positionObstacle(int x, int y) {
+    public Obstacle positionObstacle(int x, int y) {
         for (Wall wall : walls) {
             if (wall.getPosition().getX() == x && wall.getPosition().getY() == y) {
-                return "wall"; // there is a wall at the desired pos
+                return wall; // there is a wall at the desired pos
             }
         }
         for (Water water : waters) {
             if (water.getPosition().getX() == x && water.getPosition().getY() == y) {
-                return "water"; // there is water at the desired pos
+                return water; // there is water at the desired pos
             }
         }
-        for (LockedDoor lockedDoor : lockedDoors) {
-            if (lockedDoor.getPosition().getX() == x && lockedDoor.getPosition().getY() == y) {
-                return "lockedDoor"; // there is a lockedDoor at the desired pos
-            }
-        }
-        return "empty";
-    }
-
-    public LockedDoor positionLockedDoor(int x, int y) {
         for (LockedDoor lockedDoor : lockedDoors) {
             if (lockedDoor.getPosition().getX() == x && lockedDoor.getPosition().getY() == y) {
                 return lockedDoor; // there is a lockedDoor at the desired pos
             }
         }
-        return new LockedDoor(-1, -1, new Item("err"));
+        return new EmptySpace(x, y); // Empty Space
     }
 
     public int getWidth() {
@@ -107,17 +95,29 @@ public class Room {
 
     public void setWalls(List<Wall> walls) { this.walls = walls; }
 
+    public void addWall(Wall wall) {
+        this.walls.add(wall);
+    }
+
     public List<Water> getWaters() {
         return this.waters;
     }
 
     public void setWaters(List<Water> waters) { this.waters = waters; }
 
+    public void addWater(Water water) {
+        this.waters.add(water);
+    }
+
     public List<LockedDoor> getLockedDoors() {
         return this.lockedDoors;
     }
 
     public void setLockedDoors(List<LockedDoor> lockedDoors) { this.lockedDoors = lockedDoors; }
+
+    public void addLockedDoor(LockedDoor lockedDoor) {
+        this.lockedDoors.add(lockedDoor);
+    }
 
     public void addEnemy(Enemy enemy){
         this.enemies.add(enemy);

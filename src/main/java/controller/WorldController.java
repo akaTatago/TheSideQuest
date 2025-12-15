@@ -21,17 +21,25 @@ public class WorldController extends Controller<World> {
 
     @Override
     public void update(Game game, Command command) {
-        if (command == Command.CLOSE_GAME) {
-            game.setState(null);
-            return;
-        }
-
+        changeState(game, command);
         playerController.update(game, command);
         enemyController.update(game, command);
         manageSwordAttack();
         checkRoomTransition();
     }
 
+    public void changeState(Game game, Command command) {
+        if (command == Command.CLOSE_GAME) {
+            game.setState(null);
+            return;
+        }
+
+        if (command == Command.PAUSE) {
+            game.setState(new states.PauseMenuState(getModel()));
+            return;
+        }
+    }
+;
     private void manageSwordAttack() {
         SwordAttack attack = getModel().getCurrentAttack();
 

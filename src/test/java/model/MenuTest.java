@@ -1,6 +1,7 @@
 package model;
 
 import model.enums.Command;
+import model.menus.Menu;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

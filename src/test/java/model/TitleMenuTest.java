@@ -1,6 +1,7 @@
 package model;
 
 import model.enums.Command;
+import model.menus.TitleMenu;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

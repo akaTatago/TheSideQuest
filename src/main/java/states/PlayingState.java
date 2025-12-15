@@ -68,6 +68,7 @@ public class PlayingState extends State<World> {
         if (key.getKeyType() == KeyType.ArrowDown) return Command.DOWN;
         if (key.getKeyType() == KeyType.ArrowLeft) return Command.LEFT;
         if (key.getKeyType() == KeyType.ArrowRight) return Command.RIGHT;
+        if (key.getKeyType() == KeyType.Escape) return Command.PAUSE;
 
         if (key.getKeyType() == KeyType.Character) {
             char c = Character.toLowerCase(key.getCharacter());
@@ -76,6 +77,7 @@ public class PlayingState extends State<World> {
             if (c == 's') return Command.DOWN;
             if (c == 'a') return Command.LEFT;
             if (c == 'd') return Command.RIGHT;
+            if (c == 'c') return Command.PAUSE;
         }
 
         return super.getCommand(key);

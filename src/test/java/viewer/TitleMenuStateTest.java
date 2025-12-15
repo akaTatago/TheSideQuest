@@ -5,10 +5,11 @@ import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
 import model.GUI;
-import model.TitleMenu;
+import model.menus.TitleMenu;
 import model.enums.Command;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import viewer.menus.TitleMenuViewer;
 
 import java.io.IOException;
 

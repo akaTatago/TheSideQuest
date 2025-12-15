@@ -10,4 +10,12 @@ public class Item extends Element{
     public String getName() { return name; }
 
     public void setName(String name) { this.name = name; }
+
+    public boolean equals(Object object) {
+        return object instanceof Item item && name.equals(item.name);
+    }
+
+    public int hashCode() {
+        return name.hashCode();
+    }
 }

@@ -6,7 +6,7 @@ import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import model.quests.Quest;
 
-public class NPC extends Entity {
+public class NPC extends EntityWithInventory {
     private String name;
     private Quest quest; // fixme should there be a 'default' "no-quest" value? (not just a string ofc)
 

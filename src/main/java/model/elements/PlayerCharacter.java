@@ -1,6 +1,6 @@
 package model.elements;
 
-public class PlayerCharacter extends Entity {
+public class PlayerCharacter extends EntityWithInventory {
     private int attackCooldown;
 
     public PlayerCharacter(int x, int y) {

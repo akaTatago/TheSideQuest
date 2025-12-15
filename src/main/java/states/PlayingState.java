@@ -78,6 +78,8 @@ public class PlayingState extends State<World> {
             if (c == 'a') return Command.LEFT;
             if (c == 'd') return Command.RIGHT;
             if (c == 'c') return Command.PAUSE;
+            if (c == 'i') return Command.INVENTORY;
+            if (c == 'v') return Command.INVENTORY;
         }
 
         return super.getCommand(key);

@@ -39,7 +39,7 @@ public class PauseMenuViewer extends Viewer<PauseMenu> {
             int yPos = centerY + sep;
 
             if (b == getModel().getSelectedButton()) {
-                tg.setForegroundColor(TextColor.ANSI.RED);
+                tg.setForegroundColor(b.getSelectedColor());
                 tg.enableModifiers(SGR.BOLD);
 
                 String decorated = "> " + text + " <";

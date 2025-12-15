@@ -38,6 +38,11 @@ public class WorldController extends Controller<World> {
             game.setState(new states.PauseMenuState(getModel()));
             return;
         }
+
+        if (command == Command.INVENTORY) {
+            game.setState(new states.SeeingInventoryState(getModel(), playerController.getModel().getInventory()));
+            return;
+        }
     }
 ;
     private void manageSwordAttack() {

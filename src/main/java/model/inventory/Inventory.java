@@ -2,7 +2,7 @@ package model.inventory;
 
 import model.elements.Item;
 
-import java.util.HashMap;
+import java.util.*;
 
 public class Inventory {
     private final HashMap<Item, Integer> inventory;
@@ -49,5 +49,15 @@ public class Inventory {
 
     public boolean isEmpty() {
         return inventory.isEmpty();
+    }
+
+    public List<AbstractMap.SimpleEntry<String, Integer>> enumerateItems() {
+        List<AbstractMap.SimpleEntry<String, Integer>> list = new ArrayList<>();
+        for (Map.Entry<Item, Integer> entry : inventory.entrySet()) {
+            String name = entry.getKey().getName();
+            int value = entry.getValue();
+            list.add(new AbstractMap.SimpleEntry<>(name, value));
+        }
+        return list;
     }
 }

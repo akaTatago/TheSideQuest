@@ -5,11 +5,13 @@ import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import model.elements.Enemy;
+import model.elements.Item;
 import model.elements.obstacles.LockedDoor;
 import model.elements.obstacles.Wall;
 import model.elements.obstacles.Water;
 import model.world.Room;
 import viewer.elements.EnemyViewer;
+import viewer.elements.ItemViewer;
 import viewer.elements.obstacles.LockedDoorViewer;
 import viewer.elements.obstacles.WallViewer;
 import viewer.elements.obstacles.WaterViewer;
@@ -44,6 +46,13 @@ public class RoomViewer {
             lockedDoorViewer.draw(lockedDoor, graphics);
         }
 
+        // Draw all the items
+        ItemViewer itemViewer = new ItemViewer();
+        for (Item item : room.getItems()) {
+            itemViewer.draw(item, graphics);
+        }
+
+        // Draw all the enemies
         EnemyViewer enemyViewer = new EnemyViewer();
         for (Enemy enemy : room.getEnemies()) {
             enemyViewer.draw(enemy, graphics);

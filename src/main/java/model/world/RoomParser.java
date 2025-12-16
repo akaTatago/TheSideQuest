@@ -1,6 +1,7 @@
 package model.world;
 
 import model.Position;
+import model.elements.ItemFactory;
 import model.saves.Save;
 import model.elements.Item;
 import model.elements.obstacles.LockedDoor;
@@ -110,7 +111,13 @@ public class RoomParser {
             if (state == states.DESIGN) { // "Build" the room
                 for(int i = 0; i < line.length(); i++) {
                     char c = line.charAt(i);
-                    if (c == '#') {
+
+                    Item item = ItemFactory.createItem(c, i, roomY);
+                    if (item != null) {
+                        room.addItem(item);
+                    }
+
+                    else if (c == '#') {
                         room.addWall(new Wall(i, roomY));
                     } else
                     if (c == 'W') {

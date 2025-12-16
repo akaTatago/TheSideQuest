@@ -34,9 +34,14 @@ public class NewSaveViewer extends Viewer<NewSave> {
 
         tg.setForegroundColor(TextColor.ANSI.BLACK_BRIGHT);
         tg.putString(
-                (width - 28) / 2,
+                (width - 30) / 2,
                 height / 2 + 2,
                 "ENTER = confirm | ESC = cancel"
+        );
+        tg.putString(
+                (width - 46) / 2,
+                height / 2 + 4,
+                "(Only letters, numbers, dashed and underlines)"
         );
     }
 }

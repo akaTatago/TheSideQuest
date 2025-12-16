@@ -1,5 +1,6 @@
 package controller;
 
+import model.Save;
 import model.elements.Enemy;
 import model.elements.SwordAttack;
 import model.enums.Command;
@@ -12,11 +13,13 @@ import java.util.List;
 public class WorldController extends Controller<World> {
     private final PlayerCharacterController playerController;
     private final EnemyController enemyController;
+    private Save save;
 
-    public WorldController(World world) {
+    public WorldController(World world, Save save) {
         super(world);
         this.playerController = new PlayerCharacterController(world.getPlayer(), world);
         this.enemyController = new EnemyController(world);
+        this.save = save;
     }
 
     @Override
@@ -35,12 +38,12 @@ public class WorldController extends Controller<World> {
         }
 
         if (command == Command.PAUSE) {
-            game.setState(new states.PauseMenuState(getModel()));
+            game.setState(new states.PauseMenuState(getModel(), save));
             return;
         }
 
         if (command == Command.INVENTORY) {
-            game.setState(new states.SeeingInventoryState(getModel(), playerController.getModel().getInventory()));
+            game.setState(new states.SeeingInventoryState(getModel(), playerController.getModel().getInventory(), save));
             return;
         }
     }

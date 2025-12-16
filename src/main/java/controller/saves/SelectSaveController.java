@@ -7,8 +7,6 @@ import model.menus.saves.LoadSave;
 import model.menus.saves.NewSave;
 import model.menus.saves.SelectSave;
 import model.menus.TitleMenu;
-import model.world.World;
-import states.PlayingState;
 import states.TitleMenuState;
 import states.saves.LoadSaveState;
 import states.saves.NewSaveState;
@@ -30,11 +28,14 @@ public class SelectSaveController extends Controller<SelectSave> {
             game.setState(null);
         }
 
+        TitleMenuState backState = new TitleMenuState(new TitleMenu());
+
+        if(command == Command.BACK) {
+            game.setState(backState);
+        }
+
         if (command == Command.SELECT) {
             if (!getModel().getSelectedButton().isSelectable()) return;
-
-            int windowWidth = game.getGui().getWidth();
-            int windowHeight = game.getGui().getHeight();
 
             if (getModel().getSelectedButton().getName().equals("NEW SAVE")) {
                 game.setState(new NewSaveState(new NewSave()));
@@ -45,7 +46,7 @@ public class SelectSaveController extends Controller<SelectSave> {
             }
 
             if (getModel().getSelectedButton().getName().equals("GO BACK")) {
-             game.setState(new TitleMenuState(new TitleMenu()));
+                game.setState(backState);
             }
         }
     }

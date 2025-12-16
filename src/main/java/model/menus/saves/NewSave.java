@@ -23,6 +23,9 @@ public class NewSave {
         if (name.isEmpty()) return false;
 
         SavesParser savesParser = new SavesParser();
+
+        if (!savesParser.isValid(name.toString())) return false;
+
         try {
             return !savesParser.listSaves().contains(name.toString());
         } catch (IOException e) {

@@ -2,6 +2,7 @@ package controller.saves;
 
 import controller.Controller;
 import model.Game;
+import model.Save;
 import model.enums.Command;
 import model.menus.TitleMenu;
 import model.menus.saves.NewSave;
@@ -15,6 +16,9 @@ public class NewSaveController extends Controller<NewSave> {
     public NewSaveController(NewSave newSave) {
         super(newSave);
     }
+    // fixme esc to go back
+    // fixme actual saving
+    // fixme controllers IDK ANYMORE
 
     @Override
     public void update(Game game, Command command) {
@@ -26,9 +30,12 @@ public class NewSaveController extends Controller<NewSave> {
         if (command == Command.SELECT) {
             if (getModel().isValid()) {
                 String saveName = getModel().getName();
-                System.out.println("Creating save: " + saveName);
+                Save save = new Save(saveName);
 
-                game.setState(new SelectSaveState(new SelectSave()));
+                int windowWidth = game.getGui().getWidth();
+                int windowHeight = game.getGui().getHeight();
+
+                game.setState(new PlayingState(new World(3, 3, windowWidth, windowHeight), game.getGui(), save));
             }
         }
 

@@ -2,12 +2,14 @@ package controller.saves;
 
 import controller.Controller;
 import model.Game;
+import model.Save;
 import model.enums.Command;
 import model.menus.TitleMenu;
 import model.menus.saves.LoadSave;
 import model.menus.saves.SelectSave;
 import model.world.World;
 import states.PlayingState;
+import states.State;
 import states.TitleMenuState;
 import states.saves.SelectSaveState;
 
@@ -28,22 +30,27 @@ public class LoadSaveController extends Controller<LoadSave> {
             game.setState(null);
         }
 
+        SelectSaveState backState = new SelectSaveState(new SelectSave());
+
+        if(command == Command.BACK) {
+            game.setState(backState);
+        }
+
         if (command == Command.SELECT) {
             if (!getModel().getSelectedButton().isSelectable()) return;
 
-            int windowWidth = game.getGui().getWidth();
-            int windowHeight = game.getGui().getHeight();
-
-            if (getModel().getSelectedButton().getName().equals("NEW SAVE")) {
-                game.setState(new PlayingState(new World(3, 3, windowWidth, windowHeight), game.getGui()));
-            }
-
-            if (getModel().getSelectedButton().getName().equals("LOAD SAVE")) {
-                game.setState(new PlayingState(new World(3, 3, windowWidth, windowHeight), game.getGui()));
-            }
-
             if (getModel().getSelectedButton().getName().equals("GO BACK")) {
-                game.setState(new SelectSaveState(new SelectSave()));
+                game.setState(backState);
+
+            } else { // Button refers to a save file
+                int windowWidth = game.getGui().getWidth();
+                int windowHeight = game.getGui().getHeight();
+
+                String saveFile = getModel().getSelectedButton().getName();
+                Save save = new Save(saveFile);
+
+                game.setState(new PlayingState(new World(3, 3, windowWidth, windowHeight), game.getGui(), save));
+                //FIXME
             }
         }
     }

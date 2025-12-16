@@ -16,16 +16,24 @@ public class World {
     private int currentRoomY;
     private PlayerCharacter player;
     private SwordAttack currentAttack;
+    private SavesParser savesParser;
+    private String currentSave;
 
     public World(int width, int height, int roomWidth, int roomHeight) {
         this.width = width;
         this.height = height;
+        this.rooms = new Room[width][height];
+
         this.roomWidth = roomWidth;
         this.roomHeight = roomHeight-8;
 
-        this.rooms = new Room[width][height];
+        this.savesParser = new SavesParser();
+        if (!savesParser.hasSaves()) {
+
+        }
 
         this.player = new PlayerCharacter(roomWidth / 2, roomHeight / 2);
+        //fixme player spawn at last pos
         this.currentAttack = null;
 
         try {
@@ -36,6 +44,7 @@ public class World {
 
         this.currentRoomX = 0;
         this.currentRoomY = 0;
+        //fixme
     }
 
     private void generateRooms() throws IOException {

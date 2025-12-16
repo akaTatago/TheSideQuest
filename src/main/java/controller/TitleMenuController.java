@@ -2,9 +2,9 @@ package controller;
 
 import model.enums.Command;
 import model.Game;
+import model.menus.saves.SelectSave;
 import model.menus.TitleMenu;
-import states.PlayingState;
-import model.world.World;
+import states.saves.SelectSaveState;
 
 public class TitleMenuController extends Controller<TitleMenu>{
     public TitleMenuController(TitleMenu model) {
@@ -29,9 +29,9 @@ public class TitleMenuController extends Controller<TitleMenu>{
             int windowHeight = game.getGui().getHeight();
 
              if (getModel().getSelectedButton().getName().equals("START")) {
-                 game.setState(new PlayingState(new World(3, 3, windowWidth, windowHeight), game.getGui()));
-
+                 game.setState(new SelectSaveState(new SelectSave()));
              }
+
              if (getModel().getSelectedButton().getName().equals("EXIT")) {
                  game.setState(null);
              }

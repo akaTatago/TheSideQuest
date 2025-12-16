@@ -3,7 +3,6 @@ package model.world;
 import model.Position;
 import model.elements.Item;
 import model.elements.obstacles.LockedDoor;
-import model.elements.obstacles.Obstacle;
 import model.elements.Enemy;
 import model.elements.EnemyFactory;
 import model.elements.obstacles.Wall;

@@ -33,16 +33,40 @@ public abstract class Menu{
     }
 
     public void setSelectedButtonNext() {
-        if(selectedButtonIndex < options.size()-1){
-            this.selectedButton = options.get(selectedButtonIndex+1);
-            selectedButtonIndex++;
+        int selectedButtonIndex_temp = selectedButtonIndex;
+        OptionButton selectedButton_temp = selectedButton;
+
+        // Look for the next selectable button
+        while(selectedButtonIndex_temp < options.size()-1){
+            selectedButton_temp = options.get(selectedButtonIndex_temp + 1);
+            selectedButtonIndex_temp++;
+
+            if (selectedButton_temp.isSelectable()) break;
+        }
+
+        // If there are no more selectable buttons, don't change the current selectedButton
+        if (selectedButton_temp.isSelectable()) {
+            this.selectedButton = selectedButton_temp;
+            selectedButtonIndex = selectedButtonIndex_temp;
         }
     }
 
     public void setSelectedButtonPrevious() {
-        if(selectedButtonIndex > 0){
-            this.selectedButton = options.get(selectedButtonIndex-1);
-            selectedButtonIndex--;
+        int selectedButtonIndex_temp = selectedButtonIndex;
+        OptionButton selectedButton_temp = selectedButton;
+
+        // Look for the previous selectable button
+        while (selectedButtonIndex_temp > 0){
+            selectedButton_temp = options.get(selectedButtonIndex_temp - 1);
+            selectedButtonIndex_temp--;
+
+            if (selectedButton_temp.isSelectable()) break;
+        }
+
+        // If there are no more selectable buttons, don't change the current selectedButton
+        if (selectedButton_temp.isSelectable()) {
+            this.selectedButton = selectedButton_temp;
+            selectedButtonIndex = selectedButtonIndex_temp;
         }
     }
 }

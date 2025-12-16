@@ -5,7 +5,7 @@ import model.elements.Item;
 import java.util.*;
 
 public class Inventory {
-    private final HashMap<Item, Integer> inventory;
+    private HashMap<Item, Integer> inventory;
 
     public Inventory() {
         inventory = new HashMap<>();
@@ -41,6 +41,16 @@ public class Inventory {
         } else {
             inventory.put(item, newValue);
         }
+    }
+
+    public void setRawInventory(Inventory inventory) {
+        if (this.inventory.isEmpty() && !inventory.isEmpty()) {
+            this.inventory = inventory.getRawInventory();
+        }
+    }
+
+    public HashMap<Item, Integer> getRawInventory() {
+        return inventory;
     }
 
     public void clearInventory() {

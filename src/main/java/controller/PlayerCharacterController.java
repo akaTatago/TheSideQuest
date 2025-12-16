@@ -1,5 +1,6 @@
 package controller;
 
+import model.elements.Item;
 import model.saves.Save;
 import model.elements.SwordAttack;
 import model.elements.obstacles.EmptySpace;
@@ -13,7 +14,7 @@ import model.enums.Direction;
 import model.world.World;
 
 public class PlayerCharacterController extends Controller<PlayerCharacter> {
-    private World world;
+    private final World world;
     private Save save;
 
     public PlayerCharacterController(PlayerCharacter player, World world) {
@@ -65,11 +66,15 @@ public class PlayerCharacterController extends Controller<PlayerCharacter> {
 
             save.setPlayerPosition(newPos);
         } else if (obstacle instanceof LockedDoor lockedDoor) {
-            // fixme add code to check the door key!
-            lockedDoor.setOpened(true);
+            // Check if player has the desired key in his inventory
+            if (world.getPlayer().getInventory().hasItem(lockedDoor.getKey())) {
+                // Open the door
+                lockedDoor.setOpened(true);
 
-            Position roomID = world.getCurrentRoom().getRoomID();
-            save.addOpenedDoor(roomID.getX(), roomID.getY(), nextX, nextY);
+                // Mark/Save this door as open in Save
+                Position roomID = world.getCurrentRoom().getRoomID();
+                save.addOpenedDoor(roomID.getX(), roomID.getY(), nextX, nextY);
+            }
         }
     }
 

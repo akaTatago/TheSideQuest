@@ -26,6 +26,11 @@ public class WorldController extends Controller<World> {
     @Override
     public void update(Game game, Command command) {
         this.save = game.getSave();
+
+        if (getModel().getPlayer().getInventory().isEmpty() && !save.getInventory().isEmpty())
+            getModel().getPlayer().getInventory().setRawInventory(save.getInventory());
+        save.setInventory(getModel().getPlayer().getInventory());
+
         changeState(game, command);
         playerController.update(game, command);
         enemyController.update(game, command);

@@ -1,6 +1,6 @@
 package model.menus.saves;
 
-import model.world.SavesParser;
+import model.saves.SavesParser;
 import java.io.IOException;
 
 public class NewSave {

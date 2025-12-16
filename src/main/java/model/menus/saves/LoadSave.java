@@ -3,7 +3,7 @@ package model.menus.saves;
 import com.googlecode.lanterna.TextColor;
 import model.OptionButton;
 import model.menus.Menu;
-import model.world.SavesParser;
+import model.saves.SavesParser;
 
 import java.io.IOException;
 import java.util.ArrayList;

@@ -1,6 +1,6 @@
-package model;
+package model.saves;
 
-import model.elements.obstacles.LockedDoor;
+import model.Position;
 import model.inventory.Inventory;
 
 import java.util.*;
@@ -8,14 +8,17 @@ import java.util.*;
 public class Save {
     private Position roomID;
     private Position playerPosition;
-    private String saveFile;
+    private final String saveFile;
+    private final String saveName;
     private Inventory inventory;
     private List<List<Integer>> openedDoors;
     // (roomX roomY posX posY) -> has a lockedDoor that was opened
 
     public Save(String saveFile) {
-        this.saveFile = saveFile;
-        if (!this.saveFile.contains(".save")) this.saveFile += ".save";
+        if (!saveFile.contains(".save")) this.saveFile = saveFile + ".save";
+        else this.saveFile = saveFile;
+
+        saveName = saveFile.replace(".save", "");
 
         roomID = new Position(0, 0);
         playerPosition = new Position(-1, -1);
@@ -50,6 +53,10 @@ public class Save {
 
     public String getSaveFile() {
         return saveFile;
+    }
+
+    public String getSaveName() {
+        return saveName;
     }
 
     public Inventory getInventory() {

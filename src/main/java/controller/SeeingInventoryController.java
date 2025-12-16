@@ -1,27 +1,24 @@
 package controller;
 
 import model.Game;
-import model.Save;
 import model.enums.Command;
 import model.menus.SeeingInventory;
+import model.menus.saves.SaveBeforeClose;
 import model.world.World;
-import states.PlayingState;
+import states.saves.SaveBeforeCloseState;
 
 public class SeeingInventoryController extends Controller<SeeingInventory> {
     private final World world;
-    private Save save;
 
-    public SeeingInventoryController(SeeingInventory menu, World world, Save save) {
+    public SeeingInventoryController(SeeingInventory menu, World world) {
         super(menu);
         this.world = world;
-        this.save = save;
     }
 
     @Override
     public void update(Game game, Command command) {
         if (command == Command.CLOSE_GAME) {
-            game.setState(null);
-            return;
+            game.setState(new SaveBeforeCloseState(new SaveBeforeClose()));
         }
         else if (command == Command.DOWN) {
             getModel().setSelectedButtonNext();
@@ -33,7 +30,7 @@ public class SeeingInventoryController extends Controller<SeeingInventory> {
             String action = getModel().getSelectedButton().getName();
 
             if (action.equals("GO BACK")) {
-                game.setState(new PlayingState(world, game.getGui(), save));
+                game.goToPreviousState();
             }
         }
     }

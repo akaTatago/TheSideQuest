@@ -1,7 +1,7 @@
 package model.world;
 
 import model.Position;
-import model.Save;
+import model.saves.Save;
 import model.elements.Item;
 import model.elements.obstacles.LockedDoor;
 import model.elements.Enemy;

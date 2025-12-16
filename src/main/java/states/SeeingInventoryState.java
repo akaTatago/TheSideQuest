@@ -6,7 +6,6 @@ import controller.Controller;
 import controller.SeeingInventoryController;
 import model.GUI;
 import model.Game;
-import model.Save;
 import model.inventory.Inventory;
 import model.menus.SeeingInventory;
 import model.enums.Command;
@@ -18,17 +17,15 @@ import java.io.IOException;
 
 public class SeeingInventoryState extends State<SeeingInventory> {
     private final World world;
-    private Save save;
 
-    public SeeingInventoryState(World world, Inventory inventory, Save save) {
+    public SeeingInventoryState(World world, Inventory inventory) {
         super(new SeeingInventory(inventory));
         this.world = world;
-        this.save = save;
     }
 
     @Override
     public Controller<SeeingInventory> getController() {
-        return new SeeingInventoryController(getModel(), world, save);
+        return new SeeingInventoryController(getModel(), world);
     }
 
     @Override

@@ -1,12 +1,14 @@
 package controller;
 
-import model.Save;
+import model.saves.Save;
 import model.elements.Enemy;
 import model.elements.SwordAttack;
 import model.enums.Command;
 import model.Game;
 import model.Position;
+import model.menus.saves.SaveBeforeClose;
 import model.world.World;
+import states.saves.SaveBeforeCloseState;
 
 import java.util.List;
 
@@ -15,15 +17,15 @@ public class WorldController extends Controller<World> {
     private final EnemyController enemyController;
     private Save save;
 
-    public WorldController(World world, Save save) {
+    public WorldController(World world) {
         super(world);
-        this.playerController = new PlayerCharacterController(world.getPlayer(), world, save);
+        this.playerController = new PlayerCharacterController(world.getPlayer(), world);
         this.enemyController = new EnemyController(world);
-        this.save = save;
     }
 
     @Override
     public void update(Game game, Command command) {
+        this.save = game.getSave();
         changeState(game, command);
         playerController.update(game, command);
         enemyController.update(game, command);
@@ -33,18 +35,15 @@ public class WorldController extends Controller<World> {
 
     public void changeState(Game game, Command command) {
         if (command == Command.CLOSE_GAME) {
-            game.setState(null);
-            return;
+            game.setState(new SaveBeforeCloseState(new SaveBeforeClose()));
         }
 
         if (command == Command.PAUSE) {
-            game.setState(new states.PauseMenuState(getModel(), save));
-            return;
+            game.setState(new states.PauseMenuState(getModel()));
         }
 
         if (command == Command.INVENTORY) {
-            game.setState(new states.SeeingInventoryState(getModel(), playerController.getModel().getInventory(), save));
-            return;
+            game.setState(new states.SeeingInventoryState(getModel(), playerController.getModel().getInventory()));
         }
     }
 ;

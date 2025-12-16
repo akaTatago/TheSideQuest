@@ -1,18 +1,15 @@
-package model.world;
+package model.saves;
 
 import model.Position;
-import model.Save;
 import model.elements.Item;
 import model.inventory.Inventory;
 
 import java.io.BufferedWriter;
 import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.nio.file.StandardOpenOption;
 import java.util.AbstractMap;
 import java.util.ArrayList;
 import java.util.List;
@@ -54,47 +51,21 @@ public class SavesParser {
         return !saves.isEmpty();
     }
 
-    private boolean hasSpecialChars(String string) {
-        Save temp = new Save(string);
-        return !temp.isValid();
-    }
-
     public boolean isValid(String string) {
         Save temp = new Save(string);
         return temp.isValid();
     }
 
-//    private boolean newSave(String saveName, String data) throws IOException {
-//        if (hasSpecialChars(saveName)) { return false; }
-//
-//        makeSavesDir();
-//
-//        if (!saveName.endsWith(".save")) {
-//            saveName += ".save";
-//        }
-//
-//        Path saveFile = SAVES_DIR.resolve(saveName);
-//        Files.writeString(saveFile, data,
-//                StandardOpenOption.CREATE,
-//                StandardOpenOption.TRUNCATE_EXISTING);
-//        return true;
-//    }
+    public boolean writeSave(Save save) throws IOException {
+        String saveFile = save.getSaveFile();
 
-    public boolean newSave(Save save) throws IOException {
-        String saveName = save.getSaveFile();
-
-        if (hasSpecialChars(saveName)) { return false; }
+        if (!save.isValid()) { return false; }
 
         makeSavesDir();
 
-        if (!saveName.endsWith(".save")) {
-            saveName += ".save";
-        }
+        Path savePath = SAVES_DIR.resolve(saveFile);
 
-        Path savePath = SAVES_DIR.resolve(saveName);
-        File file = savePath.toFile();
-
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(file))) {
+        try (BufferedWriter bw = Files.newBufferedWriter(savePath)) {
 
             bw.write("ROOM " +
                     save.getRoomID().getX() + " " +
@@ -128,21 +99,16 @@ public class SavesParser {
                 bw.newLine();
             }
 
-
         }
 
         return true;
     }
 
-    public Save load(String saveName) throws IOException {
-        if (!saveName.endsWith(".save")) {
-            saveName += ".save";
-        }
-
-        Path savePath = SAVES_DIR.resolve(saveName);
+    public Save load(String saveFile) throws IOException {
+        Path savePath = SAVES_DIR.resolve(saveFile);
         File file = savePath.toFile();
 
-        Save save = new Save(saveName);
+        Save save = new Save(saveFile);
 
         List<String> lines = Files.readAllLines(file.toPath());
         int i = 0;
@@ -200,12 +166,8 @@ public class SavesParser {
         return save;
     }
 
-    public void delete(String saveName) throws IOException {
-        if (!saveName.endsWith(".save")) {
-            saveName += ".save";
-        }
-
-        Path saveFile = SAVES_DIR.resolve(saveName);
-        Files.deleteIfExists(saveFile);
+    public void delete(String saveFile) throws IOException {
+        Path saveFilePath = SAVES_DIR.resolve(saveFile);
+        Files.deleteIfExists(saveFilePath);
     }
 }

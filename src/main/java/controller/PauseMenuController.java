@@ -1,14 +1,16 @@
 package controller;
 
 import model.Game;
-import model.Save;
+import model.saves.Save;
 import model.menus.PauseMenu;
 import model.menus.TitleMenu;
 import model.enums.Command;
-import model.world.SavesParser;
+import model.menus.saves.SaveBeforeClose;
+import model.saves.SavesParser;
 import model.world.World;
 import states.PlayingState;
 import states.TitleMenuState;
+import states.saves.SaveBeforeCloseState;
 
 import java.io.IOException;
 
@@ -16,17 +18,15 @@ public class PauseMenuController extends Controller<PauseMenu> {
     private final World world;
     private Save save;
 
-    public PauseMenuController(PauseMenu menu, World world, Save save) {
+    public PauseMenuController(PauseMenu menu, World world) {
         super(menu);
         this.world = world;
-        this.save = save;
     }
 
     @Override
     public void update(Game game, Command command) {
         if (command == Command.CLOSE_GAME) {
-            game.setState(null);
-            return;
+            game.setState(new SaveBeforeCloseState(new SaveBeforeClose()));
         }
         else if (command == Command.DOWN) {
             getModel().setSelectedButtonNext();
@@ -38,16 +38,17 @@ public class PauseMenuController extends Controller<PauseMenu> {
             String action = getModel().getSelectedButton().getName();
 
             if (action.equals("RESUME")) {
-                game.setState(new PlayingState(world, game.getGui(), save));
+                game.setState(new PlayingState(world, game.getGui()));
             }
             else if (action.equals("TITLE MENU")) {
                 game.setState(new TitleMenuState(new TitleMenu()));
                 // FIXME add "Are you sure you want to leave. Unsaved progress may be lost" or something
             }
             else if (action.equals("SAVE AND EXIT")) {
+                Save save = game.getSave();
                 SavesParser savesParser = new SavesParser();
                 try {
-                    if (savesParser.newSave(save)) {
+                    if (savesParser.writeSave(save)) {
                         game.setState(null);
                     } else {
                         System.out.println("ERROR while saving!");
@@ -60,7 +61,7 @@ public class PauseMenuController extends Controller<PauseMenu> {
                 // fixme add save to other savefile option
             }
             else if (action.equals("EXIT")) {
-                game.setState(null);
+                game.setState(new SaveBeforeCloseState(new SaveBeforeClose()));
             }
         }
     }

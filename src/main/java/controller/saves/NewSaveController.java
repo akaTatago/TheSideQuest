@@ -2,15 +2,11 @@ package controller.saves;
 
 import controller.Controller;
 import model.Game;
-import model.Save;
+import model.saves.Save;
 import model.enums.Command;
-import model.menus.TitleMenu;
 import model.menus.saves.NewSave;
-import model.menus.saves.SelectSave;
 import model.world.World;
 import states.PlayingState;
-import states.TitleMenuState;
-import states.saves.SelectSaveState;
 
 public class NewSaveController extends Controller<NewSave> {
     public NewSaveController(NewSave newSave) {
@@ -35,12 +31,13 @@ public class NewSaveController extends Controller<NewSave> {
                 int windowWidth = game.getGui().getWidth();
                 int windowHeight = game.getGui().getHeight();
 
-                game.setState(new PlayingState(new World(3, 3, windowWidth, windowHeight, save), game.getGui(), save));
+                game.setSave(save);
+                game.setState(new PlayingState(new World(3, 3, windowWidth, windowHeight, save), game.getGui()));
             }
         }
 
         if (command == Command.CLOSE_GAME) {
-            game.setState(new SelectSaveState(new SelectSave()));
+            game.goToPreviousState();
         }
     }
 

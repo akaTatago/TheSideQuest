@@ -1,6 +1,6 @@
 package controller;
 
-import model.Save;
+import model.saves.Save;
 import model.elements.SwordAttack;
 import model.elements.obstacles.EmptySpace;
 import model.elements.obstacles.LockedDoor;
@@ -16,15 +16,16 @@ public class PlayerCharacterController extends Controller<PlayerCharacter> {
     private World world;
     private Save save;
 
-    public PlayerCharacterController(PlayerCharacter player, World world, Save save) {
+    public PlayerCharacterController(PlayerCharacter player, World world) {
         super(player);
         this.world = world;
-        this.save = save;
     }
 
     @Override
     public void update(Game game, Command command) {
         getModel().decreaseCooldown();
+
+        this.save = game.getSave();
 
         if (command == Command.UP) getModel().setFacing(Direction.UP);
         if (command == Command.RIGHT) getModel().setFacing(Direction.RIGHT);

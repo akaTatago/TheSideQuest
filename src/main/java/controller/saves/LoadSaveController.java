@@ -2,17 +2,12 @@ package controller.saves;
 
 import controller.Controller;
 import model.Game;
-import model.Save;
+import model.saves.Save;
 import model.enums.Command;
-import model.menus.TitleMenu;
 import model.menus.saves.LoadSave;
-import model.menus.saves.SelectSave;
-import model.world.SavesParser;
+import model.saves.SavesParser;
 import model.world.World;
 import states.PlayingState;
-import states.State;
-import states.TitleMenuState;
-import states.saves.SelectSaveState;
 
 import java.io.IOException;
 
@@ -33,17 +28,15 @@ public class LoadSaveController extends Controller<LoadSave> {
             game.setState(null);
         }
 
-        SelectSaveState backState = new SelectSaveState(new SelectSave());
-
         if(command == Command.BACK) {
-            game.setState(backState);
+            game.goToPreviousState();
         }
 
         if (command == Command.SELECT) {
             if (!getModel().getSelectedButton().isSelectable()) return;
 
             if (getModel().getSelectedButton().getName().equals("GO BACK")) {
-                game.setState(backState);
+                game.goToPreviousState();
 
             } else { // Button refers to a save file
                 int windowWidth = game.getGui().getWidth();
@@ -54,12 +47,13 @@ public class LoadSaveController extends Controller<LoadSave> {
                 SavesParser savesParser = new SavesParser();
                 Save save = new Save(saveFile);
                 try {
-                    save = savesParser.load(saveFile);
+                    save = savesParser.load(save.getSaveFile());
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
 
-                game.setState(new PlayingState(new World(3, 3, windowWidth, windowHeight, save), game.getGui(), save));
+                game.setSave(save);
+                game.setState(new PlayingState(new World(3, 3, windowWidth, windowHeight, save), game.getGui()));
                 //FIXME
             }
         }

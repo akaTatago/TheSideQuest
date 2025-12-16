@@ -28,10 +28,8 @@ public class SelectSaveController extends Controller<SelectSave> {
             game.setState(null);
         }
 
-        TitleMenuState backState = new TitleMenuState(new TitleMenu());
-
         if(command == Command.BACK) {
-            game.setState(backState);
+            game.goToPreviousState();
         }
 
         if (command == Command.SELECT) {
@@ -46,7 +44,7 @@ public class SelectSaveController extends Controller<SelectSave> {
             }
 
             if (getModel().getSelectedButton().getName().equals("GO BACK")) {
-                game.setState(backState);
+                game.goToPreviousState();
             }
         }
     }

@@ -8,7 +8,6 @@ import controller.WorldController;
 import model.GUI;
 import model.Game;
 import model.InfoBar;
-import model.Save;
 import model.enums.Command;
 import model.world.World;
 import viewer.InfoBarViewer;
@@ -25,12 +24,11 @@ public class PlayingState extends State<World> {
     private final InfoBarController infoController;
     private final InfoBarViewer infoViewer;
 
-    public PlayingState(World world, GUI gui, Save save) {
+    public PlayingState(World world, GUI gui) {
         super(world);
 
-        this.worldController = new WorldController(world, save);
+        this.worldController = new WorldController(world);
         this.worldViewer = new WorldViewer(world);
-
 
         this.infoBar = new InfoBar(world.getPlayer().getHealth(), "NO QUESTS");
         this.infoController = new InfoBarController(infoBar, world.getPlayer());

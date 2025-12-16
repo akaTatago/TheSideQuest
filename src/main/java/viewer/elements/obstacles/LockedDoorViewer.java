@@ -12,10 +12,12 @@ public class LockedDoorViewer extends ObstacleViewer<LockedDoor> {
 
     public void draw(LockedDoor lockedDoor, TextGraphics graphics) {
         if (!lockedDoor.isOpen()) {
-            graphics.setForegroundColor(TextColor.Factory.fromString("#A52A2A")); // brown-ish
+            graphics.setForegroundColor(lockedDoor.getSprite().getColor()); // brown-ish
             graphics.enableModifiers(SGR.BOLD);
             graphics.putString(
-                    new TerminalPosition(lockedDoor.getPosition().getX(), lockedDoor.getPosition().getY()), "█");
+                    new TerminalPosition(lockedDoor.getPosition().getX(), lockedDoor.getPosition().getY()), lockedDoor.getSprite().getSymbol());
+
+            graphics.clearModifiers();
         }
     }
 }

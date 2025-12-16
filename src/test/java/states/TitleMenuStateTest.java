@@ -1,8 +1,8 @@
 package states;
 
-import model.TitleMenu;
+import model.menus.TitleMenu;
 import org.junit.jupiter.api.Test;
-import viewer.TitleMenuViewer;
+import viewer.menus.TitleMenuViewer;
 import viewer.Viewer;
 
 import static org.junit.jupiter.api.Assertions.*;

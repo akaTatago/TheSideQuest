@@ -2,9 +2,9 @@ package controller;
 
 import model.enums.Command;
 import model.Game;
-import model.TitleMenu;
-import states.PlayingState;
-import model.world.World;
+import model.menus.saves.SelectSave;
+import model.menus.TitleMenu;
+import states.saves.SelectSaveState;
 
 public class TitleMenuController extends Controller<TitleMenu>{
     public TitleMenuController(TitleMenu model) {
@@ -19,7 +19,7 @@ public class TitleMenuController extends Controller<TitleMenu>{
             getModel().setSelectedButtonPrevious();
         }
 
-        if(command == Command.CLOSE_GAME) {
+        if(command == Command.CLOSE_GAME || command == Command.FORCE_CLOSE_GAME) {
             game.setState(null);
         }
 
@@ -28,11 +28,11 @@ public class TitleMenuController extends Controller<TitleMenu>{
             int windowWidth = game.getGui().getWidth();
             int windowHeight = game.getGui().getHeight();
 
-             if (getModel().getSelectedButton().getName().equals("  Start  ")) {
-                 game.setState(new PlayingState(new World(3, 3, windowWidth, windowHeight), game.getGui()));
-
+             if (getModel().getSelectedButton().getName().equals("START")) {
+                 game.setState(new SelectSaveState(new SelectSave()));
              }
-             if (getModel().getSelectedButton().getName().equals("  Exit  ")) {
+
+             if (getModel().getSelectedButton().getName().equals("EXIT")) {
                  game.setState(null);
              }
         }

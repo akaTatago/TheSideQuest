@@ -1,17 +1,15 @@
 package model.world;
 
+import model.Position;
 import model.elements.Enemy;
 import model.elements.Item;
-import model.elements.obstacles.LockedDoor;
-import model.elements.obstacles.Obstacle;
+import model.elements.obstacles.*;
 import model.elements.NPC;
-import model.elements.obstacles.Wall;
-import model.elements.obstacles.Water;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class Room {
+    private Position roomID;
     private int width;
     private int height;
     private List<Wall> walls;
@@ -19,6 +17,7 @@ public class Room {
     private List<LockedDoor> lockedDoors;
     private List<Enemy> enemies;
     private List<NPC> npcs;
+    private List<Item> items;
 
     public Room(int width, int height) {
         this.width = width;
@@ -28,6 +27,19 @@ public class Room {
         this.walls = createWalls(); // default walls (all around)
         this.waters = new ArrayList<>();
         this.lockedDoors = new ArrayList<>();
+        this.roomID = new Position(-1, -1);
+        this.items = new ArrayList<>();
+    }
+
+    public Room(int width, int height, int roomX, int roomY) {
+        this.width = width;
+        this.height = height;
+        this.enemies = new ArrayList<>();
+        this.walls = createWalls(); // default walls (all around)
+        this.waters = new ArrayList<>();
+        this.lockedDoors = new ArrayList<>();
+        this.roomID = new Position(roomX, roomY);
+        this.items = new ArrayList<>();
     }
 
     private List<Wall> createWalls() {
@@ -115,17 +127,29 @@ public class Room {
 
     public void setWalls(List<Wall> walls) { this.walls = walls; }
 
+    public void addWall(Wall wall) {
+        this.walls.add(wall);
+    }
+
     public List<Water> getWaters() {
         return this.waters;
     }
 
     public void setWaters(List<Water> waters) { this.waters = waters; }
 
+    public void addWater(Water water) {
+        this.waters.add(water);
+    }
+
     public List<LockedDoor> getLockedDoors() {
         return this.lockedDoors;
     }
 
     public void setLockedDoors(List<LockedDoor> lockedDoors) { this.lockedDoors = lockedDoors; }
+
+    public void addLockedDoor(LockedDoor lockedDoor) {
+        this.lockedDoors.add(lockedDoor);
+    }
 
     public void addEnemy(Enemy enemy){
         this.enemies.add(enemy);
@@ -134,6 +158,22 @@ public class Room {
     public List<Enemy> getEnemies() {
         return enemies;
     }
+
+    public Position getRoomID() {
+        return roomID;
+    }
+
+    public void setRoomID(Position roomID) {
+        this.roomID = roomID;
+    }
+
+    public List<Item> getItems() {return items;}
+
+    public void setItems(List<Item> items) { this.items = items; }
+
+     public void addItem(Item item) {this.items.add(item);}
+
+    public void removeItem(Item item) {this.items.remove(item);}
 
     public void addNPC(NPC npc){ this.npcs.add(npc);}
 

@@ -20,6 +20,7 @@ public class PlayingState extends State<World> {
     private final WorldViewer worldViewer;
 
     private final InfoBar infoBar;
+    private final InfoBarController infoController;
     private final InfoBarViewer infoViewer;
 
     public PlayingState(World world, GUI gui) {
@@ -28,10 +29,9 @@ public class PlayingState extends State<World> {
         this.worldController = new WorldController(world);
         this.worldViewer = new WorldViewer(world);
 
-
-        this.infoBar = new InfoBar(67, "GO TALK TO THE NPC ");
-
-        this.infoViewer = new InfoBarViewer(40, gui.getWidth(), 8);
+        this.infoBar = new InfoBar(world.getPlayer().getHealth(), "NO QUESTS");
+        this.infoController = new InfoBarController(infoBar, world.getPlayer());
+        this.infoViewer = new InfoBarViewer(infoBar, gui.getHeight()-8, gui.getWidth(), 8);
     }
 
     @Override
@@ -48,11 +48,15 @@ public class PlayingState extends State<World> {
     public void update(Game game, GUI gui) throws IOException {
         Command command = getCommand(gui.getNextAction());
 
-        // Update the world
-        getController().update(game, command);
+        worldController.update(game, command); // FIXME
+        infoController.update(game, command);
 
-        // Draw world with infoBar below
-        getViewer().draw(gui, infoBar);
+        gui.clear();
+
+        worldViewer.draw(gui);
+        infoViewer.draw(gui);
+
+        gui.refresh();
     }
 
     protected Command getCommand(KeyStroke key) {
@@ -62,6 +66,7 @@ public class PlayingState extends State<World> {
         if (key.getKeyType() == KeyType.ArrowDown) return Command.DOWN;
         if (key.getKeyType() == KeyType.ArrowLeft) return Command.LEFT;
         if (key.getKeyType() == KeyType.ArrowRight) return Command.RIGHT;
+        if (key.getKeyType() == KeyType.Escape) return Command.PAUSE;
 
         if (key.getKeyType() == KeyType.Character) {
             char c = Character.toLowerCase(key.getCharacter());
@@ -71,11 +76,11 @@ public class PlayingState extends State<World> {
             if (c == 's') return Command.DOWN;
             if (c == 'a') return Command.LEFT;
             if (c == 'd') return Command.RIGHT;
-
+            if (c == 'c') return Command.PAUSE;
+            if (c == 'i') return Command.INVENTORY;
+            if (c == 'v') return Command.INVENTORY;
             if (key.isShiftDown()) return Command.INTERACT;
         }
-
-
 
         return super.getCommand(key);
     }

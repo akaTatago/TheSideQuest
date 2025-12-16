@@ -4,9 +4,9 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import controller.Controller;
 import controller.TitleMenuController;
-import model.TitleMenu;
+import model.menus.TitleMenu;
 import model.enums.Command;
-import viewer.TitleMenuViewer;
+import viewer.menus.TitleMenuViewer;
 import viewer.Viewer;
 
 public class TitleMenuState extends State<TitleMenu>{

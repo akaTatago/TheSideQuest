@@ -29,18 +29,26 @@ public abstract class State<T> {
     public abstract Viewer<T> getViewer();
 
     public void update(Game game, GUI gui) throws IOException {
+        gui.clear();
+
         KeyStroke key = gui.getNextAction();
         Command command = getCommand(key);
         controller.update(game, command);
         viewer.draw(gui);
+
+        gui.refresh();
     }
 
 
     protected Command getCommand(KeyStroke key) {
         if (key == null) return Command.NONE;
 
-        if (key.getKeyType() == KeyType.EOF) return Command.CLOSE_GAME;
-        if (key.getKeyType() == KeyType.Character && key.getCharacter() == 'q') return Command.CLOSE_GAME;
+        if (key.getKeyType() == KeyType.EOF) return Command.FORCE_CLOSE_GAME;
+        if (key.getKeyType() == KeyType.Escape) return Command.BACK;
+        if (key.getKeyType() == KeyType.Character) {
+            if (key.getCharacter() == 'q') return Command.CLOSE_GAME;
+            if (key.getCharacter() == 'c') return Command.BACK;
+        }
 
         return Command.NONE;
     }

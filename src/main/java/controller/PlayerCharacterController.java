@@ -1,7 +1,11 @@
 package controller;
 
+import model.elements.Item;
+import model.saves.Save;
 import model.elements.SwordAttack;
+import model.elements.obstacles.EmptySpace;
 import model.elements.obstacles.LockedDoor;
+import model.elements.obstacles.Obstacle;
 import model.enums.Command;
 import model.Game;
 import model.Position;
@@ -12,7 +16,8 @@ import model.world.World;
 import java.util.List;
 
 public class PlayerCharacterController extends Controller<PlayerCharacter> {
-    private World world;
+    private final World world;
+    private Save save;
 
     public PlayerCharacterController(PlayerCharacter player, World world) {
         super(player);
@@ -22,6 +27,8 @@ public class PlayerCharacterController extends Controller<PlayerCharacter> {
     @Override
     public void update(Game game, Command command) {
         getModel().decreaseCooldown();
+
+        this.save = game.getSave();
 
         if (command == Command.UP) getModel().setFacing(Direction.UP);
         if (command == Command.RIGHT) getModel().setFacing(Direction.RIGHT);
@@ -50,13 +57,40 @@ public class PlayerCharacterController extends Controller<PlayerCharacter> {
         Position currentPos = getModel().getPosition();
         int nextX = currentPos.getX() + dx;
         int nextY = currentPos.getY() + dy;
+        Position newPos = new Position(nextX, nextY);
 
-        if (world.getCurrentRoom().isPositionFree(nextX, nextY)) {
-            getModel().setPosition(new Position(nextX, nextY));
-        } else {
-            if (world.getCurrentRoom().positionObstacle(nextX, nextY).equals("lockedDoor")) {
-                // fixme add code to check the door key!
-                world.getCurrentRoom().positionLockedDoor(nextX, nextY).setOpened(true);
+        Obstacle obstacle = world.getCurrentRoom().positionObstacle(nextX, nextY);
+
+        boolean canMoveThrough = obstacle instanceof EmptySpace || (obstacle instanceof LockedDoor lockedDoor && lockedDoor.isOpen());
+
+        if (canMoveThrough) {
+            getModel().setPosition(newPos);
+            pickUpItems(newPos);
+
+            save.setPlayerPosition(newPos);
+        } else if (obstacle instanceof LockedDoor lockedDoor) {
+            // Check if player has the desired key in his inventory
+            if (world.getPlayer().getInventory().hasItem(lockedDoor.getKey())) {
+                // Open the door
+                lockedDoor.setOpened(true);
+
+                // Mark/Save this door as open in Save
+                Position roomID = world.getCurrentRoom().getRoomID();
+                save.addOpenedDoor(roomID.getX(), roomID.getY(), nextX, nextY);
+            }
+        }
+    }
+
+    private void pickUpItems(Position position) {
+        List<Item> items = world.getCurrentRoom().getItems();
+
+        for (int i = items.size() - 1; i >= 0; i--) {
+            Item item = items.get(i);
+            if (item.getPosition().equals(position)){
+                getModel().getInventory().addItem(item, 1);
+                items.remove(i);
+
+                break;
             }
         }
     }

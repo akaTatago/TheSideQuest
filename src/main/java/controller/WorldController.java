@@ -1,17 +1,23 @@
 package controller;
 
+import model.elements.Item;
+import model.elements.ItemFactory;
+import model.saves.Save;
 import model.elements.Enemy;
 import model.elements.SwordAttack;
 import model.enums.Command;
 import model.Game;
 import model.Position;
+import model.menus.saves.SaveBeforeClose;
 import model.world.World;
+import states.saves.SaveBeforeCloseState;
 
 import java.util.List;
 
 public class WorldController extends Controller<World> {
     private final PlayerCharacterController playerController;
     private final EnemyController enemyController;
+    private Save save;
 
     public WorldController(World world) {
         super(world);
@@ -21,17 +27,33 @@ public class WorldController extends Controller<World> {
 
     @Override
     public void update(Game game, Command command) {
-        if (command == Command.CLOSE_GAME) {
-            game.setState(null);
-            return;
-        }
+        this.save = game.getSave();
 
+        if (getModel().getPlayer().getInventory().isEmpty() && !save.getInventory().isEmpty())
+            getModel().getPlayer().getInventory().setRawInventory(save.getInventory());
+        save.setInventory(getModel().getPlayer().getInventory());
+
+        changeState(game, command);
         playerController.update(game, command);
         enemyController.update(game, command);
         manageSwordAttack();
         checkRoomTransition();
     }
 
+    public void changeState(Game game, Command command) {
+        if (command == Command.CLOSE_GAME || command == Command.FORCE_CLOSE_GAME) {
+            game.setState(new SaveBeforeCloseState(new SaveBeforeClose()));
+        }
+
+        if (command == Command.PAUSE) {
+            game.setState(new states.PauseMenuState(getModel()));
+        }
+
+        if (command == Command.INVENTORY) {
+            game.setState(new states.SeeingInventoryState(getModel(), playerController.getModel().getInventory()));
+        }
+    }
+;
     private void manageSwordAttack() {
         SwordAttack attack = getModel().getCurrentAttack();
 
@@ -54,18 +76,22 @@ public class WorldController extends Controller<World> {
         if (playerPos.getX() <= 0) {
             world.changeRoom(-1, 0);
             playerPos.setX(roomWidth - 2);
+            save.setRoomID(world.getCurrentRoom().getRoomID());
         }
         else if (playerPos.getX() >= roomWidth - 1) {
             world.changeRoom(1, 0);
             playerPos.setX(1);
+            save.setRoomID(world.getCurrentRoom().getRoomID());
         }
         else if (playerPos.getY() <= 0) {
             world.changeRoom(0, -1);
             playerPos.setY(roomHeight - 2);
+            save.setRoomID(world.getCurrentRoom().getRoomID());
         }
         else if (playerPos.getY() >= roomHeight - 1) {
             world.changeRoom(0, 1);
             playerPos.setY(1);
+            save.setRoomID(world.getCurrentRoom().getRoomID());
         }
     }
 
@@ -92,12 +118,23 @@ public class WorldController extends Controller<World> {
                 }
 
                 if (enemy.getHealth() <= 0) {
+                    drop(enemy);
                     enemies.remove(i);
                     continue;
                 }
 
                 attack.setHasHit(true);
                 return;
+            }
+        }
+    }
+
+    private void drop(Enemy enemy){
+        if(Math.random()< enemy.getDropChance()){
+            Item item = ItemFactory.createItem(enemy.getDropItemCode(), enemy.getPosition().getX(), enemy.getPosition().getY());
+
+            if (item != null) {
+                getModel().getCurrentRoom().addItem(item);
             }
         }
     }

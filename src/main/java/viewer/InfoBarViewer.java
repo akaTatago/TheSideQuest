@@ -4,30 +4,31 @@ import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import com.googlecode.lanterna.screen.Screen;
+import model.GUI;
 import model.InfoBar;
 
-public class InfoBarViewer {
-    private int startRow;
-    private int width;
-    private int height;
+import java.io.IOException;
 
-    public InfoBarViewer(int startRow, int width, int height) {
+public class InfoBarViewer extends Viewer<InfoBar> {
+    private final int startRow;
+    private final int width;
+    private final int height;
+
+    public InfoBarViewer(InfoBar model, int startRow, int width, int height) {
+        super(model);
         this.startRow = startRow;
         this.width = width;
         this.height = height;
     }
 
-    public void draw(InfoBar infoBar, TextGraphics tg) {
+    @Override
+    protected void drawElements(GUI gui) {
+        TextGraphics tg = gui.getScreen().newTextGraphics();
 
-
-        // Limpa a área da HUD
         tg.setBackgroundColor(TextColor.ANSI.BLACK);
         tg.fillRectangle(new TerminalPosition(0, startRow), new TerminalSize(width, height), ' ');
 
-        // Desenha os dados da HUD
         tg.setForegroundColor(TextColor.ANSI.WHITE);
-        tg.putString(1, startRow, "Health: " + infoBar.getHealth() + " | Quest: " + infoBar.getQuest());
-
+        tg.putString(1, startRow, "Health: " + getModel().getHealth() + " | Quest: " + getModel().getQuest());
     }
 }

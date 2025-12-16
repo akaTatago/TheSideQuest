@@ -1,5 +1,6 @@
 package model.world;
 
+import model.Position;
 import model.elements.Enemy;
 import model.elements.Item;
 import model.elements.obstacles.*;
@@ -8,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Room {
+    private Position roomID;
     private int width;
     private int height;
     private List<Wall> walls;
@@ -22,6 +24,17 @@ public class Room {
         this.walls = createWalls(); // default walls (all around)
         this.waters = new ArrayList<>();
         this.lockedDoors = new ArrayList<>();
+        this.roomID = new Position(-1, -1);
+    }
+
+    public Room(int width, int height, int roomX, int roomY) {
+        this.width = width;
+        this.height = height;
+        this.enemies = new ArrayList<>();
+        this.walls = createWalls(); // default walls (all around)
+        this.waters = new ArrayList<>();
+        this.lockedDoors = new ArrayList<>();
+        this.roomID = new Position(roomX, roomY);
     }
 
     private List<Wall> createWalls() {
@@ -125,5 +138,13 @@ public class Room {
 
     public List<Enemy> getEnemies() {
         return enemies;
+    }
+
+    public Position getRoomID() {
+        return roomID;
+    }
+
+    public void setRoomID(Position roomID) {
+        this.roomID = roomID;
     }
 }

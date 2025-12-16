@@ -31,7 +31,7 @@ public class LoadSave extends Menu {
 
         options.addAll(saves.stream()
                 .map(name -> new OptionButton(
-                        name,
+                        name.replace(".save", ""),
                         TextColor.ANSI.WHITE,
                         TextColor.ANSI.WHITE_BRIGHT
                 ))

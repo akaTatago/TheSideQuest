@@ -35,7 +35,7 @@ public class NewSaveController extends Controller<NewSave> {
                 int windowWidth = game.getGui().getWidth();
                 int windowHeight = game.getGui().getHeight();
 
-                game.setState(new PlayingState(new World(3, 3, windowWidth, windowHeight), game.getGui(), save));
+                game.setState(new PlayingState(new World(3, 3, windowWidth, windowHeight, save), game.getGui(), save));
             }
         }
 

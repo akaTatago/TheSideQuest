@@ -1,6 +1,7 @@
 package model.world;
 
 import model.Position;
+import model.Save;
 import model.elements.Item;
 import model.elements.obstacles.LockedDoor;
 import model.elements.Enemy;
@@ -10,6 +11,7 @@ import model.elements.obstacles.Water;
 
 import java.io.*;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
@@ -19,13 +21,15 @@ public class RoomParser {
     private int roomWidth;
     private int roomHeight;
     private enum states {READY, POS, EXTRA, DESIGN};
+    private Save save;
 
-    public RoomParser(String fileName, Room[][] rooms, int roomWidth, int roomHeight) throws IOException {
+    public RoomParser(String fileName, Room[][] rooms, int roomWidth, int roomHeight, Save save) throws IOException {
         InputStream inputStream = getClass().getResourceAsStream(fileName);
         bufferedReader = new BufferedReader(new InputStreamReader(Objects.requireNonNull(inputStream)));
         this.rooms = rooms;
         this.roomWidth = roomWidth;
         this.roomHeight = roomHeight;
+        this.save = save;
     }
 
     public void parseRooms() throws IOException {
@@ -53,6 +57,7 @@ public class RoomParser {
                 if (room == null || x == -1 || y == -1 || state != states.DESIGN) throw new RuntimeException();
 
                 room.setLockedDoors(lockedDoors);
+                room.setRoomID(new Position(x, y));
 
                 rooms[x][y] = room;
 
@@ -113,6 +118,9 @@ public class RoomParser {
                     } else
                     if (c == 'L') {
                         Objects.requireNonNull(lockedDoors).get(ld).setPosition(new Position(i, roomY));
+                        List<Integer> doorID = Arrays.asList(x, y, i, roomY);
+                        if (save.getOpenedDoors().contains(doorID))
+                            Objects.requireNonNull(lockedDoors).get(ld).setOpened(true);
                         ld++;
                     }
                     if(c == 'Z'){

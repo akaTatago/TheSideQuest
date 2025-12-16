@@ -18,9 +18,13 @@ public class Save {
         if (!this.saveFile.contains(".save")) this.saveFile += ".save";
 
         roomID = new Position(0, 0);
-        playerPosition = new Position(0, 0);
+        playerPosition = new Position(-1, -1);
         inventory = new Inventory();
         openedDoors = new ArrayList<>();
+    }
+
+    public boolean isEmpty() {
+        return playerPosition.equals(new Position(-1, -1));
     }
 
     public boolean isValid(String name) {

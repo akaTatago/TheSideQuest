@@ -7,11 +7,14 @@ import model.enums.Command;
 import model.menus.TitleMenu;
 import model.menus.saves.LoadSave;
 import model.menus.saves.SelectSave;
+import model.world.SavesParser;
 import model.world.World;
 import states.PlayingState;
 import states.State;
 import states.TitleMenuState;
 import states.saves.SelectSaveState;
+
+import java.io.IOException;
 
 public class LoadSaveController extends Controller<LoadSave> {
     public LoadSaveController(LoadSave loadSave) {
@@ -47,9 +50,16 @@ public class LoadSaveController extends Controller<LoadSave> {
                 int windowHeight = game.getGui().getHeight();
 
                 String saveFile = getModel().getSelectedButton().getName();
-                Save save = new Save(saveFile);
 
-                game.setState(new PlayingState(new World(3, 3, windowWidth, windowHeight), game.getGui(), save));
+                SavesParser savesParser = new SavesParser();
+                Save save = new Save(saveFile);
+                try {
+                    save = savesParser.load(saveFile);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+
+                game.setState(new PlayingState(new World(3, 3, windowWidth, windowHeight, save), game.getGui(), save));
                 //FIXME
             }
         }

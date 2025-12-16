@@ -17,7 +17,7 @@ public class WorldController extends Controller<World> {
 
     public WorldController(World world, Save save) {
         super(world);
-        this.playerController = new PlayerCharacterController(world.getPlayer(), world);
+        this.playerController = new PlayerCharacterController(world.getPlayer(), world, save);
         this.enemyController = new EnemyController(world);
         this.save = save;
     }
@@ -70,18 +70,22 @@ public class WorldController extends Controller<World> {
         if (playerPos.getX() <= 0) {
             world.changeRoom(-1, 0);
             playerPos.setX(roomWidth - 2);
+            save.setRoomID(world.getCurrentRoom().getRoomID());
         }
         else if (playerPos.getX() >= roomWidth - 1) {
             world.changeRoom(1, 0);
             playerPos.setX(1);
+            save.setRoomID(world.getCurrentRoom().getRoomID());
         }
         else if (playerPos.getY() <= 0) {
             world.changeRoom(0, -1);
             playerPos.setY(roomHeight - 2);
+            save.setRoomID(world.getCurrentRoom().getRoomID());
         }
         else if (playerPos.getY() >= roomHeight - 1) {
             world.changeRoom(0, 1);
             playerPos.setY(1);
+            save.setRoomID(world.getCurrentRoom().getRoomID());
         }
     }
 

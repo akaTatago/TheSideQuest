@@ -1,5 +1,6 @@
 package controller;
 
+import model.Save;
 import model.elements.SwordAttack;
 import model.elements.obstacles.EmptySpace;
 import model.elements.obstacles.LockedDoor;
@@ -13,10 +14,12 @@ import model.world.World;
 
 public class PlayerCharacterController extends Controller<PlayerCharacter> {
     private World world;
+    private Save save;
 
-    public PlayerCharacterController(PlayerCharacter player, World world) {
+    public PlayerCharacterController(PlayerCharacter player, World world, Save save) {
         super(player);
         this.world = world;
+        this.save = save;
     }
 
     @Override
@@ -50,16 +53,22 @@ public class PlayerCharacterController extends Controller<PlayerCharacter> {
         Position currentPos = getModel().getPosition();
         int nextX = currentPos.getX() + dx;
         int nextY = currentPos.getY() + dy;
+        Position newPos = new Position(nextX, nextY);
 
         Obstacle obstacle = world.getCurrentRoom().positionObstacle(nextX, nextY);
 
         boolean canMoveThrough = obstacle instanceof EmptySpace || (obstacle instanceof LockedDoor lockedDoor && lockedDoor.isOpen());
 
         if (canMoveThrough) {
-            getModel().setPosition(new Position(nextX, nextY));
+            getModel().setPosition(newPos);
+
+            save.setPlayerPosition(newPos);
         } else if (obstacle instanceof LockedDoor lockedDoor) {
             // fixme add code to check the door key!
             lockedDoor.setOpened(true);
+
+            Position roomID = world.getCurrentRoom().getRoomID();
+            save.addOpenedDoor(roomID.getX(), roomID.getY(), nextX, nextY);
         }
     }
 

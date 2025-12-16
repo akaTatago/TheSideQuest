@@ -1,5 +1,7 @@
 package model.world;
 
+import model.Position;
+import model.Save;
 import model.elements.EnemyFactory;
 import model.elements.PlayerCharacter;
 import model.elements.SwordAttack;
@@ -16,10 +18,9 @@ public class World {
     private int currentRoomY;
     private PlayerCharacter player;
     private SwordAttack currentAttack;
-    private SavesParser savesParser;
-    private String currentSave;
+    private Save save;
 
-    public World(int width, int height, int roomWidth, int roomHeight) {
+    public World(int width, int height, int roomWidth, int roomHeight, Save save) {
         this.width = width;
         this.height = height;
         this.rooms = new Room[width][height];
@@ -27,13 +28,14 @@ public class World {
         this.roomWidth = roomWidth;
         this.roomHeight = roomHeight-8;
 
-        this.savesParser = new SavesParser();
-        if (!savesParser.hasSaves()) {
+        this.save = save;
 
-        }
+        Position startingPos = new Position(roomWidth / 2, roomHeight / 2);
+        if (!save.isEmpty())
+            startingPos = this.save.getPlayerPosition();
 
-        this.player = new PlayerCharacter(roomWidth / 2, roomHeight / 2);
-        //fixme player spawn at last pos
+        this.player = new PlayerCharacter(startingPos.getX(), startingPos.getY());
+
         this.currentAttack = null;
 
         try {
@@ -44,18 +46,21 @@ public class World {
 
         this.currentRoomX = 0;
         this.currentRoomY = 0;
-        //fixme
+        if (!save.isEmpty()) {
+            this.currentRoomX = save.getRoomID().getX();
+            this.currentRoomY = save.getRoomID().getY();
+        }
     }
 
     private void generateRooms() throws IOException {
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
-                rooms[x][y] = new Room(roomWidth, roomHeight);
+                rooms[x][y] = new Room(roomWidth, roomHeight, x, y);
                 rooms[x][y].addEnemy(EnemyFactory.createZombie(roomWidth / 2 + 10, roomHeight / 2 + 10));
             }
         }
 
-        RoomParser roomParser = new RoomParser("/Rooms/rooms.txt", rooms, roomWidth, roomHeight);
+        RoomParser roomParser = new RoomParser("/Rooms/rooms.txt", rooms, roomWidth, roomHeight, save);
         roomParser.parseRooms();
         this.rooms = roomParser.getRooms();
     }

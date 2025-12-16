@@ -1,5 +1,7 @@
 package controller;
 
+import model.elements.Item;
+import model.elements.ItemFactory;
 import model.saves.Save;
 import model.elements.Enemy;
 import model.elements.SwordAttack;
@@ -111,12 +113,23 @@ public class WorldController extends Controller<World> {
                 }
 
                 if (enemy.getHealth() <= 0) {
+                    drop(enemy);
                     enemies.remove(i);
                     continue;
                 }
 
                 attack.setHasHit(true);
                 return;
+            }
+        }
+    }
+
+    private void drop(Enemy enemy){
+        if(Math.random()< enemy.getDropChance()){
+            Item item = ItemFactory.createItem(enemy.getDropItemCode(), enemy.getPosition().getX(), enemy.getPosition().getY());
+
+            if (item != null) {
+                getModel().getCurrentRoom().addItem(item);
             }
         }
     }

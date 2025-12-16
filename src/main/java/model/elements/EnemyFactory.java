@@ -18,7 +18,7 @@ public class EnemyFactory {
     }
 
     public static Enemy createZombie(int x, int y) {
-        Enemy enemy = new Enemy(x, y, 20, 1, new FollowStrategy());
+        Enemy enemy = new Enemy(x, y, 20, 1, new FollowStrategy(), 'C', 0.20);
         enemy.setSprite(new Sprite("Z", "#326627"));
         return enemy;
     }

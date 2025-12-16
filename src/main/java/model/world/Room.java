@@ -16,6 +16,7 @@ public class Room {
     private List<Water> waters;
     private List<LockedDoor> lockedDoors;
     private List<Enemy> enemies;
+    private List<Item> items;
 
     public Room(int width, int height) {
         this.width = width;
@@ -25,6 +26,7 @@ public class Room {
         this.waters = new ArrayList<>();
         this.lockedDoors = new ArrayList<>();
         this.roomID = new Position(-1, -1);
+        this.items = new ArrayList<>();
     }
 
     public Room(int width, int height, int roomX, int roomY) {
@@ -35,6 +37,7 @@ public class Room {
         this.waters = new ArrayList<>();
         this.lockedDoors = new ArrayList<>();
         this.roomID = new Position(roomX, roomY);
+        this.items = new ArrayList<>();
     }
 
     private List<Wall> createWalls() {
@@ -147,4 +150,12 @@ public class Room {
     public void setRoomID(Position roomID) {
         this.roomID = roomID;
     }
+
+    public List<Item> getItems() {return items;}
+
+    public void setItems(List<Item> items) { this.items = items; }
+
+     public void addItem(Item item) {this.items.add(item);}
+
+    public void removeItem(Item item) {this.items.remove(item);}
 }

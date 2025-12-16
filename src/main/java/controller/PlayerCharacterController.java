@@ -1,5 +1,6 @@
 package controller;
 
+import model.elements.Item;
 import model.saves.Save;
 import model.elements.SwordAttack;
 import model.elements.obstacles.EmptySpace;
@@ -11,6 +12,8 @@ import model.Position;
 import model.elements.PlayerCharacter;
 import model.enums.Direction;
 import model.world.World;
+
+import java.util.List;
 
 public class PlayerCharacterController extends Controller<PlayerCharacter> {
     private World world;
@@ -62,6 +65,7 @@ public class PlayerCharacterController extends Controller<PlayerCharacter> {
 
         if (canMoveThrough) {
             getModel().setPosition(newPos);
+            pickUpItems(newPos);
 
             save.setPlayerPosition(newPos);
         } else if (obstacle instanceof LockedDoor lockedDoor) {
@@ -70,6 +74,20 @@ public class PlayerCharacterController extends Controller<PlayerCharacter> {
 
             Position roomID = world.getCurrentRoom().getRoomID();
             save.addOpenedDoor(roomID.getX(), roomID.getY(), nextX, nextY);
+        }
+    }
+
+    private void pickUpItems(Position position) {
+        List<Item> items = world.getCurrentRoom().getItems();
+
+        for (int i = items.size() - 1; i >= 0; i--) {
+            Item item = items.get(i);
+            if (item.getPosition().equals(position)){
+                getModel().getInventory().addItem(item, 1);
+                items.remove(i);
+
+                break;
+            }
         }
     }
 

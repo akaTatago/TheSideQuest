@@ -7,6 +7,11 @@ public class Item extends Element{
         this.name = name;
     }
 
+    public Item (int x, int y, String name, Sprite sprite) {
+        super(x, y, sprite);
+        this.name = name;
+    }
+
     public String getName() { return name; }
 
     public void setName(String name) { this.name = name; }

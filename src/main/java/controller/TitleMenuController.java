@@ -19,7 +19,7 @@ public class TitleMenuController extends Controller<TitleMenu>{
             getModel().setSelectedButtonPrevious();
         }
 
-        if(command == Command.CLOSE_GAME) {
+        if(command == Command.CLOSE_GAME || command == Command.FORCE_CLOSE_GAME) {
             game.setState(null);
         }
 

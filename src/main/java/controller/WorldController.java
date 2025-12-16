@@ -39,7 +39,7 @@ public class WorldController extends Controller<World> {
     }
 
     public void changeState(Game game, Command command) {
-        if (command == Command.CLOSE_GAME) {
+        if (command == Command.CLOSE_GAME || command == Command.FORCE_CLOSE_GAME) {
             game.setState(new SaveBeforeCloseState(new SaveBeforeClose()));
         }
 

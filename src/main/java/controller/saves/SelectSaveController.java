@@ -24,7 +24,7 @@ public class SelectSaveController extends Controller<SelectSave> {
             getModel().setSelectedButtonPrevious();
         }
 
-        if(command == Command.CLOSE_GAME) {
+        if(command == Command.CLOSE_GAME || command == Command.FORCE_CLOSE_GAME) {
             game.setState(null);
         }
 

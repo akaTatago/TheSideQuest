@@ -8,8 +8,8 @@ import java.util.*;
 public class Save {
     private Position roomID;
     private Position playerPosition;
-    private final String saveFile;
-    private final String saveName;
+    private String saveFile;
+    private String saveName;
     private Inventory inventory;
     private List<List<Integer>> openedDoors;
     // (roomX roomY posX posY) -> has a lockedDoor that was opened
@@ -24,6 +24,13 @@ public class Save {
         playerPosition = new Position(-1, -1);
         inventory = new Inventory();
         openedDoors = new ArrayList<>();
+    }
+
+    public void setSaveFile(String saveFile) {
+        if (!saveFile.contains(".save")) this.saveFile = saveFile + ".save";
+        else this.saveFile = saveFile;
+
+        saveName = saveFile.replace(".save", "");
     }
 
     public boolean isEmpty() {

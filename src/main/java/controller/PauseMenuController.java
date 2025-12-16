@@ -1,6 +1,7 @@
 package controller;
 
 import model.Game;
+import model.menus.saves.SaveBeforeMenu;
 import model.saves.Save;
 import model.menus.PauseMenu;
 import model.menus.TitleMenu;
@@ -11,6 +12,7 @@ import model.world.World;
 import states.PlayingState;
 import states.TitleMenuState;
 import states.saves.SaveBeforeCloseState;
+import states.saves.SaveBeforeMenuState;
 
 import java.io.IOException;
 
@@ -34,6 +36,9 @@ public class PauseMenuController extends Controller<PauseMenu> {
         else if (command == Command.UP) {
             getModel().setSelectedButtonPrevious();
         }
+        else if (command == Command.BACK) {
+            game.goToPreviousState();
+        }
         else if (command == Command.SELECT) {
             String action = getModel().getSelectedButton().getName();
 
@@ -41,8 +46,7 @@ public class PauseMenuController extends Controller<PauseMenu> {
                 game.setState(new PlayingState(world, game.getGui()));
             }
             else if (action.equals("TITLE MENU")) {
-                game.setState(new TitleMenuState(new TitleMenu()));
-                // FIXME add "Are you sure you want to leave. Unsaved progress may be lost" or something
+                game.setState(new SaveBeforeMenuState(new SaveBeforeMenu()));
             }
             else if (action.equals("SAVE AND EXIT")) {
                 Save save = game.getSave();

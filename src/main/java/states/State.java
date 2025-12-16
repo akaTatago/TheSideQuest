@@ -47,6 +47,7 @@ public abstract class State<T> {
         if (key.getKeyType() == KeyType.Escape) return Command.BACK;
         if (key.getKeyType() == KeyType.Character) {
             if (key.getCharacter() == 'q') return Command.CLOSE_GAME;
+            if (key.getCharacter() == 'c') return Command.BACK;
         }
 
         return Command.NONE;

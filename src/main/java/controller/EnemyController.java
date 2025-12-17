@@ -51,5 +51,7 @@ public class EnemyController extends Controller<World> {
         if (getModel().getCurrentRoom().isPositionFree(nextPos.getX(), nextPos.getY())) {
             enemy.setPosition(nextPos);
         }
+
+        enemy.updateColorByHealth();
     }
 }

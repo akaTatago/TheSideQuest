@@ -28,8 +28,8 @@ public class NewSaveController extends Controller<NewSave> {
                 String saveName = getModel().getName();
                 Save save = new Save(saveName);
 
-                int windowWidth = game.getGui().getWidth();
-                int windowHeight = game.getGui().getHeight();
+                int windowWidth = game.getGui().getColumns();
+                int windowHeight = game.getGui().getRows();
 
                 game.setSave(save);
                 game.setState(new PlayingState(new World(3, 3, windowWidth, windowHeight, save), game.getGui()));

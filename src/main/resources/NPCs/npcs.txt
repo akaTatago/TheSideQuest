@@ -1,4 +1,1 @@
-Bob:3,4
-Robin:4,4:Quest:Help Batman!:0:1
-Maria:4,3:FindQuest:Find the key!:1:0:green key
-Batman:3,3:HuntQuest:Kill JOKER.:0:0:enemy data here
+0,0:Robin:10,10:Quest:Help Batman!

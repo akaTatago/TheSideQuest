@@ -4,6 +4,7 @@ import model.Game;
 import model.InfoBar;
 import model.elements.PlayerCharacter;
 import model.enums.Command;
+import model.quests.Quest;
 
 public class InfoBarController extends Controller<InfoBar> {
     private final PlayerCharacter player;
@@ -16,9 +17,13 @@ public class InfoBarController extends Controller<InfoBar> {
     @Override
     public void update(Game game, Command command) {
         getModel().setHealth(player.getHealth());
+
+        Quest activeQuest = player.getActiveQuest();
+        if (activeQuest != null) {
+            getModel().setQuest(activeQuest.getDescription());
+        } else {
+            getModel().setQuest("NO QUESTS");
+        }
     }
 
-    /*public void updateQuest(String newQuest) {
-        getModel().setQuest(newQuest);                  IMPLEMENTAR CLASSE QUEST PRIMEIRO
-    }*/
 }

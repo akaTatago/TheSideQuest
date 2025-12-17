@@ -1,6 +1,7 @@
 package controller;
 
 import model.elements.Item;
+import model.elements.NPC;
 import model.saves.Save;
 import model.elements.SwordAttack;
 import model.elements.obstacles.EmptySpace;
@@ -51,6 +52,10 @@ public class PlayerCharacterController extends Controller<PlayerCharacter> {
         if (command == Command.RIGHT) dx = 1;
 
         if (dx != 0 || dy != 0) movePlayer(dx, dy);
+
+        if (command == Command.INTERACT) {
+            tryInteract();
+        }
     }
 
     private void movePlayer(int dx, int dy) {
@@ -108,5 +113,24 @@ public class PlayerCharacterController extends Controller<PlayerCharacter> {
         }
 
         world.setAttack(new SwordAttack(x, y));
+    }
+
+    private void tryInteract() {
+        Position playerPos = getModel().getPosition();
+        Position targetPos = new Position(playerPos.getX(), playerPos.getY());
+
+        switch (getModel().getFacing()) {
+            case UP: targetPos.setY(targetPos.getY() - 1); break;
+            case DOWN: targetPos.setY(targetPos.getY() + 1); break;
+            case LEFT: targetPos.setX(targetPos.getX() - 1); break;
+            case RIGHT: targetPos.setX(targetPos.getX() + 1); break;
+        }
+
+
+        NPC npc = world.getCurrentRoom().getNPCAt(targetPos.getX(), targetPos.getY());
+
+        if (npc != null) {
+            npc.interact(getModel());
+        }
     }
 }

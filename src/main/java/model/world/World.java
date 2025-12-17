@@ -1,12 +1,14 @@
 package model.world;
 
 import model.Position;
+import model.elements.NPCParser;
 import model.saves.Save;
 import model.elements.EnemyFactory;
 import model.elements.PlayerCharacter;
 import model.elements.SwordAttack;
 
 import java.io.IOException;
+import java.util.List;
 
 public class World {
     private Room[][] rooms;
@@ -40,6 +42,7 @@ public class World {
 
         try {
             generateRooms();
+            loadNPCs();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -63,6 +66,20 @@ public class World {
         RoomParser roomParser = new RoomParser("/Rooms/rooms.txt", rooms, roomWidth, roomHeight, save);
         roomParser.parseRooms();
         this.rooms = roomParser.getRooms();
+    }
+
+    private void loadNPCs() throws IOException {
+        NPCParser parser = new NPCParser("/NPCs/npcs.txt");
+        List<NPCParser.NPCData> npcDataList = parser.parse();
+
+        for (NPCParser.NPCData data : npcDataList) {
+            int roomX = data.roomID.getX();
+            int roomY = data.roomID.getY();
+
+            if (roomX >= 0 && roomX < width && roomY >= 0 && roomY < height) {
+                rooms[roomX][roomY].addNPC(data.npc);
+            }
+        }
     }
 
     public Room getCurrentRoom() {

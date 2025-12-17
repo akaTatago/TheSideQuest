@@ -39,8 +39,8 @@ public class LoadSaveController extends Controller<LoadSave> {
                 game.goToPreviousState();
 
             } else { // Button refers to a save file
-                int windowWidth = game.getGui().getWidth();
-                int windowHeight = game.getGui().getHeight();
+                int windowWidth = game.getGui().getColumns();
+                int windowHeight = game.getGui().getRows();
 
                 String saveFile = getModel().getSelectedButton().getName();
 

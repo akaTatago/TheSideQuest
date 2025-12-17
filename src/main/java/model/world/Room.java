@@ -85,23 +85,35 @@ public class Room {
         return true; // Empty space
     }
 
-    public String positionObstacle(int x, int y) {
+// Em model/world/Room.java
+
+    public Obstacle positionObstacle(int x, int y) {
         for (Wall wall : walls) {
-            if (wall.getPosition().getX() == x && wall.getPosition().getY() == y) {
-                return "wall"; // there is a wall at the desired pos
-            }
+            if (wall.getPosition().getX() == x && wall.getPosition().getY() == y) return wall;
         }
-        for (Water water : waters) {
-            if (water.getPosition().getX() == x && water.getPosition().getY() == y) {
-                return "water"; // there is water at the desired pos
-            }
-        }
+
         for (LockedDoor lockedDoor : lockedDoors) {
             if (lockedDoor.getPosition().getX() == x && lockedDoor.getPosition().getY() == y) {
-                return "lockedDoor"; // there is a lockedDoor at the desired pos
+                return lockedDoor;
             }
         }
-        return "empty";
+
+        for (Water water : waters) {
+            if (water.getPosition().getX() == x && water.getPosition().getY() == y) return water;
+        }
+
+        for (Enemy enemy : enemies) {
+            if (enemy.getPosition().getX() == x && enemy.getPosition().getY() == y) {
+                return new Wall(x, y);
+            }
+        }
+        for (NPC npc : npcs) {
+            if (npc.getPosition().getX() == x && npc.getPosition().getY() == y) {
+                return new Wall(x, y);
+            }
+        }
+
+        return new EmptySpace(x, y);
     }
 
     public LockedDoor positionLockedDoor(int x, int y) {
@@ -179,5 +191,14 @@ public class Room {
 
     public List<NPC> getNPC() {
         return npcs;
+    }
+
+    public NPC getNPCAt(int x, int y) {
+        for (NPC npc : npcs) {
+            if (npc.getPosition().getX() == x && npc.getPosition().getY() == y) {
+                return npc;
+            }
+        }
+        return null;
     }
 }

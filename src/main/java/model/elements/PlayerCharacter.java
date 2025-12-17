@@ -1,12 +1,41 @@
 package model.elements;
 
-public class PlayerCharacter extends EntityWithInventory {
+import model.inventory.Inventory;
+import model.quests.Quest;
+
+public class PlayerCharacter extends Entity implements HasInventory, Health {
+    private final Inventory inventory;
+    private int health;
     private int attackCooldown;
+    private Quest activeQuest;
 
     public PlayerCharacter(int x, int y) {
-        super(x, y, 5);
+        super(x, y);
         this.setSprite(new Sprite("#","#000000"));
+        this.inventory = new Inventory();
+        this.health = 5;
         this.attackCooldown = 0;
+    }
+
+    @Override
+    public Inventory getInventory() {
+        return inventory;
+    }
+
+    @Override
+    public int getHealth() {
+        return health;
+    }
+
+    @Override
+    public void decreaseHealth(int amount) {
+        this.health -= amount;
+        if (this.health < 0) this.health = 0;
+    }
+
+    @Override
+    public void heal(int amount) {
+        this.health += amount;
     }
 
     public int getAttackCooldown() {
@@ -26,5 +55,8 @@ public class PlayerCharacter extends EntityWithInventory {
     public boolean canAttack() {
         return attackCooldown == 0;
     }
+
+    public Quest getActiveQuest() { return activeQuest; }
+    public void setActiveQuest(Quest quest) { this.activeQuest = quest; }
 }
 

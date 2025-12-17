@@ -25,8 +25,8 @@ public class TitleMenuController extends Controller<TitleMenu>{
 
 
         if (command == Command.SELECT) {
-            int windowWidth = game.getGui().getWidth();
-            int windowHeight = game.getGui().getHeight();
+            int windowWidth = game.getGui().getColumns();
+            int windowHeight = game.getGui().getRows();
 
              if (getModel().getSelectedButton().getName().equals("START")) {
                  game.setState(new SelectSaveState(new SelectSave()));

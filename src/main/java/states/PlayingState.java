@@ -3,6 +3,7 @@ package states;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import controller.Controller;
+import controller.InfoBarController;
 import controller.WorldController;
 import model.GUI;
 import model.Game;
@@ -31,7 +32,7 @@ public class PlayingState extends State<World> {
 
         this.infoBar = new InfoBar(world.getPlayer().getHealth(), "NO QUESTS");
         this.infoController = new InfoBarController(infoBar, world.getPlayer());
-        this.infoViewer = new InfoBarViewer(infoBar, gui.getHeight()-8, gui.getWidth(), 8);
+        this.infoViewer = new InfoBarViewer(infoBar, gui.getRows()-8, gui.getColumns(), 8);
     }
 
     @Override

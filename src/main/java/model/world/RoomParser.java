@@ -136,10 +136,6 @@ public class RoomParser {
                         Enemy enemy = EnemyFactory.createEnemy(c, i, roomY);
                         room.addEnemy(enemy);
                     }
-                    if(c == 'N'){
-                        NPC npc = NPCFactory.createNPC(c, i, roomY);
-                        room.addNPC(npc);
-                    }
                 }
                 roomY++;
             }

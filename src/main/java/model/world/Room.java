@@ -82,6 +82,13 @@ public class Room {
                 return lockedDoor.isOpen(); // return door state
             }
         }
+
+        for (Enemy enemy : enemies) {
+            if (enemy.getPosition().getX() == x && enemy.getPosition().getY() == y) {
+                return false;
+            }
+        }
+
         return true; // Empty space
     }
 

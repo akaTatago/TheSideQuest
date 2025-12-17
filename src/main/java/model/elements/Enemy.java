@@ -1,4 +1,5 @@
 package model.elements;
+import com.googlecode.lanterna.TextColor;
 import model.strategies.MoveStrategy;
 
 public class Enemy extends Entity implements Health{
@@ -32,4 +33,22 @@ public class Enemy extends Entity implements Health{
     public void heal(int amount) {
         this.health += amount;
     }
+
+    public void updateColorByHealth() {
+        int health = getHealth();
+        String colorHex;
+
+        if (health > 15) {
+            colorHex = "#326627"; // verde
+        } else if (health > 10) {
+            colorHex = "#A3C940"; // verde amarelado
+        } else if (health > 5) {
+            colorHex = "#FFA500"; // amarelo
+        } else {
+            colorHex = "#FF5733"; // vermelho
+        }
+
+        getSprite().setColor(TextColor.Factory.fromString(colorHex));
+    }
+
 }

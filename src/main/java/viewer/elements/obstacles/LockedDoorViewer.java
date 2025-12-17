@@ -2,22 +2,34 @@ package viewer.elements.obstacles;
 
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TerminalPosition;
-import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import model.elements.Element;
+import model.elements.Sprite;
 import model.elements.obstacles.LockedDoor;
-import model.elements.obstacles.Wall;
 
 public class LockedDoorViewer extends ObstacleViewer<LockedDoor> {
 
     public void draw(LockedDoor lockedDoor, TextGraphics graphics) {
-        if (!lockedDoor.isOpen()) {
-            graphics.setForegroundColor(lockedDoor.getSprite().getColor()); // brown-ish
-            graphics.enableModifiers(SGR.BOLD);
-            graphics.putString(
-                    new TerminalPosition(lockedDoor.getPosition().getX(), lockedDoor.getPosition().getY()), lockedDoor.getSprite().getSymbol());
+        Sprite sprite = lockedDoor.getSprite();
+        Sprite spriteOpened = lockedDoor.getSpriteOpened();
+        graphics.setForegroundColor(sprite.getColor());
 
-            graphics.clearModifiers();
+        if (lockedDoor.isOpen()) {
+            if (spriteOpened.isBold()) graphics.enableModifiers(SGR.BOLD);
+            if (spriteOpened.isItalic()) graphics.enableModifiers(SGR.ITALIC);
+            graphics.putString( new TerminalPosition(
+                            lockedDoor.getPosition().getX(),
+                            lockedDoor.getPosition().getY()),
+                            spriteOpened.getSymbol());
+
+        } else {
+            if (sprite.isBold()) graphics.enableModifiers(SGR.BOLD);
+            if (sprite.isItalic()) graphics.enableModifiers(SGR.ITALIC);
+            graphics.putString( new TerminalPosition(
+                            lockedDoor.getPosition().getX(),
+                            lockedDoor.getPosition().getY()),
+                            sprite.getSymbol());
         }
+
+        graphics.clearModifiers();
     }
 }

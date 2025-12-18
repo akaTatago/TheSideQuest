@@ -7,6 +7,8 @@ public class ItemFactory {
             case 'C':
                 return new Item(x, y, "Coin", new Sprite("C", "#FFD700"));
 
+            case 'K':
+                return new Item(x, y, "key", new Sprite("K", "#15b32d"));
             // EXEMPLO case 'P': return new Item(x, y, "Potion", new Sprite("P", "#00FF00"));
 
             default:

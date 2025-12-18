@@ -19,7 +19,7 @@ public class TitleMenuState extends State<TitleMenu>{
     }
     public Controller<TitleMenu> getController() {return new TitleMenuController((TitleMenu) getModel());}
 
-    protected Command getCommand(KeyStroke key) {
+    public Command getCommand(KeyStroke key) {
         if (key == null) return Command.NONE;
 
         if (key.getKeyType() == KeyType.ArrowUp) return Command.UP;

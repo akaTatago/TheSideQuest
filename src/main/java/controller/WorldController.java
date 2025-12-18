@@ -10,6 +10,7 @@ import model.Game;
 import model.Position;
 import model.menus.saves.SaveBeforeClose;
 import model.world.World;
+import states.GameOverState;
 import states.saves.SaveBeforeCloseState;
 
 import java.util.List;
@@ -41,6 +42,10 @@ public class WorldController extends Controller<World> {
     }
 
     public void changeState(Game game, Command command) {
+        if(getModel().getPlayer().getHealth() <= 0) {
+            game.setState(new GameOverState());
+        }
+
         if (command == Command.CLOSE_GAME || command == Command.FORCE_CLOSE_GAME) {
             game.setState(new SaveBeforeCloseState(new SaveBeforeClose()));
         }

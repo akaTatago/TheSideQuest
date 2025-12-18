@@ -3,11 +3,15 @@ package model.elements;
 import model.inventory.Inventory;
 import model.quests.Quest;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class PlayerCharacter extends Entity implements HasInventory, Health {
     private final Inventory inventory;
     private int health;
     private int attackCooldown;
     private Quest activeQuest;
+    private List<Quest> completedQuests;
 
     public PlayerCharacter(int x, int y) {
         super(x, y);
@@ -15,6 +19,7 @@ public class PlayerCharacter extends Entity implements HasInventory, Health {
         this.inventory = new Inventory();
         this.health = 5;
         this.attackCooldown = 0;
+        this.completedQuests = new ArrayList<>();
     }
 
     @Override
@@ -58,5 +63,9 @@ public class PlayerCharacter extends Entity implements HasInventory, Health {
 
     public Quest getActiveQuest() { return activeQuest; }
     public void setActiveQuest(Quest quest) { this.activeQuest = quest; }
+
+    public List<Quest> getCompletedQuests() {
+        return completedQuests;
+    }
 }
 

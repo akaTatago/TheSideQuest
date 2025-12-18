@@ -57,6 +57,10 @@ public class WorldController extends Controller<World> {
         if (command == Command.INVENTORY) {
             game.setState(new states.SeeingInventoryState(getModel(), playerController.getModel().getInventory()));
         }
+
+        if(command == Command.QUESTS){
+            game.setState(new states.QuestsLogState(getModel(), playerController.getModel().getActiveQuest(), playerController.getModel().getCompletedQuests()));
+        }
     }
 ;
     private void manageSwordAttack() {

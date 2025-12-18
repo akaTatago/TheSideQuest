@@ -80,6 +80,8 @@ public class PlayingState extends State<World> {
             if (c == 'c') return Command.PAUSE;
             if (c == 'i') return Command.INVENTORY;
             if (c == 'v') return Command.INVENTORY;
+            if (c == 'b') return Command.QUESTS;
+            if (c == 'j') return Command.QUESTS;
             if (key.isShiftDown()) return Command.INTERACT;
         }
 

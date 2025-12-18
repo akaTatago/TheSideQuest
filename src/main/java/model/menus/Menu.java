@@ -69,4 +69,8 @@ public abstract class Menu{
             selectedButtonIndex = selectedButtonIndex_temp;
         }
     }
+
+    public int getSelectedButtonIndex() {
+        return selectedButtonIndex;
+    }
 }

@@ -60,6 +60,7 @@ public class SeeingInventoryState extends State<SeeingInventory> {
             if (c == 'w') return Command.UP;
             if (c == 's') return Command.DOWN;
             if (c == 'z') return Command.SELECT;
+            if (c == 'i' || c == 'v' ) return Command.BACK;
         }
         return super.getCommand(key);
     }

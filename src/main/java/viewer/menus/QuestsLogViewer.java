@@ -61,7 +61,6 @@ public class QuestsLogViewer extends Viewer<QuestsLog>{
             tg.putString(exitX, exitY, exitText);
         }
 
-        // 4. Lado Direito: Detalhes
         Quest selected = getModel().getSelectedQuest();
         if (selected != null) {
             int rightX = midX + 4;

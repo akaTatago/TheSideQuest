@@ -25,8 +25,9 @@ public class TutorialMenu extends Menu {
                 "2. Press 'Z' to Attack the Enemies.",
                 "3. Press 'X' or SHIFT to Interact with NPC.",
                 "4. Press 'I' or 'V' for Inventory.",
-                "5. Press 'C' or ESC to Pause.",
-                "6. Press 'Q' to Quit.",
+                "5. Press 'B' or 'J' for Quests.",
+                "6. Press 'C' or ESC to Pause.",
+                "7. Press 'Q' to Quit.",
                 "",
                 "Good Luck!"
         );

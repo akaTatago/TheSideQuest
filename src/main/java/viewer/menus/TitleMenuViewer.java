@@ -24,11 +24,14 @@ public class TitleMenuViewer extends Viewer<TitleMenu> {
 
         int startY = height / 4;
         tg.setForegroundColor(TextColor.ANSI.GREEN);
+        tg.enableModifiers(SGR.BOLD);
+
         for (int i = 0; i < getModel().getTitle().size(); i++) {
             String line = getModel().getTitle().get(i);
             int x = (width - line.length()) / 2;
             tg.putString(x, startY + i, line);
         }
+        tg.clearModifiers();
 
         int centerY = startY + getModel().getTitle().size() + 4;
         int sep = 0;

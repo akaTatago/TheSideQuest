@@ -2,8 +2,10 @@ package controller;
 
 import model.enums.Command;
 import model.Game;
+import model.menus.TutorialMenu;
 import model.menus.saves.SelectSave;
 import model.menus.TitleMenu;
+import states.TutorialMenuState;
 import states.saves.SelectSaveState;
 
 public class TitleMenuController extends Controller<TitleMenu>{
@@ -35,6 +37,10 @@ public class TitleMenuController extends Controller<TitleMenu>{
              if (getModel().getSelectedButton().getName().equals("EXIT")) {
                  game.setState(null);
              }
+
+            if (getModel().getSelectedButton().getName().equals("TUTORIAL")) {
+                game.setState(new TutorialMenuState(new TutorialMenu()));
+            }
         }
     }
 }

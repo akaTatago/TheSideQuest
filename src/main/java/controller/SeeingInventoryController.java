@@ -26,6 +26,9 @@ public class SeeingInventoryController extends Controller<SeeingInventory> {
         else if (command == Command.UP) {
             getModel().setSelectedButtonPrevious();
         }
+        else if (command == Command.BACK) {
+            game.goToPreviousState();
+        }
         else if (command == Command.SELECT) {
             String action = getModel().getSelectedButton().getName();
 

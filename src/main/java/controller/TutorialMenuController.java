@@ -14,7 +14,6 @@ public class TutorialMenuController extends Controller<TutorialMenu> {
 
     @Override
     public void update(Game game, Command command) {
-        // Se selecionar EXIT ou carregar em ESC, volta ao Menu Principal
         if (command == Command.SELECT || command == Command.BACK) {
             game.setState(new TitleMenuState(new TitleMenu()));
         }

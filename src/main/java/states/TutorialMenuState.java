@@ -30,12 +30,11 @@ public class TutorialMenuState extends State<TutorialMenu> {
         if (key == null) return Command.NONE;
 
         if (key.getKeyType() == KeyType.Enter) return Command.SELECT;
-        if (key.getKeyType() == KeyType.Escape) return Command.BACK;
 
         if (key.getKeyType() == KeyType.Character) {
             if (Character.toLowerCase(key.getCharacter()) == 'z') return Command.SELECT;
         }
 
-        return Command.NONE;
+        return super.getCommand(key);
     }
 }

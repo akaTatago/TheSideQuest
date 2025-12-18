@@ -1,6 +1,6 @@
 package model.quests;
 
-import model.elements.Enemy;
+import model.elements.enemy.Enemy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

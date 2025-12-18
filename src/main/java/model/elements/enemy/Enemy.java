@@ -1,8 +1,10 @@
-package model.elements;
+package model.elements.enemy;
 import com.googlecode.lanterna.TextColor;
+import model.elements.Entity;
+import model.elements.Health;
 import model.strategies.MoveStrategy;
 
-public class Enemy extends Entity implements Health{
+public class Enemy extends Entity implements Health {
     private int damage;
     private MoveStrategy moveStrategy;
     private char dropItemCode;

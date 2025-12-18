@@ -2,13 +2,12 @@ package model.world;
 
 import model.Position;
 import model.elements.ItemFactory;
+import model.elements.enemy.EnemyType;
 import model.saves.Save;
 import model.elements.Item;
 import model.elements.obstacles.LockedDoor;
-import model.elements.Enemy;
-import model.elements.EnemyFactory;
-import model.elements.NPC;
-import model.elements.NPCFactory;
+import model.elements.enemy.Enemy;
+import model.elements.enemy.EnemyFactory;
 import model.elements.obstacles.Wall;
 import model.elements.obstacles.Water;
 
@@ -133,7 +132,7 @@ public class RoomParser {
                         ld++;
                     }
                     if(c == 'Z'){
-                        Enemy enemy = EnemyFactory.createEnemy(c, i, roomY);
+                        Enemy enemy = EnemyFactory.createEnemy(EnemyType.ZOMBIE, i, roomY);
                         room.addEnemy(enemy);
                     }
                 }

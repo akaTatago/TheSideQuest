@@ -1,8 +1,8 @@
 package model.elements;
 
 import model.Position;
-import model.quests.FindQuest;
-import model.quests.Quest;
+import model.elements.enemy.Enemy;
+import model.quests.*;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -11,6 +11,7 @@ import java.util.Objects;
 
 public class NPCParser {
     private BufferedReader bufferedReader;
+    private List<NPCData> npcList;
 
     public static class NPCData {
         public Position roomID;
@@ -21,8 +22,6 @@ public class NPCParser {
             this.npc = npc;
         }
     }
-
-    private List<NPCData> npcList;
 
     public NPCParser(String fileName) {
         try {
@@ -39,33 +38,58 @@ public class NPCParser {
         while ((line = bufferedReader.readLine()) != null) {
             String[] data = line.split(":");
 
-            String[] roomStr = data[0].split(",");
+            String name = data[0];
+
+            String[] spriteStr = data[1].split(",");
+            Sprite sprite = new Sprite(spriteStr[0], spriteStr[1]);
+
+            String[] roomStr = data[2].split(",");
             Position roomID = new Position(Integer.parseInt(roomStr[0]), Integer.parseInt(roomStr[1]));
 
-            String name = data[1];
-
-            String[] posStr = data[2].split(",");
+            String[] posStr = data[3].split(",");
             int x = Integer.parseInt(posStr[0]);
             int y = Integer.parseInt(posStr[1]);
 
             Quest quest = null;
-            if (data.length > 3) {
-                String questType = data[3];
-                String questDesc = data[4];
+            if (data.length > 4) {
+                String questType = data[4];
+                String questTitle = data[5];
+                String questDescription = data[6];
+                QuestState questState = stringToQuestState(data[7]);
+
+                String rewardStr = data[8];
+                Reward reward = null;
 
                 if (questType.equals("Quest")) {
-                    quest = new Quest(questDesc, 1, 0);
+                    quest = new Quest(questTitle, questDescription, questState, reward);
                 }
-                else if (questType.equals("FindQuest") && data.length > 5) {
-                    String targetItem = data[5];
-                    quest = new FindQuest(questDesc, 1, 0, new Item(targetItem));
+                if (questType.equals("FindQuest")) {
+                    String itemStr = data[9];
+                    Item item = new Item(itemStr);
+                    quest = new FindQuest(questTitle, questDescription, questState, reward, item);
+                }
+                if (questType.equals("HuntQuest")) {
+                    String enemyStr = data[9];
+                    //Enemy enemy = new Enemy(0, 0, 20, 20,);
+                    //quest = new HuntQuest(questTitle, questDescription, questState, reward, enemy);
                 }
             }
 
-            NPC npc = NPCFactory.createNPC(x, y, name, quest);
+            NPC npc = NPCFactory.createNPC(x, y, name, sprite, quest);
 
             npcList.add(new NPCData(roomID, npc));
         }
         return npcList;
+    }
+
+    private QuestState stringToQuestState(String string) {
+
+        if (Objects.equals(string, "UNASSIGNED"))     return QuestState.UNASSIGNED;
+        if (Objects.equals(string, "IN_PROGRESS"))    return QuestState.IN_PROGRESS;
+        if (Objects.equals(string, "CLAIM_REWARD"))   return QuestState.CLAIM_REWARD;
+        if (Objects.equals(string, "TALK_TO_NPC"))    return QuestState.TALK_TO_NPC;
+        if (Objects.equals(string, "COMPLETED"))      return QuestState.COMPLETED;
+
+        return QuestState.UNASSIGNED;
     }
 }

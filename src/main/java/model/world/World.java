@@ -3,7 +3,6 @@ package model.world;
 import model.Position;
 import model.elements.NPCParser;
 import model.saves.Save;
-import model.elements.EnemyFactory;
 import model.elements.PlayerCharacter;
 import model.elements.SwordAttack;
 
@@ -59,7 +58,7 @@ public class World {
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
                 rooms[x][y] = new Room(roomWidth, roomHeight, x, y);
-                rooms[x][y].addEnemy(EnemyFactory.createZombie(roomWidth / 2 + 10, roomHeight / 2 + 10));
+                //rooms[x][y].addEnemy(EnemyFactory.createZombie(roomWidth / 2 + 10, roomHeight / 2 + 10));
             }
         }
 

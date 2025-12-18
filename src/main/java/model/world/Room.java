@@ -1,7 +1,7 @@
 package model.world;
 
 import model.Position;
-import model.elements.Enemy;
+import model.elements.enemy.Enemy;
 import model.elements.Item;
 import model.elements.obstacles.*;
 import model.elements.NPC;
@@ -19,7 +19,7 @@ public class Room {
     private List<NPC> npcs;
     private List<Item> items;
 
-    public Room(int width, int height) {
+    public Room(int width, int height, int roomX, int roomY) {
         this.width = width;
         this.height = height;
         this.enemies = new ArrayList<>();
@@ -27,19 +27,12 @@ public class Room {
         this.walls = createWalls(); // default walls (all around)
         this.waters = new ArrayList<>();
         this.lockedDoors = new ArrayList<>();
-        this.roomID = new Position(-1, -1);
+        this.roomID = new Position(roomX, roomY);
         this.items = new ArrayList<>();
     }
 
-    public Room(int width, int height, int roomX, int roomY) {
-        this.width = width;
-        this.height = height;
-        this.enemies = new ArrayList<>();
-        this.walls = createWalls(); // default walls (all around)
-        this.waters = new ArrayList<>();
-        this.lockedDoors = new ArrayList<>();
-        this.roomID = new Position(roomX, roomY);
-        this.items = new ArrayList<>();
+    public Room(int width, int height) {
+        this(width, height, -1, -1);
     }
 
     private List<Wall> createWalls() {
@@ -92,8 +85,6 @@ public class Room {
         return true; // Empty space
     }
 
-// Em model/world/Room.java
-
     public Obstacle positionObstacle(int x, int y) {
         for (Wall wall : walls) {
             if (wall.getPosition().getX() == x && wall.getPosition().getY() == y) return wall;
@@ -114,6 +105,7 @@ public class Room {
                 return new Wall(x, y);
             }
         }
+        //fixme
         for (NPC npc : npcs) {
             if (npc.getPosition().getX() == x && npc.getPosition().getY() == y) {
                 return new Wall(x, y);
@@ -121,15 +113,6 @@ public class Room {
         }
 
         return new EmptySpace(x, y);
-    }
-
-    public LockedDoor positionLockedDoor(int x, int y) {
-        for (LockedDoor lockedDoor : lockedDoors) {
-            if (lockedDoor.getPosition().getX() == x && lockedDoor.getPosition().getY() == y) {
-                return lockedDoor; // there is a lockedDoor at the desired pos
-            }
-        }
-        return new LockedDoor(-1, -1, new Item("err"));
     }
 
     public int getWidth() {

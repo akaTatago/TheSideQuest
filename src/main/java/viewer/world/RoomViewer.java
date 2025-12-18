@@ -4,7 +4,7 @@ import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import model.elements.Enemy;
+import model.elements.enemy.Enemy;
 import model.elements.Item;
 import model.elements.obstacles.LockedDoor;
 import model.elements.NPC;

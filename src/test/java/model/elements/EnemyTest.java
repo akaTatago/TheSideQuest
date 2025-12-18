@@ -2,6 +2,7 @@ package model.elements;
 
 import com.googlecode.lanterna.TextColor;
 import model.Position;
+import model.elements.enemy.Enemy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

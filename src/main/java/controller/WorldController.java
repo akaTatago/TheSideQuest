@@ -3,7 +3,7 @@ package controller;
 import model.elements.Item;
 import model.elements.ItemFactory;
 import model.saves.Save;
-import model.elements.Enemy;
+import model.elements.enemy.Enemy;
 import model.elements.SwordAttack;
 import model.enums.Command;
 import model.Game;

@@ -51,6 +51,10 @@ public class NPC extends Entity implements HasInventory {
 
     public void setName(String name) { this.name = name; }
 
+    public boolean hasQuest() {
+        return quest != null;
+    }
+
     public Quest getQuest() { return quest; }
 
     public void setQuest(Quest quest) { this.quest = quest; }

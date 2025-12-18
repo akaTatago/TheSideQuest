@@ -2,11 +2,9 @@ package controller;
 
 import model.Game;
 import model.Position;
-import model.elements.Enemy;
+import model.elements.enemy.Enemy;
 import model.enums.Command;
 import model.world.World;
-
-import java.io.IOException;
 
 public class EnemyController extends Controller<World> {
     private long lastMovement;

@@ -1,13 +1,25 @@
 package model.quests;
 
-import model.elements.Enemy;
+import model.elements.enemy.Enemy;
 
 public class HuntQuest extends Quest {
-    private Enemy enemy; // fixme should it be (just) its name instead?
+    private Enemy enemy;
 
-    public HuntQuest(String description, int goal, int currentState, Enemy enemy) {
-        super(description, goal, currentState);
+    public HuntQuest(String title, String description, QuestState state, Reward reward, Enemy enemy) {
+        super(title, description, state, null);
         this.enemy = enemy;
+    }
+
+    public HuntQuest(String title, String description, QuestState state, Enemy enemy) {
+        this(title, description, state, null, enemy);
+    }
+
+    public HuntQuest(String title, String description, Reward reward, Enemy enemy) {
+        this(title, description, QuestState.IN_PROGRESS, reward, enemy);
+    }
+
+    public HuntQuest(String title, String description, Enemy enemy) {
+        this(title, description, QuestState.IN_PROGRESS, null, enemy);
     }
 
     public Enemy getEnemy() { return enemy; }

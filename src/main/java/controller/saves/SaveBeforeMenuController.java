@@ -51,7 +51,7 @@ public class SaveBeforeMenuController extends Controller<SaveBeforeMenu> {
             }
 
             if (getModel().getSelectedButton().getName().contains("WITHOUT")) { // leave to main menu without saving
-                game.setState(null);
+                game.setState(new TitleMenuState(new TitleMenu()));
             }
         }
     }

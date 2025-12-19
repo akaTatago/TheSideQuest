@@ -38,10 +38,11 @@ public class RoomParser {
         String line;
         int x = -1, y = -1;
         int roomY = 0;
-        int ld = 0;
+        int ld = 0, k = 0;
         states state = states.READY;
         Room room = null;
         List<LockedDoor> lockedDoors = null;
+        List<Item> keys = null;
 
         while( (line = bufferedReader.readLine()) != null)
         {
@@ -50,7 +51,10 @@ public class RoomParser {
                 room = new Room(roomWidth, roomHeight);
                 room.setWalls(new ArrayList<>()); // remove the default walls all round
                 lockedDoors = new ArrayList<>();
+                keys = new ArrayList<>();
                 roomY = 0;
+                ld = 0;
+                k = 0;
 
                 state = states.POS;
                 continue;
@@ -65,6 +69,7 @@ public class RoomParser {
 
                 room = null;
                 lockedDoors = null;
+                keys = null;
 
                 state = states.READY;
                 continue;
@@ -101,9 +106,13 @@ public class RoomParser {
                         String[] property = propertyS.split("-");
                         String attribute = property[0];
                         String value = property[1];
-                        if (type.equals("lockedDoor") && attribute.equals("key")) {
+                        if (type.equals("lockedDoor")) {
                             Item key = new Item(value);
                             lockedDoors.add(new LockedDoor(0, 0, key));
+                        }
+                        if (type.equals("key")) {
+                            Item key = new Item(value);
+                            keys.add(key);
                         }
                     }
                 }
@@ -115,6 +124,17 @@ public class RoomParser {
 
                     Item item = ItemFactory.createItem(c, i, roomY);
                     if (item != null) {
+                        if (item.getName().equals("key")) {
+                            String keyName = Objects.requireNonNull(keys).get(k).getName();
+
+                            item.setName(keyName);
+
+                            String hexColor = getHexColorFromName(keyName);
+
+                            item.setSprite(new model.elements.Sprite("K", hexColor));
+
+                            k++;
+                        }
                         room.addItem(item);
                     }
 
@@ -139,6 +159,22 @@ public class RoomParser {
                 roomY++;
             }
         }
+    }
+
+    private String getHexColorFromName(String name) {
+        String color = name.split(" ")[0].toLowerCase(); // Pega na primeira palavra (ex: "Red")
+
+        return switch (color) {
+            case "black"   -> "#000000";
+            case "red"     -> "#FF0000";
+            case "green"   -> "#00FF00";
+            case "yellow"  -> "#FFFF00"; // Ou #FFD700 para dourado
+            case "blue"    -> "#0000FF";
+            case "magenta" -> "#FF00FF";
+            case "cyan"    -> "#00FFFF";
+            case "white"   -> "#FFFFFF";
+            default        -> "#FFFFFF"; // Cor padrão caso não encontre
+        };
     }
 
     public Room[][] getRooms() {

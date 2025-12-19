@@ -58,8 +58,11 @@ public class NPCParser {
                 String questDescription = data[6];
                 QuestState questState = stringToQuestState(data[7]);
 
-                String rewardStr = data[8];
                 Reward reward = null;
+                if (!data[8].equals("null")) {
+                    String[] rewardStr = data[8].split(",");
+                    reward = new Reward(new Item(rewardStr[0]), Integer.parseInt(rewardStr[1]));
+                }
 
                 if (questType.equals("Quest")) {
                     quest = new Quest(questTitle, questDescription, questState, reward);

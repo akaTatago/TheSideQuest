@@ -7,6 +7,7 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import model.inventory.Inventory;
 import model.quests.Quest;
 import model.quests.QuestState;
+import model.quests.Reward;
 
 public class NPC extends Entity implements HasInventory {
     private String name;
@@ -55,6 +56,11 @@ public class NPC extends Entity implements HasInventory {
 
                 if (questState == QuestState.TALK_TO_NPC || questState == QuestState.CLAIM_REWARD) {
                     System.out.println(name + ": OBRIGADO! ");
+                    if (questState == QuestState.CLAIM_REWARD) {
+                        System.out.println(name + ": Aqui tens a tua recompensa! ");
+                        Reward reward = quest.getReward();
+                        player.getInventory().addItem(reward.getItem(), reward.getAmount());
+                    }
                     quest.nextState(); //FIXME save!
                     player.setActiveQuest(null);
                 }

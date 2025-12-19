@@ -1,2 +1,2 @@
 Robin:R,#FF0000:0,0:10,10:Quest:Help Batman!:Help Batman ASAP!:UNASSIGNED:null
-NOME:N,#FFFF00:0,0:11,12:HuntQuest:Mata 3 zombies:Mata 3 zombies espalhados pelo mapa:UNASSIGNED:null:ZOMBIE,3
+NOME:N,#FFFF00:0,0:20,20:HuntQuest:Mata 1 zombies:Mata 1 zombies espalhados pelo mapa:UNASSIGNED:green key,1:ZOMBIE,1

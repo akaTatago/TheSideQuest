@@ -2,6 +2,8 @@ package controller;
 
 import model.elements.Item;
 import model.elements.NPC;
+import model.quests.FindQuest;
+import model.quests.Quest;
 import model.saves.Save;
 import model.elements.SwordAttack;
 import model.elements.obstacles.EmptySpace;
@@ -95,6 +97,7 @@ public class PlayerCharacterController extends Controller<PlayerCharacter> {
                 getModel().getInventory().addItem(item, 1);
                 items.remove(i);
 
+                checkFindQuests(item);
                 break;
             }
         }
@@ -131,6 +134,15 @@ public class PlayerCharacterController extends Controller<PlayerCharacter> {
 
         if (npc != null) {
             npc.interact(getModel());
+        }
+    }
+
+    private void checkFindQuests(Item item) {
+        Quest quest = getModel().getActiveQuest();
+        if(quest instanceof FindQuest findQuest) {
+            if(findQuest.getItem().getName().equals(item.getName())) {
+                findQuest.collectedItem();
+            }
         }
     }
 }

@@ -3,6 +3,8 @@ package controller;
 import model.elements.Item;
 import model.elements.ItemFactory;
 import model.elements.enemy.EnemyType;
+import model.inventory.Inventory;
+import model.quests.FindQuest;
 import model.quests.HuntQuest;
 import model.quests.Quest;
 import model.saves.Save;
@@ -17,6 +19,7 @@ import states.GameOverState;
 import states.saves.SaveBeforeCloseState;
 
 import java.util.List;
+import java.util.Objects;
 
 public class WorldController extends Controller<World> {
     private final PlayerCharacterController playerController;

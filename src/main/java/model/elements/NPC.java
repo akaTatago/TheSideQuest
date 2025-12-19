@@ -5,6 +5,7 @@ import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import model.inventory.Inventory;
+import model.quests.FindQuest;
 import model.quests.Quest;
 import model.quests.QuestState;
 import model.quests.Reward;
@@ -42,7 +43,12 @@ public class NPC extends Entity implements HasInventory {
         if (player.getActiveQuest() == null) {
             System.out.println(name + ": Ajuda-me na minha quest - " + quest.getDescription());
 
-            quest.nextState();
+            if(quest instanceof FindQuest findQuest) {
+                findQuest.nextState(player.getInventory());
+            }
+            else{
+                quest.nextState();
+            }
 
             player.setActiveQuest(quest);
             this.questGiven = true;

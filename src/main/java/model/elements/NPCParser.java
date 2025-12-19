@@ -68,9 +68,11 @@ public class NPCParser {
                     quest = new Quest(questTitle, questDescription, questState, reward);
                 }
                 if (questType.equals("FindQuest")) {
-                    String itemStr = data[9];
-                    Item item = new Item(itemStr);
-                    quest = new FindQuest(questTitle, questDescription, questState, reward, item);
+                    String[] itemData = data[9].split(",");
+                    String itemName = itemData[0];
+                    Item item = new Item(itemName);
+                    int number = Integer.parseInt(itemData[1]);
+                    quest = new FindQuest(questTitle, questDescription, questState, reward, item, number);
                 }
                 if (questType.equals("HuntQuest")) {
                     String[] enemyData = data[9].split(",");

@@ -77,6 +77,10 @@ public class Game implements Runnable{
         return save;
     }
 
+    public State getState() {
+        return state;
+    }
+
     public boolean hasSave() {
         return save != null;
     }

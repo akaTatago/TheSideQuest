@@ -8,6 +8,7 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import model.GUI;
 import model.OptionButton;
 import model.menus.QuestsLog;
+import model.quests.FindQuest;
 import model.quests.HuntQuest;
 import model.quests.Quest;
 import viewer.Viewer;
@@ -84,6 +85,9 @@ public class QuestsLogViewer extends Viewer<QuestsLog>{
 
             if (selected instanceof HuntQuest huntQuest) {
                 tg.putString(rightX, 16, "ENEMY: " + huntQuest);
+                Y += sep;
+            }else if (selected instanceof FindQuest findQuest){
+                tg.putString(rightX, 16, "FIND: " + findQuest);
                 Y += sep;
             }
         }

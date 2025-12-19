@@ -34,6 +34,11 @@ public class NPC extends Entity implements HasInventory {
 
         QuestState questState = quest.getCurrentState();
 
+        if (questState == QuestState.COMPLETED) {
+            System.out.println(name + ": Ja completaste a minha quest");
+            return;
+        }
+
         if (player.getActiveQuest() == null) {
             System.out.println(name + ": Ajuda-me na minha quest - " + quest.getDescription());
 
@@ -44,10 +49,6 @@ public class NPC extends Entity implements HasInventory {
         } else {
             if (player.getActiveQuest().equals(quest)) {
 
-                if (questState == QuestState.COMPLETED) {
-                    System.out.println(name + ": Ja completaste a minha quest");
-                    return;
-                }
 
                 if (questState == QuestState.IN_PROGRESS) {
                     System.out.println(name + ": Já tens a minha quest");

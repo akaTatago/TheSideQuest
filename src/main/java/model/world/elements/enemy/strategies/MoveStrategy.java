@@ -1,6 +1,6 @@
-package model.elements.enemy.strategies;
+package model.world.elements.enemy.strategies;
 
-import model.elements.Position;
+import model.world.elements.Position;
 
 public interface MoveStrategy {
     Position getNextMove(Position currentPos, Position targetPos);

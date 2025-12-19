@@ -2,9 +2,8 @@ package viewer.elements.obstacles;
 
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TerminalPosition;
-import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import model.elements.obstacles.Water;
+import model.world.elements.obstacles.Water;
 
 public class WaterViewer extends ObstacleViewer<Water> {
 

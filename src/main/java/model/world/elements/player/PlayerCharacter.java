@@ -1,9 +1,9 @@
-package model.elements.player;
+package model.world.elements.player;
 
-import model.elements.Entity;
-import model.elements.HasInventory;
-import model.elements.Health;
-import model.elements.Sprite;
+import model.world.elements.Entity;
+import model.world.elements.HasInventory;
+import model.world.elements.Health;
+import model.world.elements.Sprite;
 import model.inventory.Inventory;
 import model.quests.Quest;
 

@@ -1,6 +1,6 @@
-package model.elements.obstacles;
+package model.world.elements.obstacles;
 
-import model.elements.Sprite;
+import model.world.elements.Sprite;
 
 public class Wall extends Obstacle {
 

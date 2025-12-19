@@ -1,4 +1,4 @@
-package model.elements;
+package model.world.elements;
 
 import model.enums.Direction;
 

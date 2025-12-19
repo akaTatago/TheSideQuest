@@ -1,7 +1,7 @@
-package model.elements.enemy;
+package model.world.elements.enemy;
 
-import model.elements.Sprite;
-import model.elements.enemy.strategies.FollowStrategy;
+import model.world.elements.Sprite;
+import model.world.elements.enemy.strategies.FollowStrategy;
 // Importar outras estratégias se existirem (ex: PatrolStrategy para o 'N')
 
 public class EnemyFactory {

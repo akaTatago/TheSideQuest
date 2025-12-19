@@ -1,7 +1,7 @@
 package model.saves;
 
-import model.elements.Position;
-import model.elements.item.Item;
+import model.world.elements.Position;
+import model.world.elements.item.Item;
 import model.inventory.Inventory;
 
 import java.io.BufferedWriter;

@@ -1,6 +1,6 @@
 package model.quests;
 
-import model.elements.item.Item;
+import model.world.elements.item.Item;
 
 public class Reward {
     private final Item item;

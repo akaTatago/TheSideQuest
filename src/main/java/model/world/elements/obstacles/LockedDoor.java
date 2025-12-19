@@ -1,8 +1,8 @@
-package model.elements.obstacles;
+package model.world.elements.obstacles;
 
 import com.googlecode.lanterna.TextColor;
-import model.elements.item.Item;
-import model.elements.Sprite;
+import model.world.elements.item.Item;
+import model.world.elements.Sprite;
 
 public class LockedDoor extends Obstacle {
     private Item key;

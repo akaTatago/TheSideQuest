@@ -1,7 +1,7 @@
-package model.elements.player;
+package model.world.elements.player;
 
-import model.elements.Position;
-import model.elements.Element;
+import model.world.elements.Position;
+import model.world.elements.Element;
 
 import java.util.List;
 

@@ -1,15 +1,16 @@
 package model.world.parsers;
 
-import model.elements.Position;
-import model.elements.item.ItemFactory;
-import model.elements.enemy.EnemyType;
+import model.world.elements.Position;
+import model.world.elements.Sprite;
+import model.world.elements.item.ItemFactory;
+import model.world.elements.enemy.EnemyType;
 import model.saves.Save;
-import model.elements.item.Item;
-import model.elements.obstacles.LockedDoor;
-import model.elements.enemy.Enemy;
-import model.elements.enemy.EnemyFactory;
-import model.elements.obstacles.Wall;
-import model.elements.obstacles.Water;
+import model.world.elements.item.Item;
+import model.world.elements.obstacles.LockedDoor;
+import model.world.elements.enemy.Enemy;
+import model.world.elements.enemy.EnemyFactory;
+import model.world.elements.obstacles.Wall;
+import model.world.elements.obstacles.Water;
 import model.world.Room;
 
 import java.io.*;
@@ -132,7 +133,7 @@ public class RoomParser {
 
                             String hexColor = getHexColorFromName(keyName);
 
-                            item.setSprite(new model.elements.Sprite("K", hexColor));
+                            item.setSprite(new Sprite("K", hexColor));
 
                             k++;
                         }

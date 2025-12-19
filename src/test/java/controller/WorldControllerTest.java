@@ -2,10 +2,10 @@ package controller;
 
 import controller.world.WorldController;
 import game.Game;
-import model.elements.Position;
-import model.elements.player.PlayerCharacter;
-import model.elements.player.SwordAttack;
-import model.elements.enemy.Enemy;
+import model.world.elements.Position;
+import model.world.elements.player.PlayerCharacter;
+import model.world.elements.player.SwordAttack;
+import model.world.elements.enemy.Enemy;
 import model.enums.Command;
 import model.enums.Direction;
 import model.inventory.Inventory;

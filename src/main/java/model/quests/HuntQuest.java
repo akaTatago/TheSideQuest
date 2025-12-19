@@ -1,6 +1,6 @@
 package model.quests;
 
-import model.elements.enemy.EnemyType;
+import model.world.elements.enemy.EnemyType;
 
 public class HuntQuest extends Quest {
     private EnemyType enemyType;

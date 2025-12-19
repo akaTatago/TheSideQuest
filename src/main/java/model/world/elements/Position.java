@@ -1,4 +1,4 @@
-package model.elements;
+package model.world.elements;
 
 public class Position {
     private int x;

@@ -2,7 +2,7 @@ package controller;
 
 import game.Game;
 import model.InfoBar;
-import model.elements.player.PlayerCharacter;
+import model.world.elements.player.PlayerCharacter;
 import model.enums.Command;
 import model.quests.Quest;
 import org.junit.jupiter.api.BeforeEach;

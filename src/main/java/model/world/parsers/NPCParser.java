@@ -1,11 +1,11 @@
 package model.world.parsers;
 
-import model.elements.Position;
-import model.elements.Sprite;
-import model.elements.enemy.EnemyType;
-import model.elements.item.Item;
-import model.elements.npc.NPC;
-import model.elements.npc.NPCFactory;
+import model.world.elements.Position;
+import model.world.elements.Sprite;
+import model.world.elements.enemy.EnemyType;
+import model.world.elements.item.Item;
+import model.world.elements.npc.NPC;
+import model.world.elements.npc.NPCFactory;
 import model.quests.*;
 
 import java.io.*;

@@ -1,9 +1,9 @@
-package model.elements.enemy;
+package model.world.elements.enemy;
 import com.googlecode.lanterna.TextColor;
-import model.elements.Entity;
-import model.elements.Health;
-import model.elements.Sprite;
-import model.elements.enemy.strategies.MoveStrategy;
+import model.world.elements.Entity;
+import model.world.elements.Health;
+import model.world.elements.Sprite;
+import model.world.elements.enemy.strategies.MoveStrategy;
 
 public class Enemy extends Entity implements Health {
     private final EnemyType enemyType;

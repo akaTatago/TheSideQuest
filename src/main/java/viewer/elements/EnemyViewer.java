@@ -3,7 +3,7 @@ package viewer.elements;
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import model.elements.enemy.Enemy;
+import model.world.elements.enemy.Enemy;
 
 public class EnemyViewer implements ElementViewer<Enemy> {
 

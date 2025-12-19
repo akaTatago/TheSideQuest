@@ -1,6 +1,6 @@
-package model.elements.item;
+package model.world.elements.item;
 
-import model.elements.Sprite;
+import model.world.elements.Sprite;
 
 public class ItemFactory {
 

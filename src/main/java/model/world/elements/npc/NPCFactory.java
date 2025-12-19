@@ -1,6 +1,6 @@
-package model.elements.npc;
+package model.world.elements.npc;
 
-import model.elements.Sprite;
+import model.world.elements.Sprite;
 import model.quests.Quest;
 
 public class NPCFactory {

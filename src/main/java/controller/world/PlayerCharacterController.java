@@ -1,19 +1,19 @@
 package controller.world;
 
 import controller.Controller;
-import model.elements.item.Item;
-import model.elements.npc.NPC;
+import model.world.elements.item.Item;
+import model.world.elements.npc.NPC;
 import model.quests.FindQuest;
 import model.quests.Quest;
 import model.saves.Save;
-import model.elements.player.SwordAttack;
-import model.elements.obstacles.EmptySpace;
-import model.elements.obstacles.LockedDoor;
-import model.elements.obstacles.Obstacle;
+import model.world.elements.player.SwordAttack;
+import model.world.elements.obstacles.EmptySpace;
+import model.world.elements.obstacles.LockedDoor;
+import model.world.elements.obstacles.Obstacle;
 import model.enums.Command;
 import game.Game;
-import model.elements.Position;
-import model.elements.player.PlayerCharacter;
+import model.world.elements.Position;
+import model.world.elements.player.PlayerCharacter;
 import model.enums.Direction;
 import model.world.World;
 

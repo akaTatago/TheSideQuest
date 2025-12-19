@@ -1,4 +1,4 @@
-package model.elements.obstacles;
+package model.world.elements.obstacles;
 
 public class EmptySpace extends Obstacle{
     public EmptySpace(int x, int y) {

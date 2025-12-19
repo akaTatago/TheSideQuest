@@ -1,7 +1,7 @@
 package viewer.elements;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
-import model.elements.Element;
+import model.world.elements.Element;
 
 public interface ElementViewer<T extends Element> {
 

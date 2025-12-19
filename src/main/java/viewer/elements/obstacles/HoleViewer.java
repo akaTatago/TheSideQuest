@@ -1,8 +1,7 @@
 package viewer.elements.obstacles;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
-import model.elements.Element;
-import model.elements.obstacles.Hole;
+import model.world.elements.obstacles.Hole;
 
 public class HoleViewer extends ObstacleViewer<Hole> {
 

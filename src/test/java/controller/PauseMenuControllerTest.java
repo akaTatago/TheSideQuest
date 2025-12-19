@@ -16,7 +16,7 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.TerminalSize;
-import model.elements.player.PlayerCharacter;
+import model.world.elements.player.PlayerCharacter;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;

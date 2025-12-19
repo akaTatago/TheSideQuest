@@ -3,8 +3,8 @@ package viewer.elements.obstacles;
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import model.elements.Sprite;
-import model.elements.obstacles.LockedDoor;
+import model.world.elements.Sprite;
+import model.world.elements.obstacles.LockedDoor;
 
 public class LockedDoorViewer extends ObstacleViewer<LockedDoor> {
 

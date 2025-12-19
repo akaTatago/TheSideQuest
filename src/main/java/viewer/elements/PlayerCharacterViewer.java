@@ -3,7 +3,7 @@ package viewer.elements;
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import model.elements.player.PlayerCharacter;
+import model.world.elements.player.PlayerCharacter;
 
 
 public class PlayerCharacterViewer implements ElementViewer<PlayerCharacter> {

@@ -1,6 +1,6 @@
 package model.saves;
 
-import model.elements.Position;
+import model.world.elements.Position;
 import model.inventory.Inventory;
 
 import java.util.*;

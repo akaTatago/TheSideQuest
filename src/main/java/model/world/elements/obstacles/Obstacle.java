@@ -1,7 +1,7 @@
-package model.elements.obstacles;
+package model.world.elements.obstacles;
 
-import model.elements.Element;
-import model.elements.Sprite;
+import model.world.elements.Element;
+import model.world.elements.Sprite;
 
 public abstract class Obstacle extends Element {
 

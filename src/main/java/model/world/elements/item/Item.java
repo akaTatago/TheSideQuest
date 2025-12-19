@@ -1,6 +1,6 @@
-package model.elements.item;
-import model.elements.Element;
-import model.elements.Sprite;
+package model.world.elements.item;
+import model.world.elements.Element;
+import model.world.elements.Sprite;
 
 import java.util.Objects;
 

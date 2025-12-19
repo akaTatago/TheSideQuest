@@ -1,8 +1,8 @@
-package model.elements.enemy;
+package model.world.elements.enemy;
 
 public enum EnemyType {
     ZOMBIE("Z", "#326627", 20, 1, 0.2, 'C'),
-    SNIPER("S", "#326627", 20, 1, 0.2, 'C');
+    SCOUT("S", "#326627", 15, 1, 0.2, 'C');
 
     private final String symbol;
     private final String color;

@@ -4,9 +4,9 @@ import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import model.elements.Position;
-import model.elements.player.PlayerCharacter;
-import model.elements.player.SwordAttack;
+import model.world.elements.Position;
+import model.world.elements.player.PlayerCharacter;
+import model.world.elements.player.SwordAttack;
 
 public class SwordAttackViewer {
     public void draw(SwordAttack attack, PlayerCharacter player, TextGraphics graphics) {

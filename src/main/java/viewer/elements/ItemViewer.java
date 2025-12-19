@@ -2,7 +2,7 @@ package viewer.elements;
 
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import model.elements.item.Item;
+import model.world.elements.item.Item;
 
 public class ItemViewer implements ElementViewer<Item> {
 

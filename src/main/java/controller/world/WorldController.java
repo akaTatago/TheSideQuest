@@ -1,17 +1,17 @@
 package controller.world;
 
 import controller.Controller;
-import model.elements.item.Item;
-import model.elements.item.ItemFactory;
-import model.elements.enemy.EnemyType;
+import model.world.elements.item.Item;
+import model.world.elements.item.ItemFactory;
+import model.world.elements.enemy.EnemyType;
 import model.quests.HuntQuest;
 import model.quests.Quest;
 import model.saves.Save;
-import model.elements.enemy.Enemy;
-import model.elements.player.SwordAttack;
+import model.world.elements.enemy.Enemy;
+import model.world.elements.player.SwordAttack;
 import model.enums.Command;
 import game.Game;
-import model.elements.Position;
+import model.world.elements.Position;
 import model.menus.saves.SaveBeforeClose;
 import model.world.World;
 import states.menus.GameOverState;

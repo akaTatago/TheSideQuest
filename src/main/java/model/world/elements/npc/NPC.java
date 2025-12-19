@@ -1,10 +1,10 @@
-package model.elements.npc;
+package model.world.elements.npc;
 
-import model.elements.Position;
-import model.elements.Entity;
-import model.elements.HasInventory;
-import model.elements.player.PlayerCharacter;
-import model.elements.Sprite;
+import model.world.elements.Position;
+import model.world.elements.Entity;
+import model.world.elements.HasInventory;
+import model.world.elements.player.PlayerCharacter;
+import model.world.elements.Sprite;
 import model.inventory.Inventory;
 import model.quests.FindQuest;
 import model.quests.Quest;

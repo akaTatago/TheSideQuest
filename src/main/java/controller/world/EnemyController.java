@@ -2,8 +2,8 @@ package controller.world;
 
 import controller.Controller;
 import game.Game;
-import model.elements.Position;
-import model.elements.enemy.Enemy;
+import model.world.elements.Position;
+import model.world.elements.enemy.Enemy;
 import model.enums.Command;
 import model.world.World;
 

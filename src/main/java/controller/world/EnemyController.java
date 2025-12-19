@@ -12,19 +12,17 @@ public class EnemyController extends Controller<World> {
 
     public EnemyController(World world) {
         super(world);
-        this.lastMovement = 0;
     }
 
     @Override
     public void update(Game game, Command command) {
-        long time = System.currentTimeMillis();
-        if (time - lastMovement > 750) { //a cada 0.75s
+        long currentTime = System.currentTimeMillis();
 
-            for (Enemy enemy : getModel().getCurrentRoom().getEnemies()) {
+        for (Enemy enemy : getModel().getCurrentRoom().getEnemies()) {
+            if (enemy.canMove(currentTime)) {
                 moveEnemy(enemy);
+                enemy.setLastMovementTime(currentTime);
             }
-
-            lastMovement = time;
         }
     }
 

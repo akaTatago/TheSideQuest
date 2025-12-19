@@ -12,6 +12,7 @@ public class Enemy extends Entity implements Health {
     private char dropItemCode;
     private double dropChance;
     private int health;
+    private long lastMovementTime;
 
     public Enemy(EnemyType enemyType, int x, int y, int health, int damage, MoveStrategy moveStrategy, char dropItemCode, double dropChance) {
         super(x, y);
@@ -21,6 +22,7 @@ public class Enemy extends Entity implements Health {
         this.moveStrategy = moveStrategy;
         this.dropItemCode = dropItemCode;
         this.dropChance = dropChance;
+        this.lastMovementTime = 0;
     }
 
     public Enemy(EnemyType enemyType, int x, int y, int health, int damage, MoveStrategy moveStrategy, char dropItemCode, double dropChance, Sprite sprite) {
@@ -36,6 +38,12 @@ public class Enemy extends Entity implements Health {
     public int getHealth() { return health;}
     public char getDropItemCode() { return dropItemCode; }
     public double getDropChance() { return dropChance; }
+    public long getLastMovementTime() {
+        return lastMovementTime;
+    }
+    public void setLastMovementTime(long time) {
+        this.lastMovementTime = time;
+    }
 
     @Override
     public void decreaseHealth(int amount) {
@@ -62,6 +70,10 @@ public class Enemy extends Entity implements Health {
         }
 
         getSprite().setColor(TextColor.Factory.fromString(colorHex));
+    }
+
+    public boolean canMove(long currentTime) {
+        return (currentTime - lastMovementTime) > enemyType.getMoveDelay();
     }
 
 }

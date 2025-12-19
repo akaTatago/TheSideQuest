@@ -156,6 +156,9 @@ public class RoomParser {
                     if(c == 'Z'){
                         Enemy enemy = EnemyFactory.createEnemy(EnemyType.ZOMBIE, i, roomY);
                         room.addEnemy(enemy);
+                    } else if(c == 'S'){
+                        Enemy enemy = EnemyFactory.createEnemy(EnemyType.SCOUT, i, roomY);
+                        room.addEnemy(enemy);
                     }
                 }
                 roomY++;

@@ -105,7 +105,7 @@ public class NPCParser {
 
     private EnemyType stringToEnemyType(String string) {
         if (Objects.equals(string, "ZOMBIE"))     return EnemyType.ZOMBIE;
-        if (Objects.equals(string, "SNIPER"))     return EnemyType.SNIPER;
+        if (Objects.equals(string, "SCOUT"))     return EnemyType.SCOUT;
 
         return EnemyType.ZOMBIE; // fixme
     }

@@ -1,13 +1,11 @@
 package controller.saves;
 
 import controller.Controller;
-import model.Game;
+import game.Game;
 import model.enums.Command;
 import model.menus.saves.LoadSave;
 import model.menus.saves.NewSave;
 import model.menus.saves.SelectSave;
-import model.menus.TitleMenu;
-import states.TitleMenuState;
 import states.saves.LoadSaveState;
 import states.saves.NewSaveState;
 

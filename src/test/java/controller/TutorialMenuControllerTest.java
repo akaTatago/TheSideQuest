@@ -1,9 +1,10 @@
 package controller;
 
-import model.Game;
+import controller.menus.TutorialMenuController;
+import game.Game;
 import model.enums.Command;
 import model.menus.TutorialMenu;
-import states.TitleMenuState;
+import states.menus.TitleMenuState;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;

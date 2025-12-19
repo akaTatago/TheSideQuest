@@ -1,10 +1,11 @@
 package controller;
 
-import model.Game;
-import model.Position;
-import model.elements.Item;
-import model.elements.NPC;
-import model.elements.PlayerCharacter;
+import controller.world.PlayerCharacterController;
+import game.Game;
+import model.elements.Position;
+import model.elements.item.Item;
+import model.elements.npc.NPC;
+import model.elements.player.PlayerCharacter;
 import model.elements.obstacles.EmptySpace;
 import model.elements.obstacles.LockedDoor;
 import model.elements.obstacles.Wall;

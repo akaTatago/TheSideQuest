@@ -1,7 +1,6 @@
 package model.menus;
 
 import com.googlecode.lanterna.TextColor;
-import model.OptionButton;
 import model.quests.Quest;
 
 import java.util.ArrayList;

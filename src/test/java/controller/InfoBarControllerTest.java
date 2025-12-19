@@ -1,8 +1,8 @@
 package controller;
 
-import model.Game;
+import game.Game;
 import model.InfoBar;
-import model.elements.PlayerCharacter;
+import model.elements.player.PlayerCharacter;
 import model.enums.Command;
 import model.quests.Quest;
 import org.junit.jupiter.api.BeforeEach;

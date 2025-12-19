@@ -1,10 +1,10 @@
 package model.world;
 
-import model.Position;
+import model.elements.Position;
 import model.elements.enemy.Enemy;
-import model.elements.Item;
+import model.elements.item.Item;
 import model.elements.obstacles.*;
-import model.elements.NPC;
+import model.elements.npc.NPC;
 import java.util.ArrayList;
 import java.util.List;
 

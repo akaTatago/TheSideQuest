@@ -1,11 +1,12 @@
 package controller;
 
-import model.GUI;
-import model.Game;
-import model.OptionButton;
+import controller.menus.TitleMenuController;
+import game.GUI;
+import game.Game;
+import model.menus.OptionButton;
 import model.enums.Command;
 import model.menus.TitleMenu;
-import states.TutorialMenuState;
+import states.menus.TutorialMenuState;
 import states.saves.SelectSaveState;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

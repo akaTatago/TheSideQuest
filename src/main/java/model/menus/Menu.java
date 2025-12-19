@@ -1,7 +1,5 @@
 package model.menus;
 
-import model.OptionButton;
-
 import java.util.List;
 
 public abstract class Menu{

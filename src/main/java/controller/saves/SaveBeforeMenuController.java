@@ -1,13 +1,13 @@
 package controller.saves;
 
 import controller.Controller;
-import model.Game;
+import game.Game;
 import model.enums.Command;
 import model.menus.TitleMenu;
 import model.menus.saves.SaveBeforeMenu;
 import model.saves.Save;
 import model.saves.SavesParser;
-import states.TitleMenuState;
+import states.menus.TitleMenuState;
 
 import java.io.IOException;
 

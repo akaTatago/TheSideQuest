@@ -1,7 +1,7 @@
 package model.menus.saves;
 
 import com.googlecode.lanterna.TextColor;
-import model.OptionButton;
+import model.menus.OptionButton;
 import model.menus.Menu;
 
 import java.util.Arrays;

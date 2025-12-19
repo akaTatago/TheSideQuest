@@ -1,5 +1,5 @@
-import model.GUI;
-import model.Game;
+import game.GUI;
+import game.Game;
 
 public class Main {
     public static void main(String[] args) {

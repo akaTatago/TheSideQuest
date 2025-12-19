@@ -1,7 +1,7 @@
 package viewer.world;
 
-import model.GUI;
-import model.elements.SwordAttack;
+import game.GUI;
+import model.elements.player.SwordAttack;
 import model.world.World;
 import viewer.Viewer;
 import viewer.elements.PlayerCharacterViewer;

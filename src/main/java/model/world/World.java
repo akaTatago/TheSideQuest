@@ -1,10 +1,11 @@
 package model.world;
 
-import model.Position;
-import model.elements.NPCParser;
+import model.elements.Position;
+import model.world.parsers.RoomParser;
+import model.world.parsers.NPCParser;
 import model.saves.Save;
-import model.elements.PlayerCharacter;
-import model.elements.SwordAttack;
+import model.elements.player.PlayerCharacter;
+import model.elements.player.SwordAttack;
 
 import java.io.IOException;
 import java.util.List;

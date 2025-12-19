@@ -3,8 +3,7 @@ package viewer.elements;
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import model.elements.Element;
-import model.elements.NPC;
+import model.elements.npc.NPC;
 
 public class NPCViewer implements ElementViewer<NPC> {
 

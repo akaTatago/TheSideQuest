@@ -1,6 +1,6 @@
 package viewer;
 
-import model.GUI;
+import game.GUI;
 import java.io.IOException;
 
 public abstract class Viewer<T> {

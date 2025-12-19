@@ -3,9 +3,9 @@ package viewer.menus;
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
-import model.OptionButton;
+import model.menus.OptionButton;
 import model.menus.TitleMenu;
-import model.GUI;
+import game.GUI;
 import viewer.Viewer;
 
 public class TitleMenuViewer extends Viewer<TitleMenu> {

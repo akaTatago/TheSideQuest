@@ -4,13 +4,13 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import controller.Controller;
 import controller.InfoBarController;
-import controller.WorldController;
-import model.GUI;
-import model.Game;
+import controller.world.WorldController;
+import game.GUI;
+import game.Game;
 import model.InfoBar;
 import model.enums.Command;
 import model.world.World;
-import viewer.InfoBarViewer;
+import viewer.hud.InfoBarViewer;
 import viewer.Viewer;
 import viewer.world.WorldViewer;
 

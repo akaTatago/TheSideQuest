@@ -1,6 +1,6 @@
 package model.elements;
 
-import model.elements.PlayerCharacter;
+import model.elements.player.PlayerCharacter;
 
 public interface Interactable {
     void interact(PlayerCharacter player);

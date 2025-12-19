@@ -1,6 +1,6 @@
 package model.inventory;
 
-import model.elements.Item;
+import model.elements.item.Item;
 
 import java.util.*;
 

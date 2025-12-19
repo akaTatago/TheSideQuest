@@ -1,8 +1,5 @@
 package model.elements;
 
-import model.Position;
-import com.googlecode.lanterna.graphics.TextGraphics;
-
 public class Element {
     private Position position;
     private Sprite sprite;

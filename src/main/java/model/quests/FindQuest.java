@@ -1,6 +1,6 @@
 package model.quests;
 
-import model.elements.Item;
+import model.elements.item.Item;
 import model.inventory.Inventory;
 
 public class FindQuest extends Quest {

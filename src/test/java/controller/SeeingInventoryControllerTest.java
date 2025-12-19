@@ -1,7 +1,8 @@
 package controller;
 
-import model.Game;
-import model.OptionButton;
+import controller.menus.SeeingInventoryController;
+import game.Game;
+import model.menus.OptionButton;
 import model.enums.Command;
 import model.menus.SeeingInventory;
 import model.world.World;

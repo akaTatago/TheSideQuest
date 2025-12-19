@@ -1,7 +1,7 @@
 package controller.saves;
 
 import controller.Controller;
-import model.Game;
+import game.Game;
 import model.saves.Save;
 import model.enums.Command;
 import model.menus.saves.LoadSave;

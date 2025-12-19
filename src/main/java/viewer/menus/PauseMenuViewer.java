@@ -5,8 +5,8 @@ import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import model.GUI;
-import model.OptionButton;
+import game.GUI;
+import model.menus.OptionButton;
 import model.menus.PauseMenu;
 import viewer.Viewer;
 

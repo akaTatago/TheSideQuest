@@ -1,7 +1,7 @@
 package model.elements.obstacles;
 
 import com.googlecode.lanterna.TextColor;
-import model.elements.Item;
+import model.elements.item.Item;
 import model.elements.Sprite;
 
 public class LockedDoor extends Obstacle {

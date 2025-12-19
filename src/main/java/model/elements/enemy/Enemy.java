@@ -3,7 +3,7 @@ import com.googlecode.lanterna.TextColor;
 import model.elements.Entity;
 import model.elements.Health;
 import model.elements.Sprite;
-import model.strategies.MoveStrategy;
+import model.elements.enemy.strategies.MoveStrategy;
 
 public class Enemy extends Entity implements Health {
     private final EnemyType enemyType;

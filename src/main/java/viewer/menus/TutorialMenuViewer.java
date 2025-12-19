@@ -4,8 +4,8 @@ import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import model.GUI;
-import model.OptionButton;
+import game.GUI;
+import model.menus.OptionButton;
 import model.menus.TutorialMenu;
 import viewer.Viewer;
 

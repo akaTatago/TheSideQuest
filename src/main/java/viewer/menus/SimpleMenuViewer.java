@@ -3,8 +3,8 @@ package viewer.menus;
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
-import model.GUI;
-import model.OptionButton;
+import game.GUI;
+import model.menus.OptionButton;
 import model.menus.Menu;
 import viewer.Viewer;
 

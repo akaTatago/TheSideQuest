@@ -1,6 +1,7 @@
 package controller;
 
-import model.Game;
+import controller.menus.QuestsLogController;
+import game.Game;
 import model.enums.Command;
 import model.menus.QuestsLog;
 import model.world.World;

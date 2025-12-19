@@ -4,8 +4,8 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import controller.Controller;
 import model.enums.Command;
-import model.GUI;
-import model.Game;
+import game.GUI;
+import game.Game;
 import viewer.Viewer;
 
 import java.io.IOException;

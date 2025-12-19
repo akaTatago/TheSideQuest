@@ -1,10 +1,11 @@
 package controller;
 
-import model.Game;
-import model.Position;
+import controller.world.EnemyController;
+import game.Game;
+import model.elements.Position;
 import model.elements.enemy.Enemy;
-import model.elements.PlayerCharacter;
-import model.strategies.MoveStrategy;
+import model.elements.player.PlayerCharacter;
+import model.elements.enemy.strategies.MoveStrategy;
 import model.enums.Command;
 import model.world.Room;
 import model.world.World;
@@ -14,7 +15,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.Collections;
 import java.util.List;
 
 import static org.mockito.Mockito.*;

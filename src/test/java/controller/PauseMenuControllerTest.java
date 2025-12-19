@@ -1,8 +1,9 @@
 package controller;
 
-import model.GUI;
-import model.Game;
-import model.OptionButton;
+import controller.menus.PauseMenuController;
+import game.GUI;
+import game.Game;
+import model.menus.OptionButton;
 import model.enums.Command;
 import model.menus.PauseMenu;
 import model.world.World;
@@ -15,7 +16,7 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.TerminalSize;
-import model.elements.PlayerCharacter;
+import model.elements.player.PlayerCharacter;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;

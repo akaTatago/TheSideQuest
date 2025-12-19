@@ -1,14 +1,14 @@
 package controller;
 
-import model.Game;
-import model.Position;
-import model.elements.PlayerCharacter;
-import model.elements.SwordAttack;
+import controller.world.WorldController;
+import game.Game;
+import model.elements.Position;
+import model.elements.player.PlayerCharacter;
+import model.elements.player.SwordAttack;
 import model.elements.enemy.Enemy;
 import model.enums.Command;
 import model.enums.Direction;
 import model.inventory.Inventory;
-import model.menus.saves.SaveBeforeClose;
 import model.saves.Save;
 import model.world.Room;
 import model.world.World;
@@ -16,8 +16,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import states.*;
-import states.GameOverState;
+import states.menus.GameOverState;
+import states.menus.PauseMenuState;
+import states.menus.QuestsLogState;
+import states.menus.SeeingInventoryState;
 import states.saves.SaveBeforeCloseState;
 
 import java.util.ArrayList;

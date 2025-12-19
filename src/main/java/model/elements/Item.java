@@ -1,4 +1,5 @@
 package model.elements;
+import java.util.Objects;
 
 public class Item extends Element{
     private String name;
@@ -21,6 +22,6 @@ public class Item extends Element{
     }
 
     public int hashCode() {
-        return name.hashCode();
+        return Objects.hash(name);
     }
 }

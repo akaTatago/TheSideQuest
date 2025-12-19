@@ -2,7 +2,7 @@ package controller;
 
 import model.Game;
 import model.Position;
-import model.elements.Enemy;
+import model.elements.enemy.Enemy;
 import model.elements.PlayerCharacter;
 import model.strategies.MoveStrategy;
 import model.enums.Command;

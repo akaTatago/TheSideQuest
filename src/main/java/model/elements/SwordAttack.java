@@ -1,15 +1,25 @@
 package model.elements;
 
+import model.Position;
+
+import java.util.List;
+
 public class SwordAttack extends Element{
     private int duration;
     private int damage;
     private boolean hasHit;
+    private List<Position> affectedPositions;
 
-    public SwordAttack(int x, int y) {
-        super(x, y);
-        this.duration = 25;
+    public SwordAttack(List<Position> pos) {
+        super(pos.get(0).getX(), pos.get(0).getY());
+        this.affectedPositions = pos;
+        this.duration = 20;
         this.damage=5;
         this.hasHit = false;
+    }
+
+    public List<Position> getAffectedPositions() {
+        return affectedPositions;
     }
 
     public void decreaseDuration() {

@@ -116,15 +116,20 @@ public class WorldController extends Controller<World> {
         }
 
         List<Enemy> enemies = getModel().getCurrentRoom().getEnemies();
+        List<Position> attackPositions = attack.getAffectedPositions();
 
         for (int i = enemies.size() - 1; i >= 0; i--) {
             Enemy enemy = enemies.get(i);
 
-            if (enemy.getPosition().equals(attack.getPosition())) {
+            if (attackPositions.contains(enemy.getPosition())) {
+
                 enemy.decreaseHealth(attack.getDamage());
 
                 int dx = enemy.getPosition().getX() - playerController.getModel().getPosition().getX();
                 int dy = enemy.getPosition().getY() - playerController.getModel().getPosition().getY();
+
+                if (dx != 0) dx = dx / Math.abs(dx);
+                if (dy != 0) dy = dy / Math.abs(dy);
 
                 Position knockbackPos = new Position(enemy.getPosition().getX() + dx, enemy.getPosition().getY() + dy);
 

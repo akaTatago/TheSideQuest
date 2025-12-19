@@ -16,6 +16,7 @@ import model.elements.PlayerCharacter;
 import model.enums.Direction;
 import model.world.World;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class PlayerCharacterController extends Controller<PlayerCharacter> {
@@ -104,18 +105,36 @@ public class PlayerCharacterController extends Controller<PlayerCharacter> {
     }
 
     private void startAttack() {
-        Position pos = getModel().getPosition();
-        int x = pos.getX();
-        int y = pos.getY();
+        int range = 1;
 
-        switch (getModel().getFacing()) {
-            case UP: y -= 1; break;
-            case DOWN: y += 1; break;
-            case LEFT: x -= 1; break;
-            case RIGHT: x += 1; break;
+        if (getModel().getInventory().hasItem(new Item("long sword"))) {
+            range = 2;
         }
 
-        world.setAttack(new SwordAttack(x, y));
+        List<Position> attackPositions = calculateAttackPositions(getModel().getPosition(), getModel().getFacing(), range);
+
+        if (!attackPositions.isEmpty()) {
+            world.setAttack(new SwordAttack(attackPositions));
+        }
+    }
+
+    private List<Position> calculateAttackPositions(Position startPos, Direction direction, int range) {
+        List<Position> positions = new ArrayList<>();
+
+        for (int i = 1; i <= range; i++) {
+            int x = startPos.getX();
+            int y = startPos.getY();
+
+            switch (direction) {
+                case UP:    y -= i; break;
+                case DOWN:  y += i; break;
+                case LEFT:  x -= i; break;
+                case RIGHT: x += i; break;
+            }
+
+            positions.add(new Position(x, y));
+        }
+        return positions;
     }
 
     private void tryInteract() {

@@ -4,23 +4,26 @@ import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
+import model.Position;
 import model.elements.PlayerCharacter;
 import model.elements.SwordAttack;
 
 public class SwordAttackViewer {
     public void draw(SwordAttack attack, PlayerCharacter player, TextGraphics graphics) {
         graphics.setForegroundColor(TextColor.ANSI.RED);
-
         graphics.enableModifiers(SGR.BOLD);
 
-        int dx = attack.getPosition().getX() - player.getPosition().getX();
-        int dy = attack.getPosition().getY() - player.getPosition().getY();
+        for (Position pos : attack.getAffectedPositions()) {
 
-        String symbol="";
-        if (dx != 0) symbol = "-"; // Horizontal
-        if (dy != 0) symbol = "|"; // Vertical
+            int dx = pos.getX() - player.getPosition().getX();
+            int dy = pos.getY() - player.getPosition().getY();
 
-        graphics.putString(new TerminalPosition(attack.getPosition().getX(), attack.getPosition().getY()), symbol);
+            String symbol = "";
+            if (Math.abs(dx) > 0 && dy == 0) symbol = "-"; // Horizontal
+            if (Math.abs(dy) > 0 && dx == 0) symbol = "|"; // Vertical
+
+            graphics.putString(new TerminalPosition(pos.getX(), pos.getY()), symbol);
+        }
 
         graphics.clearModifiers();
     }

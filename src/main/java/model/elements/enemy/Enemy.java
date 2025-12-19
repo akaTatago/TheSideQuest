@@ -2,17 +2,20 @@ package model.elements.enemy;
 import com.googlecode.lanterna.TextColor;
 import model.elements.Entity;
 import model.elements.Health;
+import model.elements.Sprite;
 import model.strategies.MoveStrategy;
 
 public class Enemy extends Entity implements Health {
+    private final EnemyType enemyType;
     private int damage;
     private MoveStrategy moveStrategy;
     private char dropItemCode;
     private double dropChance;
     private int health;
 
-    public Enemy(int x, int y, int health, int damage, MoveStrategy moveStrategy, char dropItemCode, double dropChance) {
+    public Enemy(EnemyType enemyType, int x, int y, int health, int damage, MoveStrategy moveStrategy, char dropItemCode, double dropChance) {
         super(x, y);
+        this.enemyType = enemyType;
         this.health = health;
         this.damage = damage;
         this.moveStrategy = moveStrategy;
@@ -20,6 +23,14 @@ public class Enemy extends Entity implements Health {
         this.dropChance = dropChance;
     }
 
+    public Enemy(EnemyType enemyType, int x, int y, int health, int damage, MoveStrategy moveStrategy, char dropItemCode, double dropChance, Sprite sprite) {
+        this(enemyType, x, y, health, damage, moveStrategy, dropItemCode, dropChance);
+        this.setSprite(sprite);
+    }
+
+    public EnemyType getEnemyType() {
+        return enemyType;
+    }
     public int getDamage() { return damage; }
     public MoveStrategy getMoveStrategy() { return moveStrategy; }
     public int getHealth() { return health;}

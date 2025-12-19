@@ -8,6 +8,7 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import model.GUI;
 import model.OptionButton;
 import model.menus.QuestsLog;
+import model.quests.HuntQuest;
 import model.quests.Quest;
 import viewer.Viewer;
 
@@ -64,15 +65,26 @@ public class QuestsLogViewer extends Viewer<QuestsLog>{
         Quest selected = getModel().getSelectedQuest();
         if (selected != null) {
             int rightX = midX + 4;
+            int Y = 4, sep = 2;
             tg.setForegroundColor(TextColor.ANSI.WHITE);
-            tg.putString(rightX, 4, "TITLE: " + selected.getTitle());
+            tg.putString(rightX, Y, "TITLE: " + selected.getTitle());
+            Y += sep;
 
-            tg.putString(rightX, 6, "STATUS: " + selected.getCurrentState().toString());
-            tg.putString(rightX, 8, "DESCRIPTION:");
-            tg.putString(rightX, 10, selected.getDescription());
+            tg.putString(rightX, Y, "STATUS: " + selected.getCurrentState().toString());
+            Y += sep;
+            tg.putString(rightX, Y, "DESCRIPTION:");
+            Y += 1;
+            tg.putString(rightX, Y, selected.getDescription());
+            Y += sep * 2 - 1;
 
             if (selected.hasReward()) {
                 tg.putString(rightX, 14, "REWARD: " + selected.getReward().getItem().getName());
+                Y += sep;
+            }
+
+            if (selected instanceof HuntQuest huntQuest) {
+                tg.putString(rightX, 16, "ENEMY: " + huntQuest);
+                Y += sep;
             }
         }
     }

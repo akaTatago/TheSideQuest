@@ -1,1 +1,2 @@
-Robin:R,#FF0000:0,0:10,10:Quest:Help Batman!:Help Batman!:UNASSIGNED:null
+Robin:R,#FF0000:0,0:10,10:Quest:Help Batman!:Help Batman ASAP!:UNASSIGNED:null
+NOME:N,#FFFF00:0,0:11,12:HuntQuest:Mata 3 zombies:Mata 3 zombies espalhados pelo mapa:UNASSIGNED:null:ZOMBIE,3

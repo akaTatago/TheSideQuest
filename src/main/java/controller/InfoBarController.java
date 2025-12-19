@@ -20,7 +20,7 @@ public class InfoBarController extends Controller<InfoBar> {
 
         Quest activeQuest = player.getActiveQuest();
         if (activeQuest != null) {
-            getModel().setQuest(activeQuest.getDescription());
+            getModel().setQuest(activeQuest.getTitle());
         } else {
             getModel().setQuest("NO QUESTS");
         }

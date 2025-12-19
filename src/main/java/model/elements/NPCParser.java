@@ -2,6 +2,7 @@ package model.elements;
 
 import model.Position;
 import model.elements.enemy.Enemy;
+import model.elements.enemy.EnemyType;
 import model.quests.*;
 
 import java.io.*;
@@ -69,9 +70,11 @@ public class NPCParser {
                     quest = new FindQuest(questTitle, questDescription, questState, reward, item);
                 }
                 if (questType.equals("HuntQuest")) {
-                    String enemyStr = data[9];
-                    //Enemy enemy = new Enemy(0, 0, 20, 20,);
-                    //quest = new HuntQuest(questTitle, questDescription, questState, reward, enemy);
+                    String[] enemyData = data[9].split(",");
+                    String enemyTypeStr = enemyData[0];
+                    EnemyType enemyType = stringToEnemyType(enemyTypeStr);
+                    int number = Integer.parseInt(enemyData[1]);
+                    quest = new HuntQuest(questTitle, questDescription, questState, reward, enemyType, number);
                 }
             }
 
@@ -83,7 +86,6 @@ public class NPCParser {
     }
 
     private QuestState stringToQuestState(String string) {
-
         if (Objects.equals(string, "UNASSIGNED"))     return QuestState.UNASSIGNED;
         if (Objects.equals(string, "IN_PROGRESS"))    return QuestState.IN_PROGRESS;
         if (Objects.equals(string, "CLAIM_REWARD"))   return QuestState.CLAIM_REWARD;
@@ -91,5 +93,12 @@ public class NPCParser {
         if (Objects.equals(string, "COMPLETED"))      return QuestState.COMPLETED;
 
         return QuestState.UNASSIGNED;
+    }
+
+    private EnemyType stringToEnemyType(String string) {
+        if (Objects.equals(string, "ZOMBIE"))     return EnemyType.ZOMBIE;
+        if (Objects.equals(string, "SNIPER"))     return EnemyType.SNIPER;
+
+        return EnemyType.ZOMBIE; // fixme
     }
 }

@@ -6,6 +6,7 @@ import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import model.inventory.Inventory;
 import model.quests.Quest;
+import model.quests.QuestState;
 
 public class NPC extends Entity implements HasInventory {
     private String name;
@@ -28,22 +29,38 @@ public class NPC extends Entity implements HasInventory {
     }
 
     public void interact(PlayerCharacter player) {
-        if (quest == null) {
-            System.out.println(name + ": Ja completaste a minha quest");
-            return;
-        }
+        if (quest == null) { return; }
 
-        if (questGiven) {
-            System.out.println(name + ": Já tens a minha quest");
-            return;
-        }
+        QuestState questState = quest.getCurrentState();
 
         if (player.getActiveQuest() == null) {
             System.out.println(name + ": Ajuda-me na minha quest - " + quest.getDescription());
+
+            quest.nextState();
+
             player.setActiveQuest(quest);
             this.questGiven = true;
         } else {
-            System.out.println(name + ": Ja tens outra quest");
+            if (player.getActiveQuest().equals(quest)) {
+
+                if (questState == QuestState.COMPLETED) {
+                    System.out.println(name + ": Ja completaste a minha quest");
+                    return;
+                }
+
+                if (questState == QuestState.IN_PROGRESS) {
+                    System.out.println(name + ": Já tens a minha quest");
+                    return;
+                }
+
+                if (questState == QuestState.TALK_TO_NPC || questState == QuestState.CLAIM_REWARD) {
+                    System.out.println(name + ": OBRIGADO! ");
+                    quest.nextState(); //FIXME save!
+                    player.setActiveQuest(null);
+                }
+            } else {
+                System.out.println(name + ": Ja tens uma quest");
+            }
         }
     }
 

@@ -7,19 +7,17 @@ import model.strategies.FollowStrategy;
 public class EnemyFactory {
 
     public static Enemy createEnemy(EnemyType type, int x, int y) {
-        switch (type) {
-            case EnemyType.ZOMBIE:
-                return createZombie(x, y);
-            /*case EnemyType.SNIPER:                            exemplo
-                return createSniper(x, y);*/
-            default:
-                return null;
-        }
-    }
-
-    public static Enemy createZombie(int x, int y) {
-        Enemy enemy = new Enemy(x, y, 20, 1, new FollowStrategy(), 'C', 0.20);
-        enemy.setSprite(new Sprite(EnemyType.ZOMBIE.getSymbol(), "#326627"));
+        Enemy enemy = new Enemy(
+                type,
+                x,
+                y,
+                type.getHealth(),
+                type.getDamage(),
+                new FollowStrategy(),
+                type.getDropItemCode(),
+                type.getDropChance(),
+                new Sprite(type.getSymbol(), type.getColor())
+        );
         return enemy;
     }
 }

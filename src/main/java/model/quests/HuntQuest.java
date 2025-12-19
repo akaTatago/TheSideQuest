@@ -1,28 +1,75 @@
 package model.quests;
 
-import model.elements.enemy.Enemy;
+import model.elements.enemy.EnemyType;
 
 public class HuntQuest extends Quest {
-    private Enemy enemy;
+    private EnemyType enemyType;
+    private int number;
 
-    public HuntQuest(String title, String description, QuestState state, Reward reward, Enemy enemy) {
-        super(title, description, state, null);
-        this.enemy = enemy;
+    public HuntQuest(String title, String description, QuestState state, Reward reward, EnemyType enemyType, int number) {
+        super(title, description, state, reward);
+        this.enemyType = enemyType;
+        this.number = number;
     }
 
-    public HuntQuest(String title, String description, QuestState state, Enemy enemy) {
-        this(title, description, state, null, enemy);
+    public HuntQuest(String title, String description, QuestState state, EnemyType enemyType, int number) {
+        this(title, description, state, null, enemyType, number);
     }
 
-    public HuntQuest(String title, String description, Reward reward, Enemy enemy) {
-        this(title, description, QuestState.IN_PROGRESS, reward, enemy);
+    public HuntQuest(String title, String description, Reward reward, EnemyType enemyType, int number) {
+        this(title, description, QuestState.IN_PROGRESS, reward, enemyType, number);
     }
 
-    public HuntQuest(String title, String description, Enemy enemy) {
-        this(title, description, QuestState.IN_PROGRESS, null, enemy);
+    public HuntQuest(String title, String description, EnemyType enemyType, int number) {
+        this(title, description, QuestState.IN_PROGRESS, null, enemyType, number);
     }
 
-    public Enemy getEnemy() { return enemy; }
+    public HuntQuest(String title, String description, Reward reward, EnemyType enemyType) {
+        this(title, description, QuestState.IN_PROGRESS, reward, enemyType, 1);
+    }
 
-    public void setEnemy(Enemy enemy) { this.enemy = enemy; }
+    public HuntQuest(String title, String description, EnemyType enemyType) {
+        this(title, description, QuestState.IN_PROGRESS, null, enemyType, 1);
+    }
+
+    public EnemyType getEnemyType() {
+        return enemyType;
+    }
+
+    public void setEnemyType(EnemyType enemyType) {
+        this.enemyType = enemyType;
+    }
+
+    public int getNumber() {
+        return number;
+    }
+
+    public void killedEnemy() {
+        if (getCurrentState() != QuestState.IN_PROGRESS) return;
+        number--;
+        if (number == 0) {
+            nextState();
+        }
+    }
+
+    public void setNumber(int number) {
+        this.number = number;
+    }
+
+    @Override
+    public String toString() {
+        return number + "x " + enemyType;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof HuntQuest other)) return false;
+
+        if (!super.equals(other)) return false;
+
+        if (number != other.number) return false;
+        return enemyType == other.enemyType;
+    }
+
 }

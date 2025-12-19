@@ -2,6 +2,9 @@ package controller;
 
 import model.elements.Item;
 import model.elements.ItemFactory;
+import model.elements.enemy.EnemyType;
+import model.quests.HuntQuest;
+import model.quests.Quest;
 import model.saves.Save;
 import model.elements.enemy.Enemy;
 import model.elements.SwordAttack;
@@ -129,6 +132,7 @@ public class WorldController extends Controller<World> {
                 if (enemy.getHealth() <= 0) {
                     drop(enemy);
                     enemies.remove(i);
+                    checkHuntQuests(enemy);
                     continue;
                 }
 
@@ -144,6 +148,16 @@ public class WorldController extends Controller<World> {
 
             if (item != null) {
                 getModel().getCurrentRoom().addItem(item);
+            }
+        }
+    }
+
+    private void checkHuntQuests(Enemy enemy) {
+        EnemyType enemyType = enemy.getEnemyType();
+        Quest quest = getModel().getPlayer().getActiveQuest();
+        if (quest instanceof HuntQuest huntQuest) {
+            if (huntQuest.getEnemyType() == enemyType) {
+                huntQuest.killedEnemy();
             }
         }
     }

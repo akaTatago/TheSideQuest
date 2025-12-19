@@ -6,7 +6,7 @@ public class FindQuest extends Quest {
     private Item item;
 
     public FindQuest(String title, String description, QuestState state, Reward reward, Item item) {
-        super(title, description, state, null);
+        super(title, description, state, reward);
         this.item = item;
     }
 

@@ -60,4 +60,33 @@ public class Quest {
     public void setReward(Reward reward) {
         this.reward = reward;
     }
+
+    public void nextState() {
+        if (currentState == QuestState.UNASSIGNED) {
+            currentState = QuestState.IN_PROGRESS;
+            return;
+        }
+        if (currentState == QuestState.IN_PROGRESS) {
+            if (hasReward())
+                currentState = QuestState.CLAIM_REWARD;
+            else
+                currentState = QuestState.TALK_TO_NPC;
+            return;
+        }
+        if (currentState == QuestState.CLAIM_REWARD || currentState == QuestState.TALK_TO_NPC) {
+            currentState = QuestState.COMPLETED; return;
+        }
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj instanceof Quest quest) {
+            return  quest.getTitle().equals(title) &&
+                    quest.getDescription().equals(description) &&
+                    quest.getCurrentState() == currentState &&
+                    quest.getReward().equals(reward);
+        }
+        return false;
+    }
 }

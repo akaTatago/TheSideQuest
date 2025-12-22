@@ -17,7 +17,7 @@ public class ScoutStrategy implements MoveStrategy {
             int xDiff = Math.abs(currentPos.getX() - targetPos.getX());
             int yDiff = Math.abs(currentPos.getY() - targetPos.getY());
 
-            if (xDiff <= 2 && yDiff <= 2) {
+            if (xDiff <= 5 && yDiff <= 5) {
                 this.currentStrategy = new FollowStrategy();
             }
         }

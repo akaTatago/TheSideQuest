@@ -6,16 +6,15 @@ import model.world.elements.npc.NPC;
 import model.quests.FindQuest;
 import model.quests.Quest;
 import model.saves.Save;
+import model.world.elements.obstacles.*;
 import model.world.elements.player.SwordAttack;
-import model.world.elements.obstacles.EmptySpace;
-import model.world.elements.obstacles.LockedDoor;
-import model.world.elements.obstacles.Obstacle;
 import model.enums.Command;
 import game.Game;
 import model.world.elements.Position;
 import model.world.elements.player.PlayerCharacter;
 import model.enums.Direction;
 import model.world.World;
+import model.world.Room;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -133,9 +132,39 @@ public class PlayerCharacterController extends Controller<PlayerCharacter> {
                 case RIGHT: x += i; break;
             }
 
-            positions.add(new Position(x, y));
+            Position targetPos = new Position(x, y);
+
+            if(isAttackBlocked(world.getCurrentRoom(), targetPos)){
+                break;
+            }
+
+            positions.add(targetPos);
         }
         return positions;
+    }
+
+    private boolean isAttackBlocked(Room room, Position pos) {
+        for(Wall wall : room.getWalls()) {
+            if(wall.getPosition().equals(pos)) {
+                return true;
+            }
+        }
+
+        for(Water water : room.getWaters()) {
+            if(water.getPosition().equals(pos)) {
+                return true;
+            }
+        }
+
+        for(LockedDoor ld : room.getLockedDoors()) {
+            if(ld.getPosition().equals(pos)) {
+                return true;
+            }
+        }
+
+        //FAZER O MESMO PARA OUTROS OBSTACULOS
+
+        return false;
     }
 
     private void tryInteract() {

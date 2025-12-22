@@ -54,26 +54,40 @@ public class NPC extends Entity implements HasInventory {
             player.setActiveQuest(quest);
             this.questGiven = true;
         } else {
-            if (player.getActiveQuest().equals(quest)) {
+            Quest pQuest = player.getActiveQuest();
+            boolean isMyQuest = pQuest.getTitle().equals(this.quest.getTitle());
 
+            if (pQuest.getOwnerName() != null) {
+                isMyQuest = isMyQuest && pQuest.getOwnerName().equals(this.name);
+            }
 
-                if (questState == QuestState.IN_PROGRESS) {
-                    System.out.println(name + ": Já tens a minha quest");
+            if (isMyQuest) {
+                QuestState pState = pQuest.getCurrentState();
+
+                if (pState == QuestState.IN_PROGRESS) {
+                    System.out.println(name + ": Ainda não acabaste a tarefa...");
                     return;
                 }
 
-                if (questState == QuestState.TALK_TO_NPC || questState == QuestState.CLAIM_REWARD) {
+                if (pState == QuestState.TALK_TO_NPC || pState == QuestState.CLAIM_REWARD) {
                     System.out.println(name + ": OBRIGADO! ");
-                    if (questState == QuestState.CLAIM_REWARD) {
+                    if (pState == QuestState.CLAIM_REWARD) {
                         System.out.println(name + ": Aqui tens a tua recompensa! ");
                         Reward reward = quest.getReward();
-                        player.getInventory().addItem(reward.getItem(), reward.getAmount());
+
+                        if (reward != null) {
+                            player.getInventory().addItem(reward.getItem(), reward.getAmount());
+                        }
                     }
-                    quest.nextState(); //FIXME save!
+
+                    pQuest.setCurrentState(QuestState.COMPLETED);
+                    this.quest.setCurrentState(QuestState.COMPLETED);
+
+                    player.getCompletedQuests().add(pQuest);
                     player.setActiveQuest(null);
                 }
             } else {
-                System.out.println(name + ": Ja tens uma quest");
+                System.out.println(name + ": Ja tens uma quest (de outra pessoa)");
             }
         }
     }

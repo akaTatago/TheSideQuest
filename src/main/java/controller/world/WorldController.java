@@ -1,6 +1,7 @@
 package controller.world;
 
 import controller.Controller;
+import model.quests.FindQuest;
 import model.world.elements.item.Item;
 import model.world.elements.item.ItemFactory;
 import model.world.elements.enemy.EnemyType;
@@ -40,6 +41,39 @@ public class WorldController extends Controller<World> {
         if (getModel().getPlayer().getInventory().isEmpty() && !save.getInventory().isEmpty())
             getModel().getPlayer().getInventory().setRawInventory(save.getInventory());
         save.setInventory(getModel().getPlayer().getInventory());
+
+        save.setPlayerHealth(getModel().getPlayer().getHealth());
+
+        Quest activeQuest = getModel().getPlayer().getActiveQuest();
+        if (activeQuest != null) {
+            Save.ActiveQuestData data = new Save.ActiveQuestData();
+            data.title = activeQuest.getTitle();
+            data.description = activeQuest.getDescription();
+            data.state = activeQuest.getCurrentState().toString();
+            data.ownerNPC = activeQuest.getOwnerName();
+
+            if (activeQuest.hasReward()) {
+                data.rewardItem = activeQuest.getReward().getItem().getName();
+                data.rewardAmount = activeQuest.getReward().getAmount();
+            }
+
+            if (activeQuest instanceof HuntQuest hq) {
+                data.type = "HuntQuest";
+                data.target = hq.getEnemyType().toString();
+                data.progress = hq.getAmountLeft();
+            } else if (activeQuest instanceof FindQuest fq) {
+                data.type = "FindQuest";
+                data.target = fq.getItem().getName();
+                data.progress = fq.getAmountLeft();
+            }
+            save.setActiveQuest(data);
+        } else {
+            save.setActiveQuest(null);
+        }
+
+        for (Quest q : getModel().getPlayer().getCompletedQuests()) {
+            save.addCompletedQuest(q.getTitle());
+        }
 
         changeState(game, command);
         playerController.update(game, command);
@@ -139,6 +173,12 @@ public class WorldController extends Controller<World> {
                 }
 
                 if (enemy.getHealth() <= 0) {
+                    Position roomID = getModel().getCurrentRoom().getRoomID();
+                    String enemyID = roomID.getX() + "_" + roomID.getY() + "_" +
+                            enemy.getSpawnPosition().getX() + "_" + enemy.getSpawnPosition().getY();
+
+                    save.addDeadEnemy(enemyID);
+
                     drop(enemy);
                     enemies.remove(i);
                     checkHuntQuests(enemy);

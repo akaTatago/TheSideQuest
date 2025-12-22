@@ -123,42 +123,45 @@ public class RoomParser {
             if (state == states.DESIGN) { // "Build" the room
                 for(int i = 0; i < line.length(); i++) {
                     char c = line.charAt(i);
-
                     Item item = ItemFactory.createItem(c, i, roomY);
                     if (item != null) {
                         if (item.getName().equals("key")) {
                             String keyName = Objects.requireNonNull(keys).get(k).getName();
-
                             item.setName(keyName);
 
                             String hexColor = getHexColorFromName(keyName);
-
                             item.setSprite(new Sprite("K", hexColor));
-
                             k++;
                         }
-                        room.addItem(item);
+
+                        String itemID = x + "_" + y + "_" + i + "_" + roomY + "_" + item.getName();
+                        if (!save.getCollectedItems().contains(itemID)) {
+                            room.addItem(item);
+                        }
                     }
 
                     else if (c == '#') {
                         room.addWall(new Wall(i, roomY));
-                    } else
-                    if (c == 'W') {
+                    }
+                    else if (c == 'W') {
                         room.addWater(new Water(i, roomY));
-                    } else
-                    if (c == 'L') {
+                    }
+                    else if (c == 'L') {
                         Objects.requireNonNull(lockedDoors).get(ld).setPosition(new Position(i, roomY));
                         List<Integer> doorID = Arrays.asList(x, y, i, roomY);
                         if (save.getOpenedDoors().contains(doorID))
                             Objects.requireNonNull(lockedDoors).get(ld).setOpened(true);
                         ld++;
                     }
-                    if(c == 'Z'){
-                        Enemy enemy = EnemyFactory.createEnemy(EnemyType.ZOMBIE, i, roomY);
-                        room.addEnemy(enemy);
-                    } else if(c == 'S'){
-                        Enemy enemy = EnemyFactory.createEnemy(EnemyType.SCOUT, i, roomY);
-                        room.addEnemy(enemy);
+
+                    else if (c == 'Z' || c == 'S') {
+                        String enemyID = x + "_" + y + "_" + i + "_" + roomY;
+
+                        if (!save.getDeadEnemies().contains(enemyID)) {
+                            EnemyType type = (c == 'Z') ? EnemyType.ZOMBIE : EnemyType.SCOUT;
+                            Enemy enemy = EnemyFactory.createEnemy(type, i, roomY);
+                            room.addEnemy(enemy);
+                        }
                     }
                 }
                 roomY++;

@@ -40,7 +40,7 @@ public class HuntQuest extends Quest {
         this.enemyType = enemyType;
     }
 
-    public int getNumber() {
+    public int getAmountLeft() {
         return number;
     }
 
@@ -71,5 +71,4 @@ public class HuntQuest extends Quest {
         if (number != other.number) return false;
         return enemyType == other.enemyType;
     }
-
 }

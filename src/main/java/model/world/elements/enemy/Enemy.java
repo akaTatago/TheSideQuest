@@ -2,6 +2,7 @@ package model.world.elements.enemy;
 import com.googlecode.lanterna.TextColor;
 import model.world.elements.Entity;
 import model.world.elements.Health;
+import model.world.elements.Position;
 import model.world.elements.Sprite;
 import model.world.elements.enemy.strategies.MoveStrategy;
 
@@ -13,6 +14,7 @@ public class Enemy extends Entity implements Health {
     private double dropChance;
     private int health;
     private long lastMovementTime;
+    private final Position spawnPosition;
 
     public Enemy(EnemyType enemyType, int x, int y, int health, int damage, MoveStrategy moveStrategy, char dropItemCode, double dropChance) {
         super(x, y);
@@ -23,6 +25,7 @@ public class Enemy extends Entity implements Health {
         this.dropItemCode = dropItemCode;
         this.dropChance = dropChance;
         this.lastMovementTime = 0;
+        this.spawnPosition = new Position(x, y);
     }
 
     public Enemy(EnemyType enemyType, int x, int y, int health, int damage, MoveStrategy moveStrategy, char dropItemCode, double dropChance, Sprite sprite) {
@@ -43,6 +46,9 @@ public class Enemy extends Entity implements Health {
     }
     public void setLastMovementTime(long time) {
         this.lastMovementTime = time;
+    }
+    public Position getSpawnPosition() {
+        return spawnPosition;
     }
 
     @Override

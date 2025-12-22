@@ -1,6 +1,9 @@
 package model.world;
 
+import model.quests.*;
 import model.world.elements.Position;
+import model.world.elements.enemy.EnemyType;
+import model.world.elements.item.Item;
 import model.world.parsers.RoomParser;
 import model.world.parsers.NPCParser;
 import model.saves.Save;
@@ -38,7 +41,42 @@ public class World {
 
         this.player = new PlayerCharacter(startingPos.getX(), startingPos.getY());
 
+        if (!save.isEmpty()) {
+            this.player.decreaseHealth(this.player.getHealth());
+            this.player.heal(save.getPlayerHealth());
+        }
+
         this.currentAttack = null;
+
+        if (save.hasActiveQuest()) {
+            Save.ActiveQuestData data = save.getActiveQuest();
+            Quest quest = null;
+            QuestState state = QuestState.valueOf(data.state);
+            Reward reward = null;
+
+            if (data.rewardItem != null) {
+                reward = new Reward(new Item(data.rewardItem), data.rewardAmount);
+            }
+
+            if (data.type.equals("HuntQuest")) {
+                EnemyType eType = EnemyType.valueOf(data.target);
+                quest = new HuntQuest(data.title, data.description, state, reward, eType, data.progress);
+            } else if (data.type.equals("FindQuest")) {
+                Item item = new Item(data.target);
+                quest = new FindQuest(data.title, data.description, state, reward, item, data.progress);
+            }
+
+            if (quest != null) {
+                quest.setOwnerName(data.ownerNPC);
+                this.player.setActiveQuest(quest);
+            }
+        }
+
+        for (String title : save.getCompletedQuestTitles()) {
+            Quest dummy = new Quest(title, "Completed in past.");
+            dummy.setCurrentState(QuestState.COMPLETED);
+            this.player.getCompletedQuests().add(dummy);
+        }
 
         try {
             generateRooms();
@@ -69,7 +107,7 @@ public class World {
     }
 
     private void loadNPCs() throws IOException {
-        NPCParser parser = new NPCParser("/NPCs/npcs.txt");
+        NPCParser parser = new NPCParser("/NPCs/npcs.txt", this.save);
         List<NPCParser.NPCData> npcDataList = parser.parse();
 
         for (NPCParser.NPCData data : npcDataList) {

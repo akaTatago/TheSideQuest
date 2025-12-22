@@ -1,6 +1,7 @@
 package controller.world;
 
 import controller.Controller;
+import model.quests.QuestState;
 import model.world.elements.item.Item;
 import model.world.elements.npc.NPC;
 import model.quests.FindQuest;
@@ -98,6 +99,11 @@ public class PlayerCharacterController extends Controller<PlayerCharacter> {
                 getModel().getInventory().addItem(item, 1);
                 items.remove(i);
 
+                Position roomID = world.getCurrentRoom().getRoomID();
+                String itemID = roomID.getX() + "_" + roomID.getY() + "_" +
+                        item.getPosition().getX() + "_" + item.getPosition().getY() + "_" + item.getName();
+                save.addCollectedItem(itemID);
+
                 checkFindQuests(item);
                 break;
             }
@@ -183,14 +189,27 @@ public class PlayerCharacterController extends Controller<PlayerCharacter> {
 
         if (npc != null) {
             npc.interact(getModel());
+
+            if (npc.hasQuest()) {
+                Quest quest = npc.getQuest();
+                save.updateNpcState(npc.getName(), quest.getCurrentState());
+
+                if (quest.getCurrentState() == QuestState.COMPLETED) {
+                    if (!getModel().getCompletedQuests().contains(quest)) {
+                        getModel().getCompletedQuests().add(quest);
+                    }
+                }
+            }
         }
     }
 
     private void checkFindQuests(Item item) {
         Quest quest = getModel().getActiveQuest();
         if(quest instanceof FindQuest findQuest) {
+
             if(findQuest.getItem().getName().equals(item.getName())) {
                 findQuest.collectedItem();
+                save.updateNpcState(quest.getOwnerName(), quest.getCurrentState());
             }
         }
     }

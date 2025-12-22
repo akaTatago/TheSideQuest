@@ -1,5 +1,6 @@
 package model.saves;
 
+import model.quests.QuestState;
 import model.world.elements.Position;
 import model.inventory.Inventory;
 
@@ -13,6 +14,24 @@ public class Save {
     private Inventory inventory;
     private List<List<Integer>> openedDoors;
     // (roomX roomY posX posY) -> has a lockedDoor that was opened
+    private Set<String> deadEnemies;
+    private Map<String, String> npcQuestStates;
+    private Set<String> collectedGroundItems;
+    private int playerHealth;
+    private List<String> completedQuestTitles;
+    private ActiveQuestData activeQuest;
+
+    public static class ActiveQuestData {
+        public String type;
+        public String title;
+        public String description;
+        public String target;
+        public int progress;
+        public String ownerNPC;
+        public String rewardItem;
+        public int rewardAmount;
+        public String state;
+    }
 
     public Save(String saveFile) {
         if (!saveFile.contains(".save")) this.saveFile = saveFile + ".save";
@@ -24,6 +43,13 @@ public class Save {
         playerPosition = new Position(-1, -1);
         inventory = new Inventory();
         openedDoors = new ArrayList<>();
+        deadEnemies = new HashSet<>();
+        npcQuestStates = new HashMap<>();
+        collectedGroundItems = new HashSet<>();
+        this.playerHealth = 5;
+        this.npcQuestStates = new HashMap<>();
+        this.completedQuestTitles = new ArrayList<>();
+        this.activeQuest = null;
     }
 
     public void setSaveFile(String saveFile) {
@@ -100,7 +126,35 @@ public class Save {
         return openedDoors;
     }
 
+    public Set<String> getDeadEnemies() { return deadEnemies; }
+    public void addDeadEnemy(String enemyId) { this.deadEnemies.add(enemyId); }
+
+    public Map<String, String> getNpcQuestStates() { return npcQuestStates; }
+    public void setNpcQuestState(String npcName, QuestState state) {
+        this.npcQuestStates.put(npcName, state.toString());
+    }
+    public void setNpcQuestStates(Map<String, String> states) { this.npcQuestStates = states; }
+
+    public Set<String> getCollectedItems() { return collectedGroundItems; }
+    public void addCollectedItem(String itemId) { this.collectedGroundItems.add(itemId); }
+
     public void setOpenedDoors(List<List<Integer>> openedDoors) {
         this.openedDoors = openedDoors;
     }
+
+    public int getPlayerHealth() { return playerHealth; }
+    public void setPlayerHealth(int playerHealth) { this.playerHealth = playerHealth; }
+
+    public void updateNpcState(String npcName, QuestState state) {
+        this.npcQuestStates.put(npcName, state.toString());
+    }
+
+    public List<String> getCompletedQuestTitles() { return completedQuestTitles; }
+    public void addCompletedQuest(String title) {
+        if (!completedQuestTitles.contains(title)) completedQuestTitles.add(title);
+    }
+
+    public ActiveQuestData getActiveQuest() { return activeQuest; }
+    public void setActiveQuest(ActiveQuestData activeQuest) { this.activeQuest = activeQuest; }
+    public boolean hasActiveQuest() { return activeQuest != null; }
 }

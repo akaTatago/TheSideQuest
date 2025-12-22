@@ -1,5 +1,6 @@
 package model.world.parsers;
 
+import model.saves.Save;
 import model.world.elements.Position;
 import model.world.elements.Sprite;
 import model.world.elements.enemy.EnemyType;
@@ -16,6 +17,7 @@ import java.util.Objects;
 public class NPCParser {
     private BufferedReader bufferedReader;
     private List<NPCData> npcList;
+    private Save save;
 
     public static class NPCData {
         public Position roomID;
@@ -27,11 +29,12 @@ public class NPCParser {
         }
     }
 
-    public NPCParser(String fileName) {
+    public NPCParser(String fileName, Save save) {
         try {
             InputStream inputStream = getClass().getResourceAsStream(fileName);
             bufferedReader = new BufferedReader(new InputStreamReader(Objects.requireNonNull(inputStream)));
             this.npcList = new ArrayList<>();
+            this.save = save;
         } catch (Exception e) {
             throw new RuntimeException("READING FILE ERROR");
         }
@@ -87,6 +90,17 @@ public class NPCParser {
             }
 
             NPC npc = NPCFactory.createNPC(x, y, name, sprite, quest);
+
+            if (quest != null) {
+                quest.setOwnerName(name);
+
+                if (save.getNpcQuestStates().containsKey(name)) {
+                    String savedStateStr = save.getNpcQuestStates().get(name);
+                    QuestState savedState = QuestState.valueOf(savedStateStr);
+
+                    npc.getQuest().setCurrentState(savedState);
+                }
+            }
 
             npcList.add(new NPCData(roomID, npc));
         }

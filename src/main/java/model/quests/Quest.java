@@ -5,6 +5,7 @@ public class Quest {
     private String description;
     private QuestState currentState;
     private Reward reward;
+    private String ownerName;
 
     public Quest(String title, String description, QuestState state, Reward reward) {
         this.title = title;
@@ -61,6 +62,14 @@ public class Quest {
         this.reward = reward;
     }
 
+    public String getOwnerName() {
+        return ownerName;
+    }
+
+    public void setOwnerName(String ownerName) {
+        this.ownerName = ownerName;
+    }
+
     public void nextState() {
         if (currentState == QuestState.UNASSIGNED) {
             currentState = QuestState.IN_PROGRESS;
@@ -74,7 +83,7 @@ public class Quest {
             return;
         }
         if (currentState == QuestState.CLAIM_REWARD || currentState == QuestState.TALK_TO_NPC) {
-            currentState = QuestState.COMPLETED; return;
+            currentState = QuestState.COMPLETED;
         }
     }
 
@@ -84,8 +93,7 @@ public class Quest {
         if (obj instanceof Quest quest) {
             return  quest.getTitle().equals(title) &&
                     quest.getDescription().equals(description) &&
-                    quest.getCurrentState() == currentState &&
-                    quest.getReward().equals(reward);
+                    quest.getCurrentState() == currentState;
         }
         return false;
     }

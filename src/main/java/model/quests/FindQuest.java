@@ -29,6 +29,10 @@ public class FindQuest extends Quest {
 
     public void setItem(Item item) { this.item = item; }
 
+    public int getAmountLeft() {
+        return amountLeft;
+    }
+
     public void nextState(Inventory inventory) {
         if (getCurrentState() == QuestState.UNASSIGNED) {
             if(inventory.getItemAmount(item) >= amountLeft){
@@ -54,10 +58,9 @@ public class FindQuest extends Quest {
             return;
         }
         if (getCurrentState() == QuestState.CLAIM_REWARD || getCurrentState() == QuestState.TALK_TO_NPC) {
-            setCurrentState(QuestState.COMPLETED); return;
+            setCurrentState(QuestState.COMPLETED);
         }
     }
-
 
     public void collectedItem(){
         if (getCurrentState() != QuestState.IN_PROGRESS) return;

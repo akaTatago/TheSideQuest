@@ -13,6 +13,7 @@ import java.nio.file.Paths;
 import java.util.AbstractMap;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Stream;
 
 public class SavesParser {
@@ -78,6 +79,10 @@ public class SavesParser {
             bw.newLine();
             bw.newLine();
 
+            bw.write("PLAYER HEALTH"); bw.newLine();
+            bw.write(String.valueOf(save.getPlayerHealth())); bw.newLine();
+            bw.newLine();
+
             bw.write("INVENTORY");
             bw.newLine();
             for (AbstractMap.SimpleEntry<String, Integer> item : save.getInventory().enumerateItems()) {
@@ -99,6 +104,51 @@ public class SavesParser {
                 bw.newLine();
             }
 
+            bw.write("DEAD ENEMIES");
+            bw.newLine();
+            for (String id : save.getDeadEnemies()) {
+                bw.write(id);
+                bw.newLine();
+            }
+            bw.newLine();
+
+            bw.write("COLLECTED ITEMS");
+            bw.newLine();
+            for (String id : save.getCollectedItems()) {
+                bw.write(id);
+                bw.newLine();
+            }
+
+            if (save.hasActiveQuest()) {
+                Save.ActiveQuestData aq = save.getActiveQuest();
+                bw.write("ACTIVE QUEST"); bw.newLine();
+                bw.write("Type:" + aq.type); bw.newLine();
+                bw.write("Title:" + aq.title); bw.newLine();
+                bw.write("Desc:" + aq.description); bw.newLine();
+                bw.write("Target:" + aq.target); bw.newLine();
+                bw.write("Progress:" + aq.progress); bw.newLine();
+                bw.write("Owner:" + aq.ownerNPC); bw.newLine();
+                bw.write("State:" + aq.state); bw.newLine();
+                if (aq.rewardItem != null) {
+                    bw.write("Reward:" + aq.rewardItem + "," + aq.rewardAmount); bw.newLine();
+                } else {
+                    bw.write("Reward:null"); bw.newLine();
+                }
+                bw.newLine();
+            }
+
+            bw.write("COMPLETED QUESTS"); bw.newLine();
+            for (String title : save.getCompletedQuestTitles()) {
+                bw.write(title); bw.newLine();
+            }
+            bw.newLine();
+
+            bw.write("NPC STATES"); bw.newLine();
+            for (Map.Entry<String, String> entry : save.getNpcQuestStates().entrySet()) {
+                bw.write(entry.getKey() + ":" + entry.getValue());
+                bw.newLine();
+            }
+
         }
 
         return true;
@@ -116,6 +166,11 @@ public class SavesParser {
         while (i < lines.size()) {
             String line = lines.get(i).trim();
 
+            if (line.isBlank()) {
+                i++;
+                continue;
+            }
+
             if (line.startsWith("ROOM ")) {
                 String[] p = line.split(" ");
                 Position roomID = new Position(
@@ -123,6 +178,15 @@ public class SavesParser {
                         Integer.parseInt(p[2])
                 );
                 save.setRoomID(roomID);
+            }
+
+            else if (line.equals("PLAYER HEALTH")) {
+                i++;
+                if (i < lines.size() && !isHeader(lines.get(i))) {
+                    save.setPlayerHealth(Integer.parseInt(lines.get(i).trim()));
+                    i++;
+                }
+                if (i < lines.size() && isHeader(lines.get(i))) i--;
             }
 
             else if (line.startsWith("PLAYER ")) {
@@ -136,29 +200,94 @@ public class SavesParser {
 
             else if (line.equals("INVENTORY")) {
                 i++;
-                Inventory inventory = new Inventory();
-                while (i < lines.size() && !lines.get(i).isBlank()) {
+                while (i < lines.size() && !lines.get(i).isBlank() && !isHeader(lines.get(i))) {
                     String[] parts = lines.get(i).split("->");
                     String itemName = parts[0];
                     int amount = Integer.parseInt(parts[1]);
-                    inventory.addItem(new Item(itemName), amount);
+                    save.getInventory().addItem(new Item(itemName), amount);
                     i++;
                 }
-                save.setInventory(inventory);
+                if (i < lines.size() && isHeader(lines.get(i))) i--;
             }
 
             else if (line.equals("OPENED DOORS")) {
                 i++;
-
-                while (i < lines.size() && !lines.get(i).isBlank()) {
+                while (i < lines.size() && !lines.get(i).isBlank() && !isHeader(lines.get(i))) {
                     String[] p = lines.get(i).split(" ");
                     save.addOpenedDoor(Integer.parseInt(p[0]), Integer.parseInt(p[1]), Integer.parseInt(p[2]), Integer.parseInt(p[3]));
-
                     i++;
                 }
+                if (i < lines.size() && isHeader(lines.get(i))) i--;
             }
 
-            // fixme quests
+            else if (line.equals("DEAD ENEMIES")) {
+                i++;
+                while (i < lines.size() && !lines.get(i).isBlank() && !isHeader(lines.get(i))) {
+                    save.addDeadEnemy(lines.get(i).trim());
+                    i++;
+                }
+                if (i < lines.size() && isHeader(lines.get(i))) i--;
+            }
+
+            else if (line.equals("COLLECTED ITEMS")) {
+                i++;
+                while (i < lines.size() && !lines.get(i).isBlank() && !isHeader(lines.get(i))) {
+                    save.addCollectedItem(lines.get(i).trim());
+                    i++;
+                }
+                if (i < lines.size() && isHeader(lines.get(i))) i--;
+            }
+
+            else if (line.equals("ACTIVE QUEST")) {
+                i++;
+                Save.ActiveQuestData aq = new Save.ActiveQuestData();
+                boolean hasData = false;
+                while (i < lines.size() && !lines.get(i).isBlank() && !isHeader(lines.get(i))) {
+                    hasData = true;
+                    String[] parts = lines.get(i).split(":");
+                    String key = parts[0].trim();
+                    String val = parts.length > 1 ? parts[1].trim() : "";
+
+                    switch(key) {
+                        case "Type": aq.type = val; break;
+                        case "Title": aq.title = val; break;
+                        case "Desc": aq.description = val; break;
+                        case "Target": aq.target = val; break;
+                        case "Progress": aq.progress = Integer.parseInt(val); break;
+                        case "Owner": aq.ownerNPC = val; break;
+                        case "State": aq.state = val; break;
+                        case "Reward":
+                            if(!val.equals("null")) {
+                                String[] rew = val.split(",");
+                                aq.rewardItem = rew[0];
+                                aq.rewardAmount = Integer.parseInt(rew[1]);
+                            }
+                            break;
+                    }
+                    i++;
+                }
+                if (hasData) save.setActiveQuest(aq);
+                if (i < lines.size() && isHeader(lines.get(i))) i--;
+            }
+
+            else if (line.equals("COMPLETED QUESTS")) {
+                i++;
+                while (i < lines.size() && !lines.get(i).isBlank() && !isHeader(lines.get(i))) {
+                    save.addCompletedQuest(lines.get(i).trim());
+                    i++;
+                }
+                if (i < lines.size() && isHeader(lines.get(i))) i--;
+            }
+
+            else if (line.equals("NPC STATES")) {
+                i++;
+                while (i < lines.size() && !lines.get(i).isBlank() && !isHeader(lines.get(i))) {
+                    String[] parts = lines.get(i).split(":");
+                    save.updateNpcState(parts[0], model.quests.QuestState.valueOf(parts[1]));
+                    i++;
+                }
+                if (i < lines.size() && isHeader(lines.get(i))) i--;
+            }
 
             i++;
         }
@@ -169,5 +298,18 @@ public class SavesParser {
     public void delete(String saveFile) throws IOException {
         Path saveFilePath = SAVES_DIR.resolve(saveFile);
         Files.deleteIfExists(saveFilePath);
+    }
+
+    private boolean isHeader(String line) {
+        String l = line.trim();
+        return l.startsWith("ROOM") ||
+                l.startsWith("PLAYER") ||
+                l.equals("INVENTORY") ||
+                l.equals("OPENED DOORS") ||
+                l.equals("DEAD ENEMIES") ||
+                l.equals("COLLECTED ITEMS") ||
+                l.equals("ACTIVE QUEST") ||
+                l.equals("COMPLETED QUESTS") ||
+                l.equals("NPC STATES");
     }
 }

@@ -6,11 +6,9 @@ import model.world.elements.item.ItemFactory;
 import model.world.elements.enemy.EnemyType;
 import model.saves.Save;
 import model.world.elements.item.Item;
-import model.world.elements.obstacles.LockedDoor;
+import model.world.elements.obstacles.*;
 import model.world.elements.enemy.Enemy;
 import model.world.elements.enemy.EnemyFactory;
-import model.world.elements.obstacles.Wall;
-import model.world.elements.obstacles.Water;
 import model.world.Room;
 
 import java.io.*;
@@ -51,7 +49,7 @@ public class RoomParser {
             if (line.contains("new room")) { // Prepare to read the room's position
                 if (state != states.READY) throw new RuntimeException();
                 room = new Room(roomWidth, roomHeight);
-                room.setWalls(new ArrayList<>()); // remove the default walls all round
+                room.setObstacles(new ArrayList<>()); // remove the default walls all round
                 lockedDoors = new ArrayList<>();
                 keys = new ArrayList<>();
                 roomY = 0;
@@ -64,7 +62,7 @@ public class RoomParser {
             if (line.contains("end room")) { // Nothing more to read; Prepare for next room (if next room exists)
                 if (room == null || x == -1 || y == -1 || state != states.DESIGN) throw new RuntimeException();
 
-                room.setLockedDoors(lockedDoors);
+                room.addLockedDoors(lockedDoors);
                 room.setRoomID(new Position(x, y));
 
                 rooms[x][y] = room;
@@ -141,16 +139,22 @@ public class RoomParser {
                     }
 
                     else if (c == '#') {
-                        room.addWall(new Wall(i, roomY));
+                        room.addObstacle(new Wall(i, roomY));
                     }
                     else if (c == 'W') {
-                        room.addWater(new Water(i, roomY));
+                        room.addObstacle(new Water(i, roomY));
+                    }
+                    else if (c == 'H'){
+                        room.addObstacle(new Hole(i, roomY));
                     }
                     else if (c == 'L') {
-                        Objects.requireNonNull(lockedDoors).get(ld).setPosition(new Position(i, roomY));
+                        LockedDoor door = Objects.requireNonNull(lockedDoors).get(ld);
+                        door.setPosition(new Position(i, roomY));
                         List<Integer> doorID = Arrays.asList(x, y, i, roomY);
-                        if (save.getOpenedDoors().contains(doorID))
-                            Objects.requireNonNull(lockedDoors).get(ld).setOpened(true);
+                        if (save.getOpenedDoors().contains(doorID)) {
+                            door.setOpened(true);
+                        }
+                        room.addObstacle(door);
                         ld++;
                     }
 

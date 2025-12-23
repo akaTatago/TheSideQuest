@@ -37,13 +37,11 @@ public class NPC extends Entity implements HasInventory {
         QuestState questState = quest.getCurrentState();
 
         if (questState == QuestState.COMPLETED) {
-            System.out.println(name + ": Ja completaste a minha quest");
+            //System.out.println(name + ": Ja completaste a minha quest"); fixme fazer este tipo de texto aparecer na infobar para todos os tipos de interação??
             return;
         }
 
         if (player.getActiveQuest() == null) {
-            System.out.println(name + ": Ajuda-me na minha quest - " + quest.getDescription());
-
             if(quest instanceof FindQuest findQuest) {
                 findQuest.nextState(player.getInventory());
             }
@@ -65,14 +63,11 @@ public class NPC extends Entity implements HasInventory {
                 QuestState pState = pQuest.getCurrentState();
 
                 if (pState == QuestState.IN_PROGRESS) {
-                    System.out.println(name + ": Ainda não acabaste a tarefa...");
                     return;
                 }
 
                 if (pState == QuestState.TALK_TO_NPC || pState == QuestState.CLAIM_REWARD) {
-                    System.out.println(name + ": OBRIGADO! ");
                     if (pState == QuestState.CLAIM_REWARD) {
-                        System.out.println(name + ": Aqui tens a tua recompensa! ");
                         Reward reward = quest.getReward();
 
                         if (reward != null) {
@@ -86,8 +81,6 @@ public class NPC extends Entity implements HasInventory {
                     player.getCompletedQuests().add(pQuest);
                     player.setActiveQuest(null);
                 }
-            } else {
-                System.out.println(name + ": Ja tens uma quest (de outra pessoa)");
             }
         }
     }

@@ -2,6 +2,7 @@ package controller.world;
 
 import controller.Controller;
 import model.quests.QuestState;
+import model.world.elements.Element;
 import model.world.elements.item.Item;
 import model.world.elements.npc.NPC;
 import model.quests.FindQuest;
@@ -68,16 +69,16 @@ public class PlayerCharacterController extends Controller<PlayerCharacter> {
         int nextY = currentPos.getY() + dy;
         Position newPos = new Position(nextX, nextY);
 
-        Obstacle obstacle = world.getCurrentRoom().positionObstacle(nextX, nextY);
+        Element element = world.getCurrentRoom().positionElement(nextX, nextY);
 
-        boolean canMoveThrough = obstacle instanceof EmptySpace || (obstacle instanceof LockedDoor lockedDoor && lockedDoor.isOpen());
+        boolean canMoveThrough = element instanceof EmptySpace || (element instanceof LockedDoor lockedDoor && lockedDoor.isOpen());
 
         if (canMoveThrough) {
             getModel().setPosition(newPos);
             pickUpItems(newPos);
 
             save.setPlayerPosition(newPos);
-        } else if (obstacle instanceof LockedDoor lockedDoor) {
+        } else if (element instanceof LockedDoor lockedDoor) {
             // Check if player has the desired key in his inventory
             if (world.getPlayer().getInventory().hasItem(lockedDoor.getKey())) {
                 // Open the door
@@ -150,27 +151,10 @@ public class PlayerCharacterController extends Controller<PlayerCharacter> {
     }
 
     private boolean isAttackBlocked(Room room, Position pos) {
-        for(Wall wall : room.getWalls()) {
-            if(wall.getPosition().equals(pos)) {
-                return true;
-            }
-        }
-
-        for(Water water : room.getWaters()) {
-            if(water.getPosition().equals(pos)) {
-                return true;
-            }
-        }
-
-        for(LockedDoor ld : room.getLockedDoors()) {
-            if(ld.getPosition().equals(pos)) {
-                return true;
-            }
-        }
-
-        //FAZER O MESMO PARA OUTROS OBSTACULOS
-
-        return false;
+        Obstacle obs = room.positionObstacle(pos.getX(), pos.getY());
+        if (obs instanceof EmptySpace) return false;
+        if (obs instanceof LockedDoor door) return !door.isOpen();
+        return true;
     }
 
     private void tryInteract() {

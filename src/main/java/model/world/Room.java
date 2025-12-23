@@ -1,5 +1,6 @@
 package model.world;
 
+import model.world.elements.Element;
 import model.world.elements.Position;
 import model.world.elements.enemy.Enemy;
 import model.world.elements.item.Item;
@@ -13,9 +14,7 @@ public class Room {
     private Position roomID;
     private int width;
     private int height;
-    private List<Wall> walls;
-    private List<Water> waters;
-    private List<LockedDoor> lockedDoors;
+    private List<Obstacle> obstacles;
     private List<Enemy> enemies;
     private List<NPC> npcs;
     private List<Item> items;
@@ -25,9 +24,7 @@ public class Room {
         this.height = height;
         this.enemies = new ArrayList<>();
         this.npcs = new ArrayList<>();
-        this.walls = createWalls(); // default walls (all around)
-        this.waters = new ArrayList<>();
-        this.lockedDoors = new ArrayList<>();
+        this.obstacles = createWalls();
         this.roomID = new Position(roomX, roomY);
         this.items = new ArrayList<>();
     }
@@ -36,8 +33,8 @@ public class Room {
         this(width, height, -1, -1);
     }
 
-    private List<Wall> createWalls() {
-        List<Wall> walls = new ArrayList<>();
+    private List<Obstacle> createWalls() {
+        List<Obstacle> walls = new ArrayList<>();
 
         // paredes horizontais (topo e fundo)
         for (int c = 0; c < width; c++) {
@@ -55,9 +52,12 @@ public class Room {
     }
 
     public boolean isPositionFree(int x, int y) {
-        for (Wall wall : walls) {
-            if (wall.getPosition().getX() == x && wall.getPosition().getY() == y) {
-                return false; // there is a wall at the desired pos
+        for (Obstacle o : obstacles) {
+            if (o.getPosition().getX() == x && o.getPosition().getY() == y) {
+                if(o instanceof LockedDoor lockedDoor) {             // there is an obstacle at the desired pos
+                    return lockedDoor.isOpen();
+                }
+                return false;
             }
         }
         for (NPC npc: npcs) {
@@ -65,18 +65,6 @@ public class Room {
                 return false; // há um npc aqui
             }
         }
-        for (Water water : waters) {
-            if (water.getPosition().getX() == x && water.getPosition().getY() == y) {
-                return false; // there is water at the desired pos
-            }
-        }
-        for (LockedDoor lockedDoor : lockedDoors) {
-            if (lockedDoor.getPosition().getX() == x && lockedDoor.getPosition().getY() == y) {
-                // there is a door at the desired pos
-                return lockedDoor.isOpen(); // return door state
-            }
-        }
-
         for (Enemy enemy : enemies) {
             if (enemy.getPosition().getX() == x && enemy.getPosition().getY() == y) {
                 return false;
@@ -86,30 +74,34 @@ public class Room {
         return true; // Empty space
     }
 
-    public Obstacle positionObstacle(int x, int y) {
-        for (Wall wall : walls) {
-            if (wall.getPosition().getX() == x && wall.getPosition().getY() == y) return wall;
-        }
+    public Element positionElement(int x, int y) {
 
-        for (LockedDoor lockedDoor : lockedDoors) {
-            if (lockedDoor.getPosition().getX() == x && lockedDoor.getPosition().getY() == y) {
-                return lockedDoor;
+        for (Obstacle o : obstacles) {
+            if (o.getPosition().getX() == x && o.getPosition().getY() == y) {
+                return o;
             }
-        }
-
-        for (Water water : waters) {
-            if (water.getPosition().getX() == x && water.getPosition().getY() == y) return water;
         }
 
         for (Enemy enemy : enemies) {
             if (enemy.getPosition().getX() == x && enemy.getPosition().getY() == y) {
-                return new Wall(x, y);
+                return enemy;
             }
         }
-        //fixme
+
         for (NPC npc : npcs) {
             if (npc.getPosition().getX() == x && npc.getPosition().getY() == y) {
-                return new Wall(x, y);
+                return npc;
+            }
+        }
+
+        return new EmptySpace(x, y);
+    }
+
+    public Obstacle positionObstacle(int x, int y) {
+
+        for (Obstacle o : obstacles) {
+            if (o.getPosition().getX() == x && o.getPosition().getY() == y) {
+                return o;
             }
         }
 
@@ -124,34 +116,24 @@ public class Room {
         return height;
     }
 
-    public List<Wall> getWalls() {
-        return this.walls;
+    public List<Obstacle> getObstacles() {
+        return this.obstacles;
     }
 
-    public void setWalls(List<Wall> walls) { this.walls = walls; }
-
-    public void addWall(Wall wall) {
-        this.walls.add(wall);
+    public void addObstacle(Obstacle obstacle) {
+        this.obstacles.add(obstacle);
     }
 
-    public List<Water> getWaters() {
-        return this.waters;
+    public void setObstacles(List<Obstacle> obstacles) {
+        this.obstacles = obstacles;
     }
 
-    public void setWaters(List<Water> waters) { this.waters = waters; }
-
-    public void addWater(Water water) {
-        this.waters.add(water);
+    public void addObstacles(List<Obstacle> obstacles) {
+        this.obstacles.addAll(obstacles);
     }
 
-    public List<LockedDoor> getLockedDoors() {
-        return this.lockedDoors;
-    }
-
-    public void setLockedDoors(List<LockedDoor> lockedDoors) { this.lockedDoors = lockedDoors; }
-
-    public void addLockedDoor(LockedDoor lockedDoor) {
-        this.lockedDoors.add(lockedDoor);
+    public void addLockedDoors(List<LockedDoor> lockedDoors) {
+        this.obstacles.addAll(lockedDoors);
     }
 
     public void addEnemy(Enemy enemy){

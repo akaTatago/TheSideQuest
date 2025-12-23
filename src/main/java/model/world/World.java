@@ -97,7 +97,6 @@ public class World {
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
                 rooms[x][y] = new Room(roomWidth, roomHeight, x, y);
-                //rooms[x][y].addEnemy(EnemyFactory.createZombie(roomWidth / 2 + 10, roomHeight / 2 + 10));
             }
         }
 

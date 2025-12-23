@@ -8,6 +8,7 @@ import model.world.elements.enemy.Enemy;
 import model.world.elements.item.Item;
 import model.world.elements.obstacles.LockedDoor;
 import model.world.elements.npc.NPC;
+import model.world.elements.obstacles.Obstacle;
 import model.world.elements.obstacles.Wall;
 import model.world.elements.obstacles.Water;
 import model.world.Room;
@@ -30,22 +31,17 @@ public class RoomViewer {
         graphics.setBackgroundColor(TextColor.Factory.fromString("#FFFFFF"));
         graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(room.getWidth(), room.getHeight()), ' ');
 
-        // Draw all the walls
-        WallViewer wallViewer = new WallViewer();
-        for (Wall wall : room.getWalls()) {
-            wallViewer.draw(wall, graphics);
-        }
 
-        // Draw all the waters
-        WaterViewer waterViewer = new WaterViewer();
-        for (Water water : room.getWaters()) {
-            waterViewer.draw(water, graphics);
-        }
-
-        // Draw all the lockedDoors
-        LockedDoorViewer lockedDoorViewer = new LockedDoorViewer();
-        for (LockedDoor lockedDoor : room.getLockedDoors()) {
-            lockedDoorViewer.draw(lockedDoor, graphics);
+        for (Obstacle obs : room.getObstacles()) {
+            if (obs instanceof Wall) {
+                new WallViewer().draw((Wall) obs, graphics);
+            }
+            else if (obs instanceof Water) {                                  //draw obstacles
+                new WaterViewer().draw((Water) obs, graphics);
+            }
+            else if (obs instanceof LockedDoor) {
+                new LockedDoorViewer().draw((LockedDoor) obs, graphics);
+            }
         }
 
         // Draw all the items

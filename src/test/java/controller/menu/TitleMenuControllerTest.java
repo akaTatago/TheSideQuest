@@ -1,4 +1,4 @@
-package controller;
+package controller.menu;
 
 import controller.menus.TitleMenuController;
 import game.GUI;

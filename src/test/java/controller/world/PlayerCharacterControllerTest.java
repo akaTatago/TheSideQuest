@@ -1,6 +1,5 @@
-package controller;
+package controller.world;
 
-import controller.world.PlayerCharacterController;
 import game.Game;
 import model.world.elements.Position;
 import model.world.elements.item.Item;

@@ -1,7 +1,7 @@
 package model.menus;
 
 import com.googlecode.lanterna.TextColor;
-import model.inventory.Inventory;
+import model.Inventory;
 
 import java.util.*;
 

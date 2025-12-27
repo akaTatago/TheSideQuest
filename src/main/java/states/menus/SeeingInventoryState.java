@@ -6,7 +6,7 @@ import controller.Controller;
 import controller.menus.SeeingInventoryController;
 import game.GUI;
 import game.Game;
-import model.inventory.Inventory;
+import model.Inventory;
 import model.menus.SeeingInventory;
 import model.enums.Command;
 import model.world.World;

@@ -1,6 +1,6 @@
 package model.world.elements;
 
-import model.inventory.Inventory;
+import model.Inventory;
 
 public interface HasInventory {
     Inventory getInventory();

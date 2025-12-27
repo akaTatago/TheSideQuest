@@ -4,7 +4,7 @@ import model.world.elements.Entity;
 import model.world.elements.HasInventory;
 import model.world.elements.Health;
 import model.world.elements.Sprite;
-import model.inventory.Inventory;
+import model.Inventory;
 import model.quests.Quest;
 
 import java.util.ArrayList;

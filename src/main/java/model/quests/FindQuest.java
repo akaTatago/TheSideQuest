@@ -1,7 +1,7 @@
 package model.quests;
 
 import model.world.elements.item.Item;
-import model.inventory.Inventory;
+import model.Inventory;
 
 public class FindQuest extends Quest {
     private Item item;

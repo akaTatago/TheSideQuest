@@ -2,7 +2,7 @@ package model.saves;
 
 import model.quests.QuestState;
 import model.world.elements.Position;
-import model.inventory.Inventory;
+import model.Inventory;
 
 import java.util.*;
 

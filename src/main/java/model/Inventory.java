@@ -1,4 +1,4 @@
-package model.inventory;
+package model;
 
 import model.world.elements.item.Item;
 

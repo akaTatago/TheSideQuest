@@ -48,14 +48,14 @@ class InfoBarControllerTest {
 
     @Test
     void testUpdateWithActiveQuest() {
-        // 1. Preparar o cenário: Existe uma quest ativa
-        when(questMock.getDescription()).thenReturn("Kill the Dragon");
+        // 1. Preparar o cenário: Configurar o TITLE (que é o que o controller pede)
+        when(questMock.getTitle()).thenReturn("Kill the Dragon"); // <--- Mudado para getTitle
         when(playerMock.getActiveQuest()).thenReturn(questMock);
 
         // 2. Executar
         controller.update(gameMock, Command.NONE);
 
-        // 3. Verificar: O InfoBar recebeu a descrição da quest?
+        // 3. Verificar: O InfoBar recebeu o título?
         verify(infoBarMock).setQuest("Kill the Dragon");
     }
 

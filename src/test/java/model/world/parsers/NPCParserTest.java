@@ -1,67 +1,73 @@
 package model.world.parsers;
 
-import model.quests.QuestState;
 import model.saves.Save;
+import model.world.elements.Position;
+import model.world.elements.npc.NPC;
+import model.quests.FindQuest;
+import model.quests.HuntQuest;
+import model.quests.QuestState;
 import model.world.elements.enemy.EnemyType;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import static org.mockito.Mockito.when;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 class NPCParserTest {
+    private NPCParser parser;
 
-    private Save mockSave;
+    @Mock
+    private Save saveMock;
 
     @BeforeEach
     void setUp() {
-        mockSave = Mockito.mock(Save.class);
-        when(mockSave.getNpcQuestStates()).thenReturn(new HashMap<>());
+        MockitoAnnotations.openMocks(this);
+        when(saveMock.getNpcQuestStates()).thenReturn(new HashMap<>());
     }
 
     @Test
-    void testParseValidFile() throws IOException {
-        String testFile = "/test_npcs.txt";
+    void testParseNpcsFromSpecificFolder() throws IOException {
+        // Caminho atualizado para a pasta src/test/resources/NPCs/
+        parser = new NPCParser("/NPCs/npcs.txt", saveMock);
 
-        // Verifica se criaste o ficheiro no Passo 1
-        if (getClass().getResource(testFile) == null) {
-            Assertions.fail("FALTA O FICHEIRO: Cria 'test_npcs.txt' em src/test/resources/");
-        }
-
-        NPCParser parser = new NPCParser(testFile, mockSave);
-
-        // Tenta fazer parse. Se der erro de EnemyType, verifica se o ficheiro txt tem um inimigo válido
-        try {
-            List<NPCParser.NPCData> result = parser.parse();
-            Assertions.assertEquals(3, result.size());
-            Assertions.assertEquals("Bob", result.get(0).npc.getName());
-            Assertions.assertEquals("Guard", result.get(1).npc.getName());
-        } catch (IllegalArgumentException e) {
-            Assertions.fail("Erro no Enum: O ficheiro test_npcs.txt tem um inimigo (ex: ZOMBIE) que não existe no teu código Java.");
-        }
-    }
-
-    @Test
-    void testParseWithSaveStateOverride() throws IOException {
-        String testFile = "/test_npcs.txt";
-        if (getClass().getResource(testFile) == null) return; // Salta se não houver ficheiro
-
-        // Pega no último estado do teu Enum (ex: COMPLETED)
-        QuestState estadoTeste = QuestState.values()[QuestState.values().length - 1];
-
-        Map<String, String> savedStates = new HashMap<>();
-        savedStates.put("Guard", estadoTeste.name());
-
-        when(mockSave.getNpcQuestStates()).thenReturn(savedStates);
-
-        NPCParser parser = new NPCParser(testFile, mockSave);
         List<NPCParser.NPCData> result = parser.parse();
 
-        // O Guard deve ter o estado que definimos acima, e não o do ficheiro
-        Assertions.assertEquals(estadoTeste, result.get(1).npc.getQuest().getCurrentState());
+        // Validar o primeiro NPC (hunt_npc)
+        NPCParser.NPCData huntData = result.get(0);
+        assertEquals("hunt_npc", huntData.npc.getName());
+        assertEquals(new Position(2, 1), huntData.roomID);
+        assertTrue(huntData.npc.getQuest() instanceof HuntQuest);
+
+        HuntQuest hq = (HuntQuest) huntData.npc.getQuest();
+        assertEquals(EnemyType.ZOMBIE, hq.getEnemyType());
+        assertEquals(3, hq.getAmountLeft());
+
+        // Validar o segundo NPC (collect_npc)
+        NPCParser.NPCData collectData = result.get(1);
+        assertEquals("collect_npc", collectData.npc.getName());
+        assertTrue(collectData.npc.getQuest() instanceof FindQuest);
+
+        FindQuest fq = (FindQuest) collectData.npc.getQuest();
+        assertEquals("coin", fq.getItem().getName());
+        assertEquals(5, fq.getAmountLeft());
+    }
+
+    @Test
+    void testSavedStatesWithOriginalFile() throws IOException {
+        HashMap<String, String> savedStates = new HashMap<>();
+        savedStates.put("hunt_npc", "IN_PROGRESS");
+
+        when(saveMock.getNpcQuestStates()).thenReturn(savedStates);
+
+        parser = new NPCParser("/NPCs/npcs.txt", saveMock);
+        List<NPCParser.NPCData> result = parser.parse();
+
+        assertEquals(QuestState.IN_PROGRESS, result.get(0).npc.getQuest().getCurrentState());
     }
 }

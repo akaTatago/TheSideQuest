@@ -205,6 +205,16 @@ The classe can be found in the following files:
 - Maintainability: To change the rendering library used, only the GUI class need to be updated.
 
 
+## CODE SMELLS
+### Long RoomParser
+The RoomParser class implements a state machine via a series of if-else statements combined with a nested chain of conditionals to identify each character (#, Z, K, L...) and create the corresponding element. While refactoring this class to use a different element factory for each character was an option, we decided against it. Even though this approach violates the Single Responsibility Principle, implementing a factory pattern here would significantly increase the complexity of a parser that reads a relatively small set of characters, making the code harder to read linearly.
+
+### Instance Checks
+In WorldController and PlayerCharacterController, object types are often inspected using instanceof to determine behavior. By doing this, our code does not fully apply polymorphism and violates the Open/Closed Principle. However, since the majority of the interactions in which these checks are used involve multiple systems (e.g., Inventory, Save), we decided to keep this logic in the controllers. This allows us to keep the model classes simpler and strictly focused on data.
+
+### Menu Viewers Code Duplication
+Although multiple menu viewers in the game display different content, the code used to iterate through the options and draw them is very similar in each one. We decided to keep this duplication because every menu renders information slightly differently. Creating a single generic renderer would likely remove this flexibility, resulting in a highly rigid class that is harder to maintain.
+
 ### TESTING
 
 - Test coverage report.

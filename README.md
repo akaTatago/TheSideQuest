@@ -1,4 +1,4 @@
-# LDTS_T13_G02 - The Side Quest
+# LDTS_T13_G02 - The Sidequest
 
 <p align="center" justify="center">
   <img src="docs/images/Title.png"/>
@@ -32,6 +32,79 @@ More details about the features, design patterns and UMLs can be found in th [do
   <b><i>Fig 1. Title Menu</i></b>
 </p>
 
+<p justify="center">
+  <img src="docs/images/TutorialMenu.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 2. Tutorial Menu</i></b>
+</p>
 
+<p justify="center">
+  <img src="docs/images/SaveSelectingMenu.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 3. Save Selecting Menu</i></b>
+</p>
 
-# METER MAIS SCREENSHOTS
+<p justify="center">
+  <img src="docs/images/NewSaveMenu.png"/>
+</p>
+<p align="center">
+      <b><i>Fig 4. Save Creation Menu</i></b>
+</p>
+
+<p justify="center">
+  <img src="docs/images/SaveLoadingMenu.png"/>
+</p>
+<p align="center">
+      <b><i>Fig 5. Save Loading Menu</i></b>
+</p>
+
+<p justify="center">
+  <img src="docs/images/Gameplay.png"/>
+</p>
+<p align="center">
+      <b><i>Fig 6. Gameplay Showcase</i></b>
+</p>
+
+<p justify="center">
+  <img src="docs/images/Inventory.png"/>
+</p>
+<p align="center">
+      <b><i>Fig 7. Inventory Menu</i></b>
+</p>
+
+<p justify="center">
+  <img src="docs/images/QuestLog.png"/>
+</p>
+<p align="center">
+      <b><i>Fig 8. Quests Log Menu</i></b>
+</p>
+
+<p justify="center">
+  <img src="docs/images/PauseMenu.png"/>
+</p>
+<p align="center">
+      <b><i>Fig 9. Pause Menu</i></b>
+</p>
+
+<p justify="center">
+  <img src="docs/images/ExitMenu.png"/>
+</p>
+<p align="center">
+      <b><i>Fig 10. Leaving to Title Menu screen</i></b>
+</p>
+
+<p justify="center">
+  <img src="docs/images/ConfrimQuitMenu.png"/>
+</p>
+<p align="center">
+      <b><i>Fig 11. Confirm exit menu</i></b>
+</p>
+
+<p justify="center">
+  <img src="docs/images/GameOverMenu.png"/>
+</p>
+<p align="center">
+      <b><i>Fig 12. Game Over screen</i></b>
+</p>

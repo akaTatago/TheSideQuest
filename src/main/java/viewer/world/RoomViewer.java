@@ -32,8 +32,8 @@ public class RoomViewer {
         LockedDoorViewer lockedDoorViewer = new LockedDoorViewer();
 
         for (Obstacle obs : room.getObstacles()) {
-            if (obs instanceof LockedDoor) {
-                  lockedDoorViewer.draw(obs, graphics);
+            if (obs instanceof LockedDoor lockedDoor) {
+                  lockedDoorViewer.draw(lockedDoor, graphics);
             }
             else{
                 obsViewer.draw(obs, graphics);

@@ -7,7 +7,7 @@ import model.world.elements.player.SwordAttack;
 import model.world.elements.enemy.Enemy;
 import model.enums.Command;
 import model.enums.Direction;
-import model.inventory.Inventory;
+import model.Inventory;
 import model.saves.Save;
 import model.world.Room;
 import model.world.World;

@@ -10,7 +10,7 @@ import model.world.elements.obstacles.LockedDoor;
 import model.world.elements.obstacles.Wall;
 import model.enums.Command;
 import model.enums.Direction;
-import model.inventory.Inventory;
+import model.Inventory;
 import model.world.Room;
 import model.saves.Save;
 import model.world.World;

@@ -28,15 +28,14 @@ class SeeingInventoryViewerTest {
         Screen mockScreen = mock(Screen.class);
         mockTg = mock(TextGraphics.class);
 
-        // 1. Configuração da GUI e Dimensões
+
         when(mockGui.getScreen()).thenReturn(mockScreen);
         when(mockScreen.newTextGraphics()).thenReturn(mockTg);
         when(mockScreen.getTerminalSize()).thenReturn(new TerminalSize(80, 24));
 
-        // 2. Configuração do Título
         when(mockInventory.getTitle()).thenReturn(List.of("INVENTORY"));
 
-        // 3. Configuração dos Botões (Itens do Inventário)
+
         OptionButton itemButton = mock(OptionButton.class);
         when(itemButton.getName()).thenReturn("Health Potion -> 10");
         when(itemButton.getColor()).thenReturn(TextColor.ANSI.WHITE);
@@ -47,9 +46,6 @@ class SeeingInventoryViewerTest {
         when(backButton.getColor()).thenReturn(TextColor.ANSI.WHITE);
         when(backButton.getSelectedColor()).thenReturn(TextColor.ANSI.RED);
 
-        when(mockInventory.getOptions()).thenReturn(Arrays.asList(itemButton, backButton));
-
-        // Simular que o primeiro item está selecionado
         when(mockInventory.getSelectedButton()).thenReturn(itemButton);
 
         viewer = new SeeingInventoryViewer(mockInventory);
@@ -57,18 +53,15 @@ class SeeingInventoryViewerTest {
 
     @Test
     void testDrawElements_InventoryFlow() {
-        // Act
+
         viewer.drawElements(mockGui);
 
-        // Assert: Verifica o título
+
         verify(mockTg).putString(anyInt(), anyInt(), eq("INVENTORY"));
 
-        // Assert: Verifica se formatou a linha do item corretamente (Potion e 10)
-        // O String.format cria uma linha com espaços, verificamos se contém os dados
         verify(mockTg).putString(anyInt(), anyInt(), contains("Health Potion"));
         verify(mockTg).putString(anyInt(), anyInt(), contains("10"));
 
-        // Assert: Verifica se o botão "Back" (sem ->) foi desenhado centralizado
         verify(mockTg).putString(anyInt(), anyInt(), contains("Back"));
     }
 }

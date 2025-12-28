@@ -37,13 +37,12 @@ class PlayerCharacterControllerTest {
     void setUp() {
         MockitoAnnotations.openMocks(this);
 
-        // Configurações básicas que o teu controller exige
+
         when(gameMock.getSave()).thenReturn(saveMock);
         when(worldMock.getCurrentRoom()).thenReturn(roomMock);
         when(worldMock.getPlayer()).thenReturn(playerMock);
         when(roomMock.getRoomID()).thenReturn(new Position(0, 0));
 
-        // Estado inicial do Player
         when(playerMock.getPosition()).thenReturn(new Position(5, 5));
         when(playerMock.getInventory()).thenReturn(invMock);
         when(playerMock.getFacing()).thenReturn(Direction.DOWN);
@@ -53,13 +52,13 @@ class PlayerCharacterControllerTest {
 
     @Test
     void testMoveUpToEmptySpace() {
-        // O teu controller chama positionElement(nextX, nextY)
+
         when(roomMock.positionElement(5, 4)).thenReturn(new EmptySpace(5, 4));
 
         controller.update(gameMock, Command.UP);
 
         verify(playerMock).setFacing(Direction.UP);
-        // Validamos que setPosition foi chamado com as coordenadas certas
+
         verify(playerMock).setPosition(argThat(p -> p.getX() == 5 && p.getY() == 4));
     }
 
@@ -69,9 +68,9 @@ class PlayerCharacterControllerTest {
         LockedDoor doorMock = mock(LockedDoor.class);
         when(doorMock.getKey()).thenReturn(key);
 
-        // Simular a porta no caminho
+
         when(roomMock.positionElement(5, 6)).thenReturn(doorMock);
-        // Simular que o player tem a chave
+
         when(invMock.hasItem(key)).thenReturn(true);
 
         controller.update(gameMock, Command.DOWN);
@@ -82,17 +81,17 @@ class PlayerCharacterControllerTest {
 
     @Test
     void testAttackFlow() {
-        // O teu controller verifica estas 3 condições para atacar
+
         when(playerMock.canAttack()).thenReturn(true);
-        when(worldMock.getCurrentAttack()).thenReturn(null); // Sem ataque ativo
+        when(worldMock.getCurrentAttack()).thenReturn(null);
         when(playerMock.getFacing()).thenReturn(Direction.UP);
 
-        // O cálculo do ataque no teu código chama isAttackBlocked que usa positionObstacle
+
         when(roomMock.positionObstacle(5, 4)).thenReturn(new EmptySpace(5, 4));
 
         controller.update(gameMock, Command.ATTACK);
 
-        // Verifica se o ataque foi disparado
+
         verify(worldMock).setAttack(any(SwordAttack.class));
         verify(playerMock).setAttackCooldown(30);
     }
@@ -101,7 +100,7 @@ class PlayerCharacterControllerTest {
     void testInteractWithNPC() {
         NPC npcMock = mock(NPC.class);
         when(playerMock.getFacing()).thenReturn(Direction.UP);
-        // O teu código chama getNPCAt(targetX, targetY)
+
         when(roomMock.getNPCAt(5, 4)).thenReturn(npcMock);
 
         controller.update(gameMock, Command.INTERACT);

@@ -29,7 +29,7 @@ class LockedDoorViewerTest {
         mockSpriteOpened = mock(Sprite.class);
         mockPosition = mock(Position.class);
 
-        // Configuração básica comum
+
         when(mockDoor.getPosition()).thenReturn(mockPosition);
         when(mockPosition.getX()).thenReturn(10);
         when(mockPosition.getY()).thenReturn(10);
@@ -37,7 +37,6 @@ class LockedDoorViewerTest {
         when(mockDoor.getSprite()).thenReturn(mockSpriteClosed);
         when(mockDoor.getSpriteOpened()).thenReturn(mockSpriteOpened);
 
-        // Cores e símbolos distintos para facilitar o teste
         when(mockSpriteClosed.getColor()).thenReturn(TextColor.ANSI.RED);
         when(mockSpriteClosed.getSymbol()).thenReturn("D");
 
@@ -46,13 +45,12 @@ class LockedDoorViewerTest {
 
     @Test
     void testDraw_LockedDoorClosed() {
-        // Porta FECHADA
+
         when(mockDoor.isOpen()).thenReturn(false);
         when(mockSpriteClosed.isBold()).thenReturn(true);
 
         viewer.draw(mockDoor, mockTg);
 
-        // Deve usar a cor do sprite principal (fechado)
         verify(mockTg).setForegroundColor(TextColor.ANSI.RED);
         verify(mockTg).enableModifiers(SGR.BOLD);
         verify(mockTg).putString(new TerminalPosition(10, 10), "D");
@@ -61,14 +59,14 @@ class LockedDoorViewerTest {
 
     @Test
     void testDraw_LockedDoorOpened() {
-        // Porta ABERTA
+
         when(mockDoor.isOpen()).thenReturn(true);
         when(mockSpriteOpened.isBold()).thenReturn(false);
         when(mockSpriteOpened.isItalic()).thenReturn(true);
 
         viewer.draw(mockDoor, mockTg);
 
-        // Deve usar o símbolo do sprite aberto
+
         verify(mockTg).enableModifiers(SGR.ITALIC);
         verify(mockTg).putString(new TerminalPosition(10, 10), "/");
         verify(mockTg).clearModifiers();

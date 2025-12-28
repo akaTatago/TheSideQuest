@@ -31,13 +31,13 @@ class QuestsLogViewerTest {
         Screen mockScreen = mock(Screen.class);
         mockTg = mock(TextGraphics.class);
 
-        // 1. Configurar GUI e Dimensões
+
         when(mockGui.getScreen()).thenReturn(mockScreen);
         when(mockScreen.newTextGraphics()).thenReturn(mockTg);
         when(mockGui.getColumns()).thenReturn(80);
         when(mockGui.getRows()).thenReturn(24);
 
-        // 2. Configurar Botões e Título
+
         when(mockLog.getTitle()).thenReturn(List.of("QUEST LOG"));
         OptionButton mockButton = mock(OptionButton.class);
         when(mockButton.getName()).thenReturn("EXIT");
@@ -48,7 +48,7 @@ class QuestsLogViewerTest {
         when(mockLog.getSelectedButton()).thenReturn(mockButton);
         when(mockLog.getSelectedButtonIndex()).thenReturn(0);
 
-        // 3. Configurar Quest (Utilizando o Enum real)
+
         HuntQuest mockQuest = mock(HuntQuest.class);
         when(mockLog.getAllQuests()).thenReturn(List.of(mockQuest));
         when(mockLog.getSelectedQuest()).thenReturn(mockQuest);
@@ -56,10 +56,10 @@ class QuestsLogViewerTest {
         when(mockQuest.getTitle()).thenReturn("Kill Orcs");
         when(mockQuest.getDescription()).thenReturn("Go to the forest.");
 
-        // AQUI ESTÁ A MUDANÇA: Usamos o valor real do Enum
+
         when(mockQuest.getCurrentState()).thenReturn(QuestState.IN_PROGRESS);
 
-        // 4. Configurar Recompensa (Para evitar NullPointer na cadeia)
+
         Reward mockReward = mock(Reward.class);
         Item mockItem = mock(Item.class);
         when(mockQuest.hasReward()).thenReturn(true);
@@ -74,7 +74,7 @@ class QuestsLogViewerTest {
     void testDrawElements_Success() {
         viewer.drawElements(mockGui);
 
-        // Verifica se o título da Quest e o Estado foram desenhados
+
         verify(mockTg, atLeastOnce()).putString(anyInt(), anyInt(), contains("Kill Orcs"));
         verify(mockTg, atLeastOnce()).putString(anyInt(), anyInt(), contains("STATUS: IN_PROGRESS"));
     }

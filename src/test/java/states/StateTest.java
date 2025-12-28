@@ -17,7 +17,7 @@ class StateTest {
     private Viewer<Object> mockViewer;
     private Object mockModel;
 
-    // Criamos uma classe concreta para testar a funcionalidade da classe abstrata
+
     private class TestState extends State<Object> {
         public TestState(Object model) { super(model); }
         @Override public Controller<Object> getController() { return mockController; }
@@ -51,21 +51,21 @@ class StateTest {
 
     @Test
     void testGetCommand_CharacterQ() {
-        // Simula pressionar a tecla 'q'
+
         KeyStroke key = new KeyStroke('q', false, false);
         Assertions.assertEquals(Command.CLOSE_GAME, state.getCommand(key));
     }
 
     @Test
     void testGetCommand_CharacterC() {
-        // Simula pressionar a tecla 'c'
+
         KeyStroke key = new KeyStroke('c', false, false);
         Assertions.assertEquals(Command.BACK, state.getCommand(key));
     }
 
     @Test
     void testGetCommand_OtherCharacter() {
-        // Qualquer outra tecla deve retornar NONE (os movimentos são tratados nos controllers específicos)
+
         KeyStroke key = new KeyStroke('x', false, false);
         Assertions.assertEquals(Command.NONE, state.getCommand(key));
     }

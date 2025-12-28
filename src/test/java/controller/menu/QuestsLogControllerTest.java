@@ -47,23 +47,23 @@ class QuestsLogControllerTest {
 
     @Test
     void testSelectExitButton() {
-        // Simular que o botão de "Exit" está selecionado
+
         when(questsLogMock.isExitSelected()).thenReturn(true);
 
         controller.update(gameMock, Command.SELECT);
 
-        // Deve voltar ao estado anterior
+
         verify(gameMock, times(1)).goToPreviousState();
     }
 
     @Test
     void testSelectOtherButton() {
-        // Simular que NÃO é o botão de sair (ex: é um item da lista)
+
         when(questsLogMock.isExitSelected()).thenReturn(false);
 
         controller.update(gameMock, Command.SELECT);
 
-        // Não deve fazer nada (não volta para trás)
+
         verify(gameMock, never()).goToPreviousState();
     }
 

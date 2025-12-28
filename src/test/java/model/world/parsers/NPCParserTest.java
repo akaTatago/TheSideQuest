@@ -33,12 +33,12 @@ class NPCParserTest {
 
     @Test
     void testParseNpcsFromSpecificFolder() throws IOException {
-        // Caminho atualizado para a pasta src/test/resources/NPCs/
+
         parser = new NPCParser("/NPCs/npcs.txt", saveMock);
 
         List<NPCParser.NPCData> result = parser.parse();
 
-        // Validar o primeiro NPC (hunt_npc)
+
         NPCParser.NPCData huntData = result.get(0);
         assertEquals("hunt_npc", huntData.npc.getName());
         assertEquals(new Position(2, 1), huntData.roomID);
@@ -48,7 +48,7 @@ class NPCParserTest {
         assertEquals(EnemyType.ZOMBIE, hq.getEnemyType());
         assertEquals(3, hq.getAmountLeft());
 
-        // Validar o segundo NPC (collect_npc)
+
         NPCParser.NPCData collectData = result.get(1);
         assertEquals("collect_npc", collectData.npc.getName());
         assertTrue(collectData.npc.getQuest() instanceof FindQuest);

@@ -28,15 +28,14 @@ class SimpleMenuViewerTest {
         Screen mockScreen = mock(Screen.class);
         mockTg = mock(TextGraphics.class);
 
-        // 1. Configurar GUI e Screen para dimensões
         when(mockGui.getScreen()).thenReturn(mockScreen);
         when(mockScreen.newTextGraphics()).thenReturn(mockTg);
         when(mockScreen.getTerminalSize()).thenReturn(new TerminalSize(80, 24));
 
-        // 2. Configurar o Título (Importante para o .getFirst())
+
         when(mockMenu.getTitle()).thenReturn(List.of("MAIN MENU"));
 
-        // 3. Configurar Botões
+
         OptionButton button1 = mock(OptionButton.class);
         OptionButton button2 = mock(OptionButton.class);
 
@@ -55,17 +54,15 @@ class SimpleMenuViewerTest {
 
     @Test
     void testDrawElements_TitleAndButtons() {
-        // Act
+
         viewer.drawElements(mockGui);
 
-        // Assert: Título centrado
+
         verify(mockTg).putString(anyInt(), anyInt(), eq("MAIN MENU"));
 
-        // Assert: Botão selecionado com decoração
+
         verify(mockTg).setForegroundColor(TextColor.ANSI.RED);
         verify(mockTg).putString(anyInt(), anyInt(), contains("> START <"));
-
-        // Assert: Botão não selecionável deve estar em cinzento
         verify(mockTg).setForegroundColor(TextColor.ANSI.BLACK_BRIGHT);
         verify(mockTg).putString(anyInt(), anyInt(), eq("LOCKED"));
     }

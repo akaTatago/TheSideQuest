@@ -30,19 +30,19 @@ class PauseMenuViewerTest {
         mockTg = mock(TextGraphics.class);
         mockButton = mock(OptionButton.class);
 
-        // 1. Configuração da GUI e Screen
+
         when(mockGui.getScreen()).thenReturn(mockScreen);
         when(mockScreen.newTextGraphics()).thenReturn(mockTg);
         when(mockScreen.getTerminalSize()).thenReturn(new TerminalSize(80, 24));
 
-        // 2. Configuração do Título (Evita IndexOutOfBounds no get(0))
+
         when(mockMenu.getTitle()).thenReturn(Arrays.asList("PAUSED"));
 
-        // 3. Configuração dos Botões e Seleção
+
         when(mockMenu.getOptions()).thenReturn(Arrays.asList(mockButton));
         when(mockMenu.getSelectedButton()).thenReturn(mockButton);
 
-        // 4. Configuração do Botão (Evita NullPointerException)
+
         when(mockButton.getName()).thenReturn("Resume");
         when(mockButton.getColor()).thenReturn(TextColor.ANSI.WHITE);
         when(mockButton.getSelectedColor()).thenReturn(TextColor.ANSI.YELLOW);
@@ -52,13 +52,12 @@ class PauseMenuViewerTest {
 
     @Test
     void testDrawElements_CorrectCentering() {
-        // Act
+
         viewer.drawElements(mockGui);
 
-        // Assert: Verifica se o título foi escrito no 1/3 da altura (height/3 = 8)
         verify(mockTg).putString(anyInt(), eq(8), eq("PAUSED"));
 
-        // Assert: Verifica se o botão selecionado tem os decoradores "> <"
+
         verify(mockTg).putString(anyInt(), anyInt(), contains("> Resume <"));
     }
 }

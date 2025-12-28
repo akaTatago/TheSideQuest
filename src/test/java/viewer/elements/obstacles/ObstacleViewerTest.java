@@ -27,11 +27,10 @@ class ObstacleViewerTest {
         mockSprite = mock(Sprite.class);
         mockPosition = mock(Position.class);
 
-        // Configuração do Mock do Obstáculo
         when(mockObstacle.getSprite()).thenReturn(mockSprite);
         when(mockObstacle.getPosition()).thenReturn(mockPosition);
 
-        // Dados de teste
+
         when(mockSprite.getColor()).thenReturn(TextColor.ANSI.GREEN);
         when(mockSprite.getSymbol()).thenReturn("#");
         when(mockPosition.getX()).thenReturn(7);
@@ -40,19 +39,17 @@ class ObstacleViewerTest {
 
     @Test
     void testDraw_ObstacleRendering() {
-        // Act
+
         viewer.draw(mockObstacle, mockTg);
 
-        // Assert: Verifica a cor definida no sprite
         verify(mockTg).setForegroundColor(TextColor.ANSI.GREEN);
 
-        // Assert: Verifica se o negrito é ativado (o teu código força SGR.BOLD)
+
         verify(mockTg).enableModifiers(SGR.BOLD);
 
-        // Assert: Verifica posição e símbolo
         verify(mockTg).putString(new TerminalPosition(7, 8), "#");
 
-        // Assert: Verifica se limpa os modificadores no fim
+
         verify(mockTg).clearModifiers();
     }
 }

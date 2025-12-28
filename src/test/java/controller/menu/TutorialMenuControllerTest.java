@@ -31,38 +31,33 @@ class TutorialMenuControllerTest {
 
     @Test
     void testReturnToTitleMenuWithSelect() {
-        // Cenário: Jogador carrega em SELECT/ENTER
         controller.update(gameMock, Command.SELECT);
 
-        // Deve voltar para o Menu Principal
         verify(gameMock).setState(any(TitleMenuState.class));
     }
 
     @Test
     void testReturnToTitleMenuWithBack() {
-        // Cenário: Jogador carrega em BACK/ESC
+
         controller.update(gameMock, Command.BACK);
 
-        // Deve voltar para o Menu Principal
         verify(gameMock).setState(any(TitleMenuState.class));
     }
 
     @Test
     void testForceCloseGame() {
-        // Cenário: Jogador fecha a janela
+
         controller.update(gameMock, Command.FORCE_CLOSE_GAME);
 
-        // O estado deve passar a null para terminar o loop do jogo
         verify(gameMock).setState(null);
     }
 
     @Test
     void testIgnoredCommands() {
-        // Cenário: Jogador carrega em setas (não fazem nada neste menu)
+
         controller.update(gameMock, Command.UP);
         controller.update(gameMock, Command.DOWN);
 
-        // O estado do jogo NÃO deve mudar
         verify(gameMock, never()).setState(any());
     }
 }

@@ -30,7 +30,6 @@ class QuestsLogStateTest {
         mockWorld = mock(World.class);
         mockActiveQuest = mock(Quest.class);
 
-        // Configuramos o mock para o título da quest, pois o construtor do QuestsLog usa q.getTitle()
         when(mockActiveQuest.getTitle()).thenReturn("Quest Ativa");
 
         Quest completed1 = mock(Quest.class);
@@ -45,10 +44,9 @@ class QuestsLogStateTest {
         QuestsLog model = questsLogState.getModel();
 
         Assertions.assertNotNull(model);
-        // Verifica se a lista allQuests contém as duas missões (ativa + concluída)
+
         Assertions.assertEquals(2, model.getAllQuests().size());
 
-        // Verifica se os botões foram criados (2 quests + 1 botão EXIT)
         Assertions.assertEquals(3, model.getOptions().size());
     }
 
@@ -56,7 +54,6 @@ class QuestsLogStateTest {
     void testGetSelectedQuest() {
         QuestsLog model = questsLogState.getModel();
 
-        // Por padrão, o índice selecionado é 0 (a primeira quest)
         Assertions.assertEquals(mockActiveQuest, model.getSelectedQuest());
     }
 
@@ -64,7 +61,6 @@ class QuestsLogStateTest {
     void testIsExitSelected() {
         QuestsLog model = questsLogState.getModel();
 
-        // Simula a seleção do último botão (EXIT)
         model.setSelectedButton(2);
         Assertions.assertTrue(model.isExitSelected());
     }

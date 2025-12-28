@@ -24,36 +24,34 @@ class PauseMenuStateTest {
 
     @Test
     void testInitializationAndDependencies() {
-        // Verifica se o modelo interno foi criado
+
         Assertions.assertNotNull(pauseMenuState.getModel(), "O PauseMenu não deve ser nulo");
 
-        // Verifica se o controller recebe as dependências corretas (Modelo + Mundo)
         Controller<?> controller = pauseMenuState.getController();
         Assertions.assertTrue(controller instanceof PauseMenuController);
     }
 
     @Test
     void testGetCommand_Navigation() {
-        // Teclas de seta
+
         Assertions.assertEquals(Command.UP, pauseMenuState.getCommand(new KeyStroke(KeyType.ArrowUp)));
         Assertions.assertEquals(Command.DOWN, pauseMenuState.getCommand(new KeyStroke(KeyType.ArrowDown)));
 
-        // Teclas WASD (W/S)
+
         Assertions.assertEquals(Command.UP, pauseMenuState.getCommand(new KeyStroke('w', false, false)));
         Assertions.assertEquals(Command.DOWN, pauseMenuState.getCommand(new KeyStroke('s', false, false)));
     }
 
     @Test
     void testGetCommand_Selection() {
-        // Enter e 'z' (consistente com o resto do jogo)
+
         Assertions.assertEquals(Command.SELECT, pauseMenuState.getCommand(new KeyStroke(KeyType.Enter)));
         Assertions.assertEquals(Command.SELECT, pauseMenuState.getCommand(new KeyStroke('z', false, false)));
     }
 
     @Test
     void testGetCommand_Inheritance() {
-        // Verifica se o Escape (da classe State) ainda funciona
-        // Nota: No State base, Escape é Command.BACK
+
         Assertions.assertEquals(Command.BACK, pauseMenuState.getCommand(new KeyStroke(KeyType.Escape)));
     }
 }

@@ -21,10 +21,10 @@ class SaveBeforeMenuStateTest {
 
     @Test
     void testGetController() {
-        // Act
+
         Controller<SaveBeforeMenu> controller = state.getController();
 
-        // Assert
+
         Assertions.assertNotNull(controller);
         Assertions.assertTrue(controller instanceof SaveBeforeMenuController,
                 "Deve retornar uma instância de SaveBeforeMenuController");
@@ -32,7 +32,7 @@ class SaveBeforeMenuStateTest {
 
     @Test
     void testGetModel() {
-        // Verifica se o modelo injetado no construtor é o mesmo retornado
+
         Assertions.assertEquals(mockModel, state.getModel());
     }
 }

@@ -29,19 +29,18 @@ class TutorialMenuViewerTest {
         Screen mockScreen = mock(Screen.class);
         mockTg = mock(TextGraphics.class);
 
-        // 1. Configurar GUI e Dimensões
+
         when(mockGui.getScreen()).thenReturn(mockScreen);
         when(mockScreen.newTextGraphics()).thenReturn(mockTg);
         when(mockScreen.getTerminalSize()).thenReturn(new TerminalSize(80, 24));
 
-        // 2. Configurar Título e Instruções
         when(mockMenu.getTitle()).thenReturn(List.of("TUTORIAL"));
         when(mockMenu.getInstructions()).thenReturn(Arrays.asList(
                 "How to Play",
                 "Use arrows to move"
         ));
 
-        // 3. Configurar Botão de Saída (getOptions().get(0))
+
         OptionButton mockExit = mock(OptionButton.class);
         when(mockExit.getName()).thenReturn("BACK");
         when(mockMenu.getOptions()).thenReturn(List.of(mockExit));
@@ -51,31 +50,28 @@ class TutorialMenuViewerTest {
 
     @Test
     void testDrawElements_TutorialContent() {
-        // Act
+
         viewer.drawElements(mockGui);
 
-        // Assert: Título em Ciano
+
         verify(mockTg).setForegroundColor(TextColor.ANSI.CYAN);
         verify(mockTg).putString(anyInt(), anyInt(), eq("TUTORIAL"));
 
-        // CORREÇÃO AQUI: Usar times(2) ou atLeastOnce()
-        // Como o código chama enableModifiers(SGR.BOLD) duas vezes, o teste falhava.
+
         verify(mockTg, times(2)).enableModifiers(SGR.BOLD);
 
-        // Assert: Cabeçalho das instruções em Verde
+
         verify(mockTg).setForegroundColor(TextColor.ANSI.GREEN);
         verify(mockTg).putString(anyInt(), anyInt(), eq("How to Play"));
 
-        // Assert: Texto normal em Branco
+
         verify(mockTg).setForegroundColor(TextColor.ANSI.WHITE);
         verify(mockTg).putString(anyInt(), anyInt(), eq("Use arrows to move"));
 
-        // Assert: Botão decorado em Vermelho
         verify(mockTg).setForegroundColor(TextColor.ANSI.RED);
         verify(mockTg).putString(anyInt(), anyInt(), contains("> BACK <"));
 
-        // Verificar se os modificadores foram desativados (disableModifiers)
-        // O código chama disableModifiers pelo menos duas vezes também.
+
         verify(mockTg, atLeast(2)).disableModifiers(SGR.BOLD);
     }
 }

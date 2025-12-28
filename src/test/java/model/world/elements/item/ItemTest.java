@@ -9,7 +9,7 @@ class ItemTest {
 
     @Test
     void testSimpleConstructor() {
-        // Testa o construtor simples Item(String name)
+
         Item item = new Item("Health Potion");
 
         Assertions.assertEquals("Health Potion", item.getName());
@@ -17,7 +17,7 @@ class ItemTest {
 
     @Test
     void testComplexConstructor() {
-        // Testa o construtor com posição e sprite
+
         Sprite mockSprite = Mockito.mock(Sprite.class);
         Item item = new Item(10, 20, "Sword", mockSprite);
 
@@ -37,8 +37,7 @@ class ItemTest {
 
     @Test
     void testEquals_SameName() {
-        // DOIS itens com o mesmo nome devem ser considerados IGUAIS
-        // Isto é crucial para o Inventory agrupar items
+
         Item item1 = new Item("Apple");
         Item item2 = new Item("Apple");
 
@@ -55,11 +54,11 @@ class ItemTest {
 
     @Test
     void testEquals_IgnoresPositionAndSprite() {
-        // Verifica se o equals ignora tudo exceto o nome
+
         Sprite s1 = Mockito.mock(Sprite.class);
         Sprite s2 = Mockito.mock(Sprite.class);
 
-        // Mesmo nome, mas posições e sprites diferentes
+
         Item item1 = new Item(0, 0, "Key", s1);
         Item item2 = new Item(100, 100, "Key", s2);
 
@@ -76,13 +75,13 @@ class ItemTest {
 
     @Test
     void testHashCode() {
-        // Se equals é true, hashCode TEM de ser igual
+
         Item item1 = new Item("Gold");
         Item item2 = new Item("Gold");
 
         Assertions.assertEquals(item1.hashCode(), item2.hashCode(), "Itens iguais devem ter o mesmo HashCode");
 
-        // Items diferentes devem (idealmente) ter hashCodes diferentes
+
         Item item3 = new Item("Silver");
         Assertions.assertNotEquals(item1.hashCode(), item3.hashCode());
     }

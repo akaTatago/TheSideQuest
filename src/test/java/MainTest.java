@@ -12,7 +12,7 @@ public class MainTest {
         GUI mockGui = mock(GUI.class);
         Game game = new Game(mockGui);
 
-        // Verificar se o estado inicial não é nulo
+
         assertNotNull(game.getState());
     }
 }

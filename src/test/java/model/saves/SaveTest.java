@@ -31,7 +31,7 @@ class SaveTest {
     void testDefaultValuesInitialization() {
         Save save = new Save("Test");
 
-        // Verifica valores iniciais definidos no construtor
+
         Assertions.assertEquals(new Position(0, 0), save.getRoomID());
         Assertions.assertEquals(new Position(-1, -1), save.getPlayerPosition());
         Assertions.assertEquals(5, save.getPlayerHealth());
@@ -46,13 +46,10 @@ class SaveTest {
     void testIsEmpty() {
         Save save = new Save("Test");
 
-        // Inicialmente a posição é (-1, -1), logo deve estar vazio
         Assertions.assertTrue(save.isEmpty());
 
-        // Alteramos a posição
         save.setPlayerPosition(new Position(5, 5));
 
-        // Agora não deve estar vazio
         Assertions.assertFalse(save.isEmpty());
     }
 
@@ -60,11 +57,9 @@ class SaveTest {
     void testIsValidNameLogic() {
         Save save = new Save("dummy");
 
-        // Casos Válidos
         Assertions.assertTrue(save.isValid("Save1"));
         Assertions.assertTrue(save.isValid("My_Save-File"));
 
-        // Casos Inválidos
         Assertions.assertFalse(save.isValid(""), "Nome vazio deve ser inválido");
         Assertions.assertFalse(save.isValid(".Hidden"), "Não pode começar por símbolo");
         Assertions.assertFalse(save.isValid("-DashStart"), "Não pode começar por hífen");
@@ -74,7 +69,7 @@ class SaveTest {
 
     @Test
     void testIsValidInstanceCheck() {
-        // Teste do método isValid() sem argumentos, que verifica o próprio nome do ficheiro
+
         Save validSave = new Save("ValidSave");
         Assertions.assertTrue(validSave.isValid());
 
@@ -93,10 +88,9 @@ class SaveTest {
 
         Assertions.assertEquals(2, doors.size());
 
-        // Verificar conteúdo da primeira porta
         List<Integer> firstDoor = doors.get(0);
-        Assertions.assertEquals(1, firstDoor.get(0)); // RoomX
-        Assertions.assertEquals(10, firstDoor.get(3)); // PosY
+        Assertions.assertEquals(1, firstDoor.get(0));
+        Assertions.assertEquals(10, firstDoor.get(3));
     }
 
     @Test
@@ -105,9 +99,9 @@ class SaveTest {
 
         save.addDeadEnemy("orc_1");
         save.addDeadEnemy("goblin_2");
-        save.addDeadEnemy("orc_1"); // Tentativa de duplicado
+        save.addDeadEnemy("orc_1");
 
-        // Como é um Set, o duplicado deve ser ignorado
+
         Assertions.assertEquals(2, save.getDeadEnemies().size());
         Assertions.assertTrue(save.getDeadEnemies().contains("orc_1"));
     }
@@ -118,7 +112,7 @@ class SaveTest {
 
         save.addCollectedItem("sword_epic");
         save.addCollectedItem("potion_hp");
-        save.addCollectedItem("sword_epic"); // Duplicado
+        save.addCollectedItem("sword_epic");
 
         Assertions.assertEquals(2, save.getCollectedItems().size());
     }
@@ -127,9 +121,7 @@ class SaveTest {
     void testNpcQuestStates() {
         Save save = new Save("Test");
 
-        // Em vez de Mock, usamos um valor real do Enum.
-        // Vou usar QuestState.values()[0] para pegar o primeiro estado que existir no teu código
-        // (ex: NOT_STARTED, STARTED, etc), assim funciona independente dos nomes que deste.
+
         QuestState realState = QuestState.values()[0];
         String expectedString = realState.toString();
 
@@ -145,8 +137,7 @@ class SaveTest {
 
         save.addCompletedQuest("Kill Dragon");
         save.addCompletedQuest("Find Ring");
-        save.addCompletedQuest("Kill Dragon"); // Tentar adicionar a mesma quest novamente
-
+        save.addCompletedQuest("Kill Dragon");
         Assertions.assertEquals(2, save.getCompletedQuestTitles().size());
         Assertions.assertTrue(save.getCompletedQuestTitles().contains("Find Ring"));
     }
@@ -156,12 +147,10 @@ class SaveTest {
         Save save = new Save("Test");
         Assertions.assertFalse(save.hasActiveQuest());
 
-        // Criar dados da quest
         Save.ActiveQuestData questData = new Save.ActiveQuestData();
         questData.title = "Hero Journey";
         questData.progress = 50;
 
-        // Atribuir ao save
         save.setActiveQuest(questData);
 
         Assertions.assertTrue(save.hasActiveQuest());

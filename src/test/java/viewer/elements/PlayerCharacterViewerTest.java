@@ -27,11 +27,11 @@ class PlayerCharacterViewerTest {
         mockSprite = mock(Sprite.class);
         mockPosition = mock(Position.class);
 
-        // Configuração das dependências
+
         when(mockPlayer.getSprite()).thenReturn(mockSprite);
         when(mockPlayer.getPosition()).thenReturn(mockPosition);
 
-        // Dados padrão do Jogador
+
         when(mockPosition.getX()).thenReturn(5);
         when(mockPosition.getY()).thenReturn(5);
         when(mockSprite.getColor()).thenReturn(TextColor.ANSI.WHITE);
@@ -52,7 +52,7 @@ class PlayerCharacterViewerTest {
 
     @Test
     void testDraw_PlayerBold() {
-        // Testa se o modificador BOLD é aplicado corretamente
+
         when(mockSprite.isBold()).thenReturn(true);
         when(mockSprite.isItalic()).thenReturn(false);
 

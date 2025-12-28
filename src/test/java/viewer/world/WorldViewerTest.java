@@ -25,7 +25,7 @@ class WorldViewerTest {
 
     @BeforeEach
     void setUp() {
-        // 1. Criar os Mocks principais
+
         mockWorld = mock(World.class);
         mockGui = mock(GUI.class);
         Screen mockScreen = mock(Screen.class);
@@ -34,21 +34,21 @@ class WorldViewerTest {
         PlayerCharacter mockPlayer = mock(PlayerCharacter.class);
         Position mockPosition = mock(Position.class);
 
-        // 2. Criar Mocks para o Sprite (Para evitar o erro que mostraste)
+
         Sprite mockSprite = mock(Sprite.class);
         when(mockPlayer.getSprite()).thenReturn(mockSprite);
-        when(mockSprite.getColor()).thenReturn(TextColor.Factory.fromString("#FFFFFF")); // Uma cor qualquer válida
+        when(mockSprite.getColor()).thenReturn(TextColor.Factory.fromString("#FFFFFF"));
 
-        // 3. Configurar a corrente de chamadas da Lanterna
+
         when(mockGui.getScreen()).thenReturn(mockScreen);
         when(mockScreen.newTextGraphics()).thenReturn(mockGraphics);
 
-        // 4. Configurar o Modelo do Mundo
+
         when(mockWorld.getCurrentRoom()).thenReturn(mockRoom);
         when(mockWorld.getPlayer()).thenReturn(mockPlayer);
         when(mockWorld.getCurrentAttack()).thenReturn(null);
 
-        // 5. Configurar a Room para o RoomViewer não crashar
+
         when(mockRoom.getWidth()).thenReturn(10);
         when(mockRoom.getHeight()).thenReturn(10);
         when(mockRoom.getObstacles()).thenReturn(Collections.emptyList());
@@ -65,7 +65,7 @@ class WorldViewerTest {
 
     @Test
     void testDrawElementsRunsWithoutError() {
-        // Agora o PlayerCharacterViewer já consegue obter o Sprite e a Cor
+
         worldViewer.drawElements(mockGui);
 
         verify(mockWorld, atLeastOnce()).getCurrentRoom();

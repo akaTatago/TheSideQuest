@@ -25,12 +25,12 @@ class NewSaveViewerTest {
         Screen mockScreen = mock(Screen.class);
         mockTg = mock(TextGraphics.class);
 
-        // 1. Configurar GUI e Screen para evitar NullPointerException nas dimensões
+
         when(mockGui.getScreen()).thenReturn(mockScreen);
         when(mockScreen.newTextGraphics()).thenReturn(mockTg);
         when(mockScreen.getTerminalSize()).thenReturn(new TerminalSize(80, 24));
 
-        // 2. Configurar o Modelo para evitar o erro de concatenar com NULL
+
         when(mockNewSave.getName()).thenReturn("Hero1");
 
         viewer = new NewSaveViewer(mockNewSave);
@@ -38,16 +38,16 @@ class NewSaveViewerTest {
 
     @Test
     void testDrawElements_BasicLayout() {
-        // Act
+
         viewer.drawElements(mockGui);
 
-        // Assert: Verifica se o título estático foi desenhado
+
         verify(mockTg).putString(anyInt(), anyInt(), eq("CREATE NEW SAVE"));
 
-        // Assert: Verifica se o input do utilizador aparece com o cursor "_"
+
         verify(mockTg).putString(anyInt(), anyInt(), eq("Hero1_"));
 
-        // Assert: Verifica se as instruções de rodapé foram desenhadas
+
         verify(mockTg, atLeastOnce()).setForegroundColor(TextColor.ANSI.BLACK_BRIGHT);
         verify(mockTg).putString(anyInt(), anyInt(), contains("ENTER = confirm"));
     }

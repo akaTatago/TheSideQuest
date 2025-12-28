@@ -17,7 +17,6 @@ class EnemyTest {
     private MoveStrategy mockStrategy;
     private Sprite mockSprite;
 
-    // ATENÇÃO: Substitui 'SKELETON' por um tipo de inimigo que exista no teu Enum EnemyType
     private final EnemyType REAL_ENEMY_TYPE = EnemyType.ZOMBIE;
 
     @BeforeEach
@@ -25,7 +24,6 @@ class EnemyTest {
         mockStrategy = Mockito.mock(MoveStrategy.class);
         mockSprite = Mockito.mock(Sprite.class);
 
-        // CORREÇÃO: Usamos o tipo real em vez de Mock
         enemy = new Enemy(REAL_ENEMY_TYPE, 5, 5, 20, 10, mockStrategy, 'X', 0.5, mockSprite);
     }
 
@@ -48,13 +46,13 @@ class EnemyTest {
 
     @Test
     void testUpdateColor_HighHealth_Green() {
-        reset(mockSprite); // Limpa chamadas anteriores
+        reset(mockSprite);
         enemy.updateColorByHealth();
 
         ArgumentCaptor<TextColor> colorCaptor = ArgumentCaptor.forClass(TextColor.class);
         verify(mockSprite).setColor(colorCaptor.capture());
 
-        // Usamos factory para garantir que comparamos objetos TextColor equivalentes
+
         TextColor expected = TextColor.Factory.fromString("#326627");
         Assertions.assertEquals(expected, colorCaptor.getValue());
     }
@@ -62,7 +60,7 @@ class EnemyTest {
     @Test
     void testUpdateColor_MediumHealth_YellowGreen() {
         reset(mockSprite);
-        enemy.decreaseHealth(6); // 20 - 6 = 14
+        enemy.decreaseHealth(6);
         enemy.updateColorByHealth();
 
         ArgumentCaptor<TextColor> colorCaptor = ArgumentCaptor.forClass(TextColor.class);
@@ -75,7 +73,7 @@ class EnemyTest {
     @Test
     void testUpdateColor_LowHealth_Yellow() {
         reset(mockSprite);
-        enemy.decreaseHealth(12); // 20 - 12 = 8
+        enemy.decreaseHealth(12);
         enemy.updateColorByHealth();
 
         ArgumentCaptor<TextColor> colorCaptor = ArgumentCaptor.forClass(TextColor.class);
@@ -88,7 +86,7 @@ class EnemyTest {
     @Test
     void testUpdateColor_CriticalHealth_Red() {
         reset(mockSprite);
-        enemy.decreaseHealth(16); // 20 - 16 = 4
+        enemy.decreaseHealth(16);
         enemy.updateColorByHealth();
 
         ArgumentCaptor<TextColor> colorCaptor = ArgumentCaptor.forClass(TextColor.class);
@@ -100,12 +98,12 @@ class EnemyTest {
 
     @Test
     void testCanMove_True() {
-        // Vamos buscar o delay real do tipo de inimigo
+
         long moveDelay = REAL_ENEMY_TYPE.getMoveDelay();
 
         enemy.setLastMovementTime(1000);
 
-        // Simulamos um tempo futuro suficiente: LastTime + Delay + 1
+
         long futureTime = 1000 + moveDelay + 10;
 
         Assertions.assertTrue(enemy.canMove(futureTime), "Deve mover-se se passar o tempo do delay");
@@ -117,7 +115,6 @@ class EnemyTest {
 
         enemy.setLastMovementTime(1000);
 
-        // Simulamos um tempo insuficiente: LastTime + (Delay - 1)
         long tooSoonTime = 1000 + moveDelay - 1;
 
         Assertions.assertFalse(enemy.canMove(tooSoonTime), "Não deve mover-se antes do delay");

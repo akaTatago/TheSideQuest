@@ -29,16 +29,16 @@ class TitleMenuViewerTest {
         Screen mockScreen = mock(Screen.class);
         mockTg = mock(TextGraphics.class);
 
-        // 1. Configurar GUI e Dimensões
+
         when(mockGui.getScreen()).thenReturn(mockScreen);
         when(mockScreen.newTextGraphics()).thenReturn(mockTg);
         when(mockScreen.getTerminalSize()).thenReturn(new TerminalSize(80, 24));
 
-        // 2. Configurar Título Multi-linha (Testa o loop do título)
+
         List<String> asciiTitle = Arrays.asList("LINE 1", "LINE 2");
         when(mockMenu.getTitle()).thenReturn(asciiTitle);
 
-        // 3. Configurar Botões
+
         OptionButton startButton = mock(OptionButton.class);
         when(startButton.getName()).thenReturn("START");
         when(startButton.getColor()).thenReturn(TextColor.ANSI.WHITE);
@@ -51,15 +51,15 @@ class TitleMenuViewerTest {
 
     @Test
     void testDrawElements_TitleRendering() {
-        // Act
+
         viewer.drawElements(mockGui);
 
-        // Assert: Verifica se ambas as linhas do título foram desenhadas em VERDE
+
         verify(mockTg).setForegroundColor(TextColor.ANSI.GREEN);
         verify(mockTg).putString(anyInt(), anyInt(), eq("LINE 1"));
         verify(mockTg).putString(anyInt(), anyInt(), eq("LINE 2"));
 
-        // Assert: Verifica se o botão selecionado aparece com decoração em VERMELHO
+
         verify(mockTg).setForegroundColor(TextColor.ANSI.RED);
         verify(mockTg).putString(anyInt(), anyInt(), contains("> START <"));
     }

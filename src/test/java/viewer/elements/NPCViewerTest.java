@@ -27,11 +27,11 @@ class NPCViewerTest {
         mockSprite = mock(Sprite.class);
         mockPosition = mock(Position.class);
 
-        // Configuração das dependências para evitar NullPointerException
+
         when(mockNpc.getSprite()).thenReturn(mockSprite);
         when(mockNpc.getPosition()).thenReturn(mockPosition);
 
-        // Dados padrão do NPC
+
         when(mockPosition.getX()).thenReturn(15);
         when(mockPosition.getY()).thenReturn(20);
         when(mockSprite.getColor()).thenReturn(TextColor.ANSI.BLUE);
@@ -40,7 +40,7 @@ class NPCViewerTest {
 
     @Test
     void testDraw_BasicNPC() {
-        // NPC sem estilos especiais
+
         when(mockSprite.isBold()).thenReturn(false);
         when(mockSprite.isItalic()).thenReturn(false);
 
@@ -49,13 +49,12 @@ class NPCViewerTest {
         verify(mockTg).setForegroundColor(TextColor.ANSI.BLUE);
         verify(mockTg).putString(new TerminalPosition(15, 20), "N");
         verify(mockTg).clearModifiers();
-        // Garante que não ativou modificadores desnecessários
+
         verify(mockTg, never()).enableModifiers(any());
     }
 
     @Test
     void testDraw_StyledNPC() {
-        // NPC com Bold e Italic
         when(mockSprite.isBold()).thenReturn(true);
         when(mockSprite.isItalic()).thenReturn(true);
 

@@ -17,7 +17,7 @@ class WorldTest {
     @BeforeEach
     void setUp() {
         mockSave = Mockito.mock(Save.class);
-        // Defaults seguros para evitar NullPointer
+
         when(mockSave.getCompletedQuestTitles()).thenReturn(new ArrayList<>());
         when(mockSave.hasActiveQuest()).thenReturn(false);
         when(mockSave.getPlayerPosition()).thenReturn(new Position(0, 0));
@@ -28,25 +28,22 @@ class WorldTest {
 
     @Test
     void testWorldInitializationNewGame() {
-        // Arrange
+
         when(mockSave.isEmpty()).thenReturn(true);
 
-        // Act
-        // Se este teste falhar com RuntimeException, é porque falta src/test/resources/Rooms/rooms.txt
+
         World world = new World(3, 3, 20, 20, mockSave);
         PlayerCharacter player = world.getPlayer();
 
-        // Assert
-        // Verifica a lógica matemática do construtor
+
         Assertions.assertEquals(10, player.getPosition().getX());
-        // Se o teu código usa 'roomHeight' (parametro): espera 10. Se usa 'this.roomHeight': espera 6.
-        // Vou assumir 10 baseado no teu código anterior.
+
         Assertions.assertEquals(10, player.getPosition().getY());
     }
 
     @Test
     void testActiveQuestRestoration() {
-        // Arrange
+
         when(mockSave.hasActiveQuest()).thenReturn(true);
         when(mockSave.isEmpty()).thenReturn(false);
 
@@ -55,12 +52,12 @@ class WorldTest {
         data.title = "Quest Teste";
         data.description = "Descricao";
 
-        // USA O PRIMEIRO INIMIGO DISPONÍVEL NO TEU PROJETO PARA NÃO DAR ERRO
+
         data.target = model.world.elements.enemy.EnemyType.values()[0].name();
 
         data.progress = 0;
 
-        // USA O PRIMEIRO ESTADO DISPONÍVEL NO TEU PROJETO
+
         data.state = model.quests.QuestState.values()[0].name();
 
         data.ownerNPC = "Guard";
@@ -69,10 +66,9 @@ class WorldTest {
 
         when(mockSave.getActiveQuest()).thenReturn(data);
 
-        // Act
+
         World world = new World(3, 3, 20, 20, mockSave);
 
-        // Assert
         Assertions.assertNotNull(world.getPlayer().getActiveQuest());
         Assertions.assertEquals("Quest Teste", world.getPlayer().getActiveQuest().getTitle());
     }

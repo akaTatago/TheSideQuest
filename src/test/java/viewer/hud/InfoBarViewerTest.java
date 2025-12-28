@@ -27,11 +27,11 @@ class InfoBarViewerTest {
         mockScreen = mock(Screen.class);
         mockTg = mock(TextGraphics.class);
 
-        // Configurar a cadeia de chamadas: gui.getScreen().newTextGraphics()
+
         when(mockGui.getScreen()).thenReturn(mockScreen);
         when(mockScreen.newTextGraphics()).thenReturn(mockTg);
 
-        // Configurar dados fictícios no modelo
+
         when(mockInfoBar.getHealth()).thenReturn(100);
         when(mockInfoBar.getQuest()).thenReturn("Find the Key");
 
@@ -40,14 +40,13 @@ class InfoBarViewerTest {
 
     @Test
     void testDrawElements_Logic() {
-        // Act
+
         viewer.drawElements(mockGui);
 
-        // Assert - Verifica se o fundo preto foi desenhado
+
         verify(mockTg).setBackgroundColor(TextColor.ANSI.BLACK);
         verify(mockTg).fillRectangle(any(TerminalPosition.class), any(TerminalSize.class), eq(' '));
 
-        // Assert - Verifica se o texto da HUD contém a informação do modelo
         verify(mockTg).setForegroundColor(TextColor.ANSI.WHITE);
         verify(mockTg).putString(eq(1), eq(20), contains("Health: 100"));
         verify(mockTg).putString(eq(1), eq(20), contains("Quest: Find the Key"));

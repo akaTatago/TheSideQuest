@@ -15,17 +15,15 @@ class SaveBeforeCloseStateTest {
 
     @BeforeEach
     void setUp() {
-        // Mock do modelo necessário para o estado
+
         mockModel = Mockito.mock(SaveBeforeClose.class);
         saveBeforeCloseState = new SaveBeforeCloseState(mockModel);
     }
 
     @Test
     void testGetController_ReturnsCorrectType() {
-        // Act
-        Controller<SaveBeforeClose> controller = saveBeforeCloseState.getController();
 
-        // Assert
+        Controller<SaveBeforeClose> controller = saveBeforeCloseState.getController();
         Assertions.assertNotNull(controller, "O controller não deve ser nulo");
         Assertions.assertTrue(controller instanceof SaveBeforeCloseController,
                 "Deve retornar uma instância de SaveBeforeCloseController");
@@ -33,7 +31,7 @@ class SaveBeforeCloseStateTest {
 
     @Test
     void testGetModel_Consistency() {
-        // Verifica se o modelo passado no construtor é o mesmo que o estado mantém
+
         Assertions.assertEquals(mockModel, saveBeforeCloseState.getModel());
     }
 }

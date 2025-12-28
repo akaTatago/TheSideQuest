@@ -29,13 +29,13 @@ class SeeingInventoryControllerTest {
     private Game gameMock;
 
     @Mock
-    private OptionButton buttonMock; // Mock para simular o botão selecionado
+    private OptionButton buttonMock;
 
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
 
-        // Configurar o menu para devolver um botão mockado quando pedirmos o selecionado
+
         when(inventoryMenuMock.getSelectedButton()).thenReturn(buttonMock);
 
         controller = new SeeingInventoryController(inventoryMenuMock, worldMock);
@@ -55,30 +55,28 @@ class SeeingInventoryControllerTest {
 
     @Test
     void testGoBackCommand() {
-        // Testar a tecla BACK (Esc)
+
         controller.update(gameMock, Command.BACK);
         verify(gameMock, times(1)).goToPreviousState();
     }
 
     @Test
     void testSelectGoBackOption() {
-        // Cenário: O botão selecionado chama-se "GO BACK"
+
         when(buttonMock.getName()).thenReturn("GO BACK");
 
         controller.update(gameMock, Command.SELECT);
 
-        // Deve voltar ao estado anterior
         verify(gameMock, times(1)).goToPreviousState();
     }
 
     @Test
     void testSelectOtherOption() {
-        // Cenário: O botão selecionado é um item (ex: "SWORD") e não "GO BACK"
+
         when(buttonMock.getName()).thenReturn("SWORD");
 
         controller.update(gameMock, Command.SELECT);
 
-        // NUNCA deve voltar ao estado anterior (apenas selecionou um item)
         verify(gameMock, never()).goToPreviousState();
     }
 

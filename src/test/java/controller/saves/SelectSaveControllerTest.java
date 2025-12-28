@@ -30,7 +30,7 @@ class SelectSaveControllerTest {
 
     @BeforeEach
     void setUp() {
-        // Mock padrão para devolver sempre um botão quando pedido
+
         lenient().when(modelMock.getSelectedButton()).thenReturn(buttonMock);
 
         controller = new SelectSaveController(modelMock);
@@ -62,13 +62,13 @@ class SelectSaveControllerTest {
 
     @Test
     void testSelectUnselectableButton() {
-        // Arrange
+
         when(buttonMock.isSelectable()).thenReturn(false);
 
-        // Act
+
         controller.update(gameMock, Command.SELECT);
 
-        // Assert
+
         verify(buttonMock, never()).getName();
         verify(gameMock, never()).setState(any());
         verify(gameMock, never()).goToPreviousState();
@@ -76,44 +76,40 @@ class SelectSaveControllerTest {
 
     @Test
     void testSelectNewSave() {
-        // Arrange
+
         when(buttonMock.isSelectable()).thenReturn(true);
         when(buttonMock.getName()).thenReturn("NEW SAVE");
 
-        // Act
+
         controller.update(gameMock, Command.SELECT);
 
-        // Assert
-        // Verifica se mudou para o estado NewSaveState
+
         verify(gameMock).setState(any(NewSaveState.class));
     }
 
     @Test
     void testSelectLoadSave() {
-        // Arrange
+
         when(buttonMock.isSelectable()).thenReturn(true);
         when(buttonMock.getName()).thenReturn("LOAD SAVE");
 
-        // Act
+
         controller.update(gameMock, Command.SELECT);
 
-        // Assert
-        // Verifica se mudou para o estado LoadSaveState
         verify(gameMock).setState(any(LoadSaveState.class));
     }
 
     @Test
     void testSelectGoBack() {
-        // Arrange
+
         when(buttonMock.isSelectable()).thenReturn(true);
         when(buttonMock.getName()).thenReturn("GO BACK");
 
-        // Act
+
         controller.update(gameMock, Command.SELECT);
 
-        // Assert
+
         verify(gameMock).goToPreviousState();
-        // Garante que não tentou mudar para outro estado novo
         verify(gameMock, never()).setState(any());
     }
 }

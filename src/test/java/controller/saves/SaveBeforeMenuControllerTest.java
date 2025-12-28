@@ -29,7 +29,6 @@ class SaveBeforeMenuControllerTest {
 
     @BeforeEach
     void setUp() {
-        // Mock padrão do botão
         lenient().when(modelMock.getSelectedButton()).thenReturn(buttonMock);
 
         controller = new SaveBeforeMenuController(modelMock);
@@ -61,13 +60,13 @@ class SaveBeforeMenuControllerTest {
 
     @Test
     void testSelectUnselectable() {
-        // Arrange
+
         when(buttonMock.isSelectable()).thenReturn(false);
 
-        // Act
+
         controller.update(gameMock, Command.SELECT);
 
-        // Assert
+
         verify(buttonMock, never()).getName();
         verify(gameMock, never()).goToPreviousState();
         verify(gameMock, never()).setState(any());
@@ -75,34 +74,30 @@ class SaveBeforeMenuControllerTest {
 
     @Test
     void testSelectOptionNo() {
-        // Arrange
+
         when(buttonMock.isSelectable()).thenReturn(true);
-        // Simula botão "NO" (ex: "NO, STAY HERE")
+
         when(buttonMock.getName()).thenReturn("NO, STAY HERE");
 
-        // Act
         controller.update(gameMock, Command.SELECT);
 
-        // Assert
-        verify(gameMock).goToPreviousState(); // Volta ao jogo
+        verify(gameMock).goToPreviousState();
         verify(gameMock, never()).setState(any());
     }
 
     @Test
     void testSelectOptionLeaveWithoutSaving() {
-        // Arrange
+
         when(buttonMock.isSelectable()).thenReturn(true);
-        // Simula botão "WITHOUT" (ex: "LEAVE WITHOUT SAVING")
+
         when(buttonMock.getName()).thenReturn("LEAVE WITHOUT SAVING");
 
-        // Act
+
         controller.update(gameMock, Command.SELECT);
 
-        // Assert
-        // Verifica se mudou para o TitleMenuState
+
         verify(gameMock).setState(any(TitleMenuState.class));
 
-        // Garante que não voltou para trás
         verify(gameMock, never()).goToPreviousState();
     }
 }

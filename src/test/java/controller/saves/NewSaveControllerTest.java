@@ -18,10 +18,9 @@ import static org.mockito.Mockito.*;
 class NewSaveControllerTest {
 
     @Mock
-    private NewSave modelMock; // O modelo (NewSave)
+    private NewSave modelMock;
     @Mock
-    private Game gameMock;     // O jogo
-
+    private Game gameMock;
     private NewSaveController controller;
 
     @BeforeEach
@@ -31,72 +30,60 @@ class NewSaveControllerTest {
 
     @Test
     void testBackspaceRemovesChar() {
-        // Act
         controller.update(gameMock, Command.BACKSPACE);
 
-        // Assert
         verify(modelMock).removeLastChar();
     }
 
     @Test
     void testCloseGame() {
-        // Act
+
         controller.update(gameMock, Command.CLOSE_GAME);
 
-        // Assert
         verify(gameMock).setState(null);
     }
 
     @Test
     void testSelectWithInvalidName() {
-        // Arrange
-        // Simulamos que o nome escrito NÃO é válido (ex: vazio)
+
         when(modelMock.isValid()).thenReturn(false);
 
-        // Act
         controller.update(gameMock, Command.SELECT);
 
-        // Assert
-        verify(modelMock).isValid(); // Verificou a validade
-        verify(modelMock, never()).getName(); // Não tentou ir buscar o nome
-        verify(gameMock, never()).setState(any()); // Não mudou o estado do jogo
+
+        verify(modelMock).isValid();
+        verify(modelMock, never()).getName();
+        verify(gameMock, never()).setState(any());
     }
 
-    // --- TESTES DE ESCRITA (onCharTyped) ---
 
     @Test
     void testTypeValidCharacters() {
-        // Testar Letra
+
         controller.onCharTyped('a');
         verify(modelMock).addChar('a');
 
-        // Testar Número
+
         controller.onCharTyped('1');
         verify(modelMock).addChar('1');
 
-        // Testar Underscore
+
         controller.onCharTyped('_');
         verify(modelMock).addChar('_');
 
-        // Testar Hífen
+
         controller.onCharTyped('-');
         verify(modelMock).addChar('-');
     }
 
     @Test
     void testTypeInvalidCharacters() {
-        // Act - Tentar escrever caracteres proibidos
+
         controller.onCharTyped('@');
-        controller.onCharTyped(' '); // Espaço
+        controller.onCharTyped(' ');
         controller.onCharTyped('?');
         controller.onCharTyped('/');
 
-        // Assert - O addChar NUNCA deve ser chamado para estes caracteres
-        // (Nota: como chamámos addChar nos testes anteriores, usamos clearInvocations
-        // ou criamos um verify(..., never()) específico para qualquer char)
-
-        // A forma mais limpa neste contexto é verificar que para estes inputs, nada acontece:
-        // Resetamos o mock para garantir que contagens anteriores não interferem
         reset(modelMock);
 
         controller.onCharTyped('?');

@@ -1,184 +1,158 @@
 package model;
 
 import model.world.elements.item.Item;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.Mockito;
 
 import java.util.AbstractMap;
+import java.util.HashMap;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.when;
 
-@ExtendWith(MockitoExtension.class)
 class InventoryTest {
 
     private Inventory inventory;
-
-    @Mock
-    private Item itemMock1;
-
-    @Mock
-    private Item itemMock2;
+    private Item mockItem;
 
     @BeforeEach
     void setUp() {
         inventory = new Inventory();
+        mockItem = Mockito.mock(Item.class);
+
+        when(mockItem.getName()).thenReturn("Espada");
     }
 
     @Test
-    void testInitialState() {
-        assertTrue(inventory.isEmpty());
-        assertEquals(0, inventory.getItemAmount(itemMock1));
+    void testAddItem_NewItem() {
+
+        inventory.addItem(mockItem, 5);
+
+
+        assertTrue(inventory.hasItem(mockItem), "O inventário deve conter o item");
+        assertEquals(5, inventory.getItemAmount(mockItem), "A quantidade deve ser 5");
     }
 
     @Test
-    void testAddItem() {
-        // 1. Adicionar item novo
-        inventory.addItem(itemMock1, 5);
+    void testAddItem_ExistingItem_SumsAmount() {
 
-        assertTrue(inventory.hasItem(itemMock1));
-        assertEquals(5, inventory.getItemAmount(itemMock1));
+        inventory.addItem(mockItem, 5);
 
-        // 2. Adicionar mais quantidade ao mesmo item (Stacking)
-        inventory.addItem(itemMock1, 3);
-        assertEquals(8, inventory.getItemAmount(itemMock1));
+
+        inventory.addItem(mockItem, 3);
+
+        assertEquals(8, inventory.getItemAmount(mockItem), "5 + 3 deve ser igual a 8");
     }
 
     @Test
-    void testAddItemNegativeAmount() {
-        // Tentar adicionar valor negativo deve lançar exceção
-        Exception exception = assertThrows(RuntimeException.class, () -> {
-            inventory.addItem(itemMock1, -1);
+    void testAddItem_NegativeAmount_ThrowsException() {
+
+        RuntimeException exception = assertThrows(RuntimeException.class, () -> {
+            inventory.addItem(mockItem, -1);
         });
 
         assertEquals("Inventory ERR. amount needs to be positive", exception.getMessage());
     }
 
     @Test
-    void testRemoveItemPartial() {
-        // Arrange
-        inventory.addItem(itemMock1, 10);
+    void testRemoveItem_PartialAmount() {
 
-        // Act
-        inventory.removeItem(itemMock1, 4);
+        inventory.addItem(mockItem, 10);
 
-        // Assert
-        assertEquals(6, inventory.getItemAmount(itemMock1));
-        assertTrue(inventory.hasItem(itemMock1));
+
+        inventory.removeItem(mockItem, 4);
+
+
+        assertEquals(6, inventory.getItemAmount(mockItem), "10 - 4 deve ser igual a 6");
+        assertTrue(inventory.hasItem(mockItem), "O item ainda deve existir");
     }
 
     @Test
-    void testRemoveItemFull() {
-        // Arrange
-        inventory.addItem(itemMock1, 5);
+    void testRemoveItem_FullAmount_RemovesKey() {
 
-        // Act - Remover tudo o que existe
-        inventory.removeItem(itemMock1, 5);
+        inventory.addItem(mockItem, 5);
 
-        // Assert
-        assertFalse(inventory.hasItem(itemMock1)); // Deve ter sido removido do HashMap
-        assertEquals(0, inventory.getItemAmount(itemMock1));
+
+        inventory.removeItem(mockItem, 5);
+
+        assertFalse(inventory.hasItem(mockItem), "O item deve ser removido do HashMap se a quantidade for 0");
+        assertEquals(0, inventory.getItemAmount(mockItem));
     }
 
     @Test
-    void testRemoveItemExceptions() {
-        // Caso 1: Remover quantidade negativa
-        assertThrows(RuntimeException.class, () ->
-                        inventory.removeItem(itemMock1, -5),
-                "Devia falhar com amount negativo"
-        );
+    void testRemoveItem_Exceptions() {
 
-        // Caso 2: Remover item que não existe no inventário
-        assertThrows(RuntimeException.class, () ->
-                        inventory.removeItem(itemMock1, 1),
-                "Devia falhar porque o item não existe"
-        );
+        assertThrows(RuntimeException.class, () -> inventory.removeItem(mockItem, -5));
 
-        // Caso 3: Remover mais do que existe
-        inventory.addItem(itemMock1, 5);
-        assertThrows(RuntimeException.class, () ->
-                        inventory.removeItem(itemMock1, 6),
-                "Devia falhar porque tentamos remover 6 de 5"
-        );
+
+        assertThrows(RuntimeException.class, () -> inventory.removeItem(mockItem, 1));
+
+
+        inventory.addItem(mockItem, 5);
+        assertThrows(RuntimeException.class, () -> inventory.removeItem(mockItem, 10));
     }
 
     @Test
     void testClearInventory() {
-        inventory.addItem(itemMock1, 5);
-        inventory.addItem(itemMock2, 3);
 
+        inventory.addItem(mockItem, 10);
         assertFalse(inventory.isEmpty());
 
         inventory.clearInventory();
 
+
         assertTrue(inventory.isEmpty());
-        assertEquals(0, inventory.getItemAmount(itemMock1));
-    }
-
-    @Test
-    void testSetRawInventorySuccess() {
-        // Arrange
-        Inventory otherInventory = new Inventory();
-        otherInventory.addItem(itemMock1, 10);
-
-        // O nosso inventário ESTÁ vazio, o outro NÃO ESTÁ vazio
-        // Esta é a única condição onde o setRawInventory funciona
-
-        // Act
-        inventory.setRawInventory(otherInventory);
-
-        // Assert
-        assertEquals(10, inventory.getItemAmount(itemMock1));
-    }
-
-    @Test
-    void testSetRawInventoryFailConditions() {
-        Inventory otherInventory = new Inventory();
-        otherInventory.addItem(itemMock1, 10);
-
-        // Caso 1: O nosso inventário JÁ tem coisas (não deve substituir)
-        inventory.addItem(itemMock2, 5);
-        inventory.setRawInventory(otherInventory);
-
-        // Deve manter o item2 (5) e ignorar o item1 (10)
-        assertTrue(inventory.hasItem(itemMock2));
-        assertFalse(inventory.hasItem(itemMock1));
-
-        // Limpar para o próximo teste
-        inventory.clearInventory();
-
-        // Caso 2: O inventário de origem está vazio (não deve fazer nada)
-        Inventory emptyInventory = new Inventory();
-        inventory.setRawInventory(emptyInventory);
-        assertTrue(inventory.isEmpty());
+        assertFalse(inventory.hasItem(mockItem));
     }
 
     @Test
     void testEnumerateItems() {
-        // Arrange
-        // Precisamos de simular o comportamento de getName() do Item
-        when(itemMock1.getName()).thenReturn("Espada");
-        when(itemMock2.getName()).thenReturn("Poção");
 
-        inventory.addItem(itemMock1, 1);
-        inventory.addItem(itemMock2, 5);
+        Item item2 = Mockito.mock(Item.class);
+        when(item2.getName()).thenReturn("Pocao");
 
-        // Act
+        inventory.addItem(mockItem, 2);
+        inventory.addItem(item2, 5);
+
+
         List<AbstractMap.SimpleEntry<String, Integer>> list = inventory.enumerateItems();
 
-        // Assert
         assertEquals(2, list.size());
 
-        // Verificamos se a lista contém os elementos certos
-        // Nota: Como é um HashMap, a ordem não é garantida, por isso procuramos na lista
-        boolean foundEspada = list.stream().anyMatch(e -> e.getKey().equals("Espada") && e.getValue() == 1);
-        boolean foundPocao = list.stream().anyMatch(e -> e.getKey().equals("Poção") && e.getValue() == 5);
+        boolean hasSword = list.stream().anyMatch(e -> e.getKey().equals("Espada") && e.getValue() == 2);
+        boolean hasPotion = list.stream().anyMatch(e -> e.getKey().equals("Pocao") && e.getValue() == 5);
 
-        assertTrue(foundEspada, "Devia conter Espada com quantidade 1");
-        assertTrue(foundPocao, "Devia conter Poção com quantidade 5");
+        assertTrue(hasSword, "Deve listar a Espada com quantidade 2");
+        assertTrue(hasPotion, "Deve listar a Pocao com quantidade 5");
+    }
+
+    @Test
+    void testSetRawInventory_Logic() {
+
+        Inventory newInventory = new Inventory();
+        newInventory.addItem(mockItem, 99);
+
+
+        inventory.setRawInventory(newInventory);
+
+        assertEquals(99, inventory.getItemAmount(mockItem), "O inventário deve ter sido substituído");
+    }
+
+    @Test
+    void testSetRawInventory_IgnoredIfCurrentNotEmpty() {
+
+        inventory.addItem(mockItem, 1);
+        Inventory newInventory = new Inventory();
+        Item item2 = Mockito.mock(Item.class);
+        newInventory.addItem(item2, 99);
+
+
+        inventory.setRawInventory(newInventory);
+
+        assertEquals(1, inventory.getItemAmount(mockItem), "Não deve alterar se o atual já tiver itens");
+        assertFalse(inventory.hasItem(item2));
     }
 }

@@ -41,27 +41,26 @@ class PauseMenuControllerTest {
     private OptionButton buttonMock;
 
     @Mock
-    private Screen screenMock; // <--- NOVO
+    private Screen screenMock;
 
 
     @Mock
-    private PlayerCharacter playerMock; // --- NOVO: Mock do Jogador ---
+    private PlayerCharacter playerMock;
 
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
 
-        // Configuração do GUI (que já tinhas)
+
         when(gameMock.getGui()).thenReturn(guiMock);
         when(guiMock.getScreen()).thenReturn(screenMock);
         when(screenMock.getTerminalSize()).thenReturn(new TerminalSize(50, 50));
 
         when(menuMock.getSelectedButton()).thenReturn(buttonMock);
 
-        // --- NOVO: Configurar o World para devolver o Player ---
+
         when(worldMock.getPlayer()).thenReturn(playerMock);
 
-        // --- NOVO: Configurar o Player para ter vida (caso seja necessário no construtor) ---
         when(playerMock.getHealth()).thenReturn(100);
 
         controller = new PauseMenuController(menuMock, worldMock);
@@ -88,64 +87,56 @@ class PauseMenuControllerTest {
 
     @Test
     void testSelectResume() {
-        // Simular botão "RESUME"
+
         when(buttonMock.getName()).thenReturn("RESUME");
 
         controller.update(gameMock, Command.SELECT);
 
-        // Deve voltar para o PlayingState
         verify(gameMock).setState(any(PlayingState.class));
     }
 
     @Test
     void testSelectTitleMenu() {
-        // Simular botão "TITLE MENU"
+
         when(buttonMock.getName()).thenReturn("TITLE MENU");
 
         controller.update(gameMock, Command.SELECT);
 
-        // Deve ir para o estado de "Guardar antes de ir ao Menu"
+
         verify(gameMock).setState(any(SaveBeforeMenuState.class));
     }
 
     @Test
     void testSelectExitButton() {
-        // Simular botão "EXIT" (Nota: no teu código há "EXIT" e "SAVE AND EXIT")
+
         when(buttonMock.getName()).thenReturn("EXIT");
 
         controller.update(gameMock, Command.SELECT);
 
-        // Deve ir para o estado de "Guardar antes de Fechar"
         verify(gameMock).setState(any(SaveBeforeCloseState.class));
     }
 
     @Test
     void testForceCloseGame() {
-        // Se clicar no X da janela ou Alt+F4
+
         controller.update(gameMock, Command.CLOSE_GAME);
 
-        // Deve ir para o estado de "Guardar antes de Fechar"
+
         verify(gameMock).setState(any(SaveBeforeCloseState.class));
     }
 
     @Test
     void testSelectSaveAndExit() {
-        /* * NOTA: Testar "SAVE AND EXIT" é complexo porque o teu código faz:
-         * "new SavesParser().writeSave(save)"
-         * Isto tenta escrever um ficheiro real no disco.
-         * * O teste abaixo garante apenas que o controlador pede o Save ao jogo,
-         * o que indica que entrou no bloco if correto.
-         */
+
 
         when(buttonMock.getName()).thenReturn("SAVE AND EXIT");
 
         try {
             controller.update(gameMock, Command.SELECT);
         } catch (RuntimeException e) {
-            // Ignoramos erros de IO/Parsing pois não queremos testar a escrita de ficheiros aqui
+
         }
 
-        // Verificamos se ele tentou ir buscar o Save para o guardar
         verify(gameMock).getSave();
     }
 }

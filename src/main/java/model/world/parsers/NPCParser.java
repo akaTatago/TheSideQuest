@@ -121,6 +121,6 @@ public class NPCParser {
         if (Objects.equals(string, "ZOMBIE"))     return EnemyType.ZOMBIE;
         if (Objects.equals(string, "SCOUT"))     return EnemyType.SCOUT;
 
-        return EnemyType.ZOMBIE; // fixme
+        return EnemyType.ZOMBIE;
     }
 }

@@ -21,17 +21,16 @@ public class LockedDoor extends Obstacle {
         opened = false; // Default state
     }
 
-//    // Other constructor
-//    public LockedDoor(int x, int y, Item key, boolean opened) {
-//        super(x, y, new Sprite());
-//
-//        TextColor color = colorFromKey(key);
-//        setSprite(new Sprite("▓", color, null, true, false));
-//        spriteOpened = new Sprite("░", color, null, false, false);
-//
-//        this.key = key;
-//        this.opened = opened;
-//    }
+    public LockedDoor(int x, int y, Item key, boolean opened) {
+        super(x, y, new Sprite());
+
+        TextColor color = colorFromKey(key);
+        setSprite(new Sprite("▓", color, null, true, false));
+        spriteOpened = new Sprite("░", color, null, false, false);
+
+        this.key = key;
+        this.opened = opened;
+    }
 
     private static TextColor colorFromKey(Item key) {
         String name = key.getName();

@@ -8,7 +8,7 @@ import model.world.elements.npc.NPC;
 public class NPCViewer implements ElementViewer<NPC> {
 
     @Override
-    public void draw(NPC npc, TextGraphics graphics) {// fixme copied/adapted from player just to 'test'
+    public void draw(NPC npc, TextGraphics graphics) {
         graphics.setForegroundColor(npc.getSprite().getColor());
 
         if(npc.getSprite().isBold()){
@@ -22,5 +22,3 @@ public class NPCViewer implements ElementViewer<NPC> {
         graphics.clearModifiers();
     }
 }
-
-

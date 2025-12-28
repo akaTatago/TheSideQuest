@@ -9,15 +9,12 @@ import model.world.elements.item.Item;
 import model.world.elements.obstacles.LockedDoor;
 import model.world.elements.npc.NPC;
 import model.world.elements.obstacles.Obstacle;
-import model.world.elements.obstacles.Wall;
-import model.world.elements.obstacles.Water;
 import model.world.Room;
 import viewer.elements.EnemyViewer;
 import viewer.elements.ItemViewer;
 import viewer.elements.obstacles.LockedDoorViewer;
 import viewer.elements.NPCViewer;
-import viewer.elements.obstacles.WallViewer;
-import viewer.elements.obstacles.WaterViewer;
+import viewer.elements.obstacles.ObstacleViewer;
 
 public class RoomViewer {
     private final Room room;
@@ -31,16 +28,15 @@ public class RoomViewer {
         graphics.setBackgroundColor(TextColor.Factory.fromString("#FFFFFF"));
         graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(room.getWidth(), room.getHeight()), ' ');
 
+        ObstacleViewer obsViewer = new ObstacleViewer();
+        LockedDoorViewer lockedDoorViewer = new LockedDoorViewer();
 
         for (Obstacle obs : room.getObstacles()) {
-            if (obs instanceof Wall) {
-                new WallViewer().draw((Wall) obs, graphics);
+            if (obs instanceof LockedDoor) {
+                  lockedDoorViewer.draw(obs, graphics);
             }
-            else if (obs instanceof Water) {                                  //draw obstacles
-                new WaterViewer().draw((Water) obs, graphics);
-            }
-            else if (obs instanceof LockedDoor) {
-                new LockedDoorViewer().draw((LockedDoor) obs, graphics);
+            else{
+                obsViewer.draw(obs, graphics);
             }
         }
 

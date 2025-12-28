@@ -17,7 +17,6 @@ import java.io.IOException;
 
 public class PauseMenuController extends Controller<PauseMenu> {
     private final World world;
-    private Save save;
 
     public PauseMenuController(PauseMenu menu, World world) {
         super(menu);

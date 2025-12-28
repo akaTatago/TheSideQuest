@@ -9,11 +9,9 @@ import model.world.World;
 import states.saves.SaveBeforeCloseState;
 
 public class QuestsLogController extends Controller<QuestsLog> {
-    private final World world;
 
     public QuestsLogController(QuestsLog menu, World world) {
         super(menu);
-        this.world = world;
     }
 
     public void update(Game game, Command command) {

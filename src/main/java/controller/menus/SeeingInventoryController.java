@@ -9,11 +9,9 @@ import model.world.World;
 import states.saves.SaveBeforeCloseState;
 
 public class SeeingInventoryController extends Controller<SeeingInventory> {
-    private final World world;
 
     public SeeingInventoryController(SeeingInventory menu, World world) {
         super(menu);
-        this.world = world;
     }
 
     @Override

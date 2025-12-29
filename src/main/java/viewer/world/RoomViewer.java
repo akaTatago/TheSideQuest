@@ -25,7 +25,7 @@ public class RoomViewer {
 
     public void draw(TextGraphics graphics) {
         // fundo branco
-        graphics.setBackgroundColor(TextColor.Factory.fromString("#FFFFFF"));
+        graphics.setBackgroundColor(TextColor.Factory.fromString("#FDF6E3"));
         graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(room.getWidth(), room.getHeight()), ' ');
 
         ObstacleViewer obsViewer = new ObstacleViewer();

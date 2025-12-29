@@ -86,7 +86,7 @@ public class World {
         }
 
         this.currentRoomX = 0;
-        this.currentRoomY = 0;
+        this.currentRoomY = 1;
         if (!save.isEmpty()) {
             this.currentRoomX = save.getRoomID().getX();
             this.currentRoomY = save.getRoomID().getY();

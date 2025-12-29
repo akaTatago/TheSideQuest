@@ -76,7 +76,7 @@ To simplify this logic, we decided to implement the State Pattern. This pattern 
 The following diagram illustrates how our implementation of the State pattern is structured:
 
 <p align="center" justify="center">
-  <img src="images/State.png"/>
+  <img src="images/States.png"/>
 </p>
 <p align="center">
   <b><i>Fig 3. State UML Diagram</i></b>
@@ -107,10 +107,10 @@ The loop is implemented in the `Game` class, inside the `run()` method. It uses 
 An explanation is also provided in the following diagram:
 
 <p align="center" justify="center">
-  <img src="images/GL.png"/>
+  <img src="images/GameLoop.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 4. GAME LOOP DIAGRAM</i></b>
+  <b><i>Fig 4. Game Loop UML Diagram</i></b>
 </p>
 
 The classes can be found in the following files:
@@ -130,10 +130,10 @@ To avoid this problem, we used the Strategy pattern to define a family of distin
 Every Enemy object has a MoveStrategy field that independently calculates its next movement, as shown in the following diagram:
 
 <p align="center" justify="center">
-  <img src="images/ES.png"/>
+  <img src="images/Strategy.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 5. ENEMY STRATEGY DIAGRAM</i></b>
+  <b><i>Fig 5. Enemy Strategy UML Diagram</i></b>
 </p>
 
 The classes can be found in the following files:
@@ -155,10 +155,10 @@ To simplify this process, we used the Factory Method pattern as a way to encapsu
 NPC, Item, and Enemy object creation is made by a separate factory class that has a method that receives the object specifications as parameters and returns the desired object. An explanation is also provided in the following diagram:
 
 <p align="center" justify="center">
-  <img src="images/State.png"/>
+  <img src="images/Factory.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 6. NPC, ITEM AND ENEMY FACTORY DIAGRAM</i></b>
+  <b><i>Fig 6. Factory Method UML DIAGRAM</i></b>
 </p>
 
 The classes can be found in the following files:
@@ -196,7 +196,7 @@ The **Facade Patterns** pattern allow us to define a simplified interface of a c
 #### Implementation
 In our code the GUI class initializes the screen, font and terminal used by the Lanterna so the rest of the game doesn't need to deal with it.
 
-The classe can be found in the following files:
+The class can be found in the following files:
 - [GUI Class](../src/main/java/game/GUI.java)
 
 #### Consequences

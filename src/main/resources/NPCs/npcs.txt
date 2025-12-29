@@ -1,2 +1,3 @@
-hunt_npc:N,#a815b3:2,1:110,10:HuntQuest:Kill 3 zombies:Kill 3 zombies in the room bellow:UNASSIGNED:magenta key,1:ZOMBIE,3
-collect_npc:M,#a815b3:0,1:12,12:FindQuest:Collect 5 coins:Get 5 of the coins scattered around the world:UNASSIGNED:long sword,1:coin,5
+Toino:A,#6c71c4:2,1:110,10:HuntQuest:Kill 10 zombies:Kill a total of 10 zombies:UNASSIGNED:long sword,1:ZOMBIE,10
+Tatago:T,#6c71c4:1,2:12,12:FindQuest:Collect 15 coins:Get 15 of the coins scattered around the world:UNASSIGNED:red key,1:coin,15
+Neto:N,#6c71c4:0,2:110,10:HuntQuest:Kill 5 scouts:Kill a total of 5 scout enemies:UNASSIGNED:green key,1:SCOUT,5

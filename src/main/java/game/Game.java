@@ -85,7 +85,6 @@ public class Game implements Runnable{
         return save != null;
     }
 
-    //fixme this one might never be used. check later!
     public void clearSave() {
         this.save = null;
     }

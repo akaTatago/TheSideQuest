@@ -10,7 +10,7 @@ import model.world.elements.player.SwordAttack;
 
 public class SwordAttackViewer {
     public void draw(SwordAttack attack, PlayerCharacter player, TextGraphics graphics) {
-        graphics.setForegroundColor(TextColor.ANSI.RED);
+        graphics.setForegroundColor(TextColor.Factory.fromString("#DC322F"));
         graphics.enableModifiers(SGR.BOLD);
 
         for (Position pos : attack.getAffectedPositions()) {

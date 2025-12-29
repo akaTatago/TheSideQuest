@@ -7,7 +7,7 @@ public class ItemFactory {
     public static Item createItem(char code, int x, int y) {
         switch (code) {
             case 'C':
-                return new Item(x, y, "coin", new Sprite("C", "#FFD700"));
+                return new Item(x, y, "coin", new Sprite("C", "#B58900"));
 
             case 'K':
                 return new Item(x, y, "key", new Sprite("K", "#15b32d"));

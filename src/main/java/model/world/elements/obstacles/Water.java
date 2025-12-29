@@ -6,6 +6,6 @@ public class Water extends Obstacle {
 
     // Constructor
     public Water(int x, int y) {
-        super(x, y, new Sprite("█", "#0000FF", null, true, false));
+        super(x, y, new Sprite("█", "#2AA198", null, true, false));
     }
 }

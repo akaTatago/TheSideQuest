@@ -6,6 +6,6 @@ public class Wall extends Obstacle {
 
     // Constructor
     public Wall(int x, int y) {
-        super(x, y, new Sprite("█", "#FF0000", null, true, false));
+        super(x, y, new Sprite("█", "#586E75", null, true, false));
     }
 }

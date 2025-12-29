@@ -117,6 +117,7 @@ public class SavesParser {
                 bw.write(id);
                 bw.newLine();
             }
+            bw.newLine();
 
             if (save.hasActiveQuest()) {
                 Save.ActiveQuestData aq = save.getActiveQuest();

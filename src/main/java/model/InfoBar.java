@@ -5,10 +5,16 @@ import model.quests.Quest;
 public class InfoBar {
     private int health;
     private Quest quest;
+    private boolean hasLongSword;
 
-    public InfoBar(int health, Quest quest) {
+    public InfoBar(int health, Quest quest, boolean hasLongSword) {
         this.health = health;
         this.quest = quest;
+        this.hasLongSword = hasLongSword;
+    }
+
+    public InfoBar(int health, Quest quest) {
+        this(health, quest, false);
     }
 
     public InfoBar(int health) {
@@ -22,5 +28,12 @@ public class InfoBar {
     public void setQuest(Quest quest) { this.quest = quest; }
     public void clearQuest() {
         this.quest = null;
+    }
+
+    public boolean hasLongSword() {
+        return hasLongSword;
+    }
+    public void setHasLongSword(boolean hasLongSword) {
+        this.hasLongSword = hasLongSword;
     }
 }

@@ -25,16 +25,24 @@ public class InfoBarViewer extends Viewer<InfoBar> {
     @Override
     protected void drawElements(GUI gui) {
         TextGraphics tg = gui.getScreen().newTextGraphics();
+        int spacer = 0;
 
         tg.setBackgroundColor(TextColor.ANSI.BLACK);
         tg.fillRectangle(new TerminalPosition(0, startRow), new TerminalSize(width, height), ' ');
 
         tg.setForegroundColor(TextColor.ANSI.WHITE);
-        tg.putString(1, startRow, "Health: " + getModel().getHealth());
+        tg.putString(1, startRow + spacer, "Health: " + getModel().getHealth());
+        spacer++;
 
         Quest quest = getModel().getQuest();
         if (quest != null) {
-            tg.putString(1, startRow + 1, quest.toString());
+            tg.putString(1, startRow + spacer, quest.toString());
+            spacer++;
+        }
+
+        if (getModel().hasLongSword()) {
+            tg.putString(1, startRow + spacer, "Long Sword equipped: double range!");
+            spacer++;
         }
     }
 }

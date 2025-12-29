@@ -57,6 +57,7 @@ public class QuestsLogState extends State<QuestsLog> {
             if (c == 'w') return Command.UP;
             if (c == 's') return Command.DOWN;
             if (c == 'z') return Command.SELECT;
+            if (c == 'b' || c == 'j') return Command.BACK;
         }
         return super.getCommand(key);
     }

@@ -83,8 +83,8 @@ public class WorldController extends Controller<World> {
     }
 
     public void changeState(Game game, Command command) {
-        if(getModel().getPlayer().getHealth() <= 0) {
-            game.setState(new GameOverState());
+        if(getModel().getPlayer().getHealth() == 0) {
+            game.clearAndSetState(new GameOverState());
         }
 
         if (command == Command.CLOSE_GAME || command == Command.FORCE_CLOSE_GAME) {

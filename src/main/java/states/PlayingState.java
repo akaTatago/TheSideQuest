@@ -30,7 +30,7 @@ public class PlayingState extends State<World> {
         this.worldController = new WorldController(world);
         this.worldViewer = new WorldViewer(world);
 
-        this.infoBar = new InfoBar(world.getPlayer().getHealth(), "NO QUESTS");
+        this.infoBar = new InfoBar(world.getPlayer().getHealth());
         this.infoController = new InfoBarController(infoBar, world.getPlayer());
         this.infoViewer = new InfoBarViewer(infoBar, gui.getRows()-8, gui.getColumns(), 8);
     }

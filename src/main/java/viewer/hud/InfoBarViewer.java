@@ -6,6 +6,8 @@ import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import game.GUI;
 import model.InfoBar;
+import model.quests.Quest;
+import model.quests.QuestState;
 import viewer.Viewer;
 
 public class InfoBarViewer extends Viewer<InfoBar> {
@@ -28,6 +30,11 @@ public class InfoBarViewer extends Viewer<InfoBar> {
         tg.fillRectangle(new TerminalPosition(0, startRow), new TerminalSize(width, height), ' ');
 
         tg.setForegroundColor(TextColor.ANSI.WHITE);
-        tg.putString(1, startRow, "Health: " + getModel().getHealth() + " | Quest: " + getModel().getQuest());
+        tg.putString(1, startRow, "Health: " + getModel().getHealth());
+
+        Quest quest = getModel().getQuest();
+        if (quest != null) {
+            tg.putString(1, startRow + 1, quest.toString());
+        }
     }
 }

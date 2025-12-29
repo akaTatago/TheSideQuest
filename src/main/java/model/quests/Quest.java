@@ -97,4 +97,28 @@ public class Quest {
         }
         return false;
     }
+
+    @Override
+    public String toString() {
+        return "Quest: " + objective() + ".";
+    }
+
+    public String objective() {
+        if (currentState == QuestState.UNASSIGNED)
+            return "The quest was not assigned yet.";
+
+        if (currentState == QuestState.IN_PROGRESS)
+            return title;
+
+        if (currentState == QuestState.CLAIM_REWARD)
+            return "Claim your reward with " + ownerName + "!";
+
+        if (currentState == QuestState.TALK_TO_NPC)
+            return "Go talk with " + ownerName + ".";
+
+        if (currentState == QuestState.COMPLETED)
+            return "The quest has been completed.";
+
+        return "err?";
+    }
 }

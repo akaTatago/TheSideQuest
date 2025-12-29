@@ -57,8 +57,16 @@ public class HuntQuest extends Quest {
     }
 
     @Override
+    public String objective() {
+        return number + "x " + enemyType + (number > 1 ? "S" : "");
+    }
+
+    @Override
     public String toString() {
-        return number + "x " + enemyType;
+        if (number > 0)
+            return "HuntQuest: Kill " + number + " " + enemyType + (number > 1 ? "S" : "") + ".";
+        else
+            return "HuntQuest: " + super.objective();
     }
 
     @Override

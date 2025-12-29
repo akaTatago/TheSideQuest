@@ -20,8 +20,12 @@ public class Reward {
     }
 
     @Override
-    public boolean equals(Object obj) { // fixme might not be used
-        return obj instanceof Reward
-                reward && (reward.amount == amount && reward.item == item);
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj instanceof Reward reward) {
+            return reward.amount == this.amount &&
+                    reward.item.equals(this.item);
+        }
+        return false;
     }
 }

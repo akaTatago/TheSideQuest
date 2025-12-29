@@ -22,9 +22,8 @@ class WaterTest {
         Assertions.assertNotNull(water.getSprite(), "A água deve ter um sprite");
         Assertions.assertEquals("█", water.getSprite().getSymbol());
 
-        TextColor expectedColor = TextColor.Factory.fromString("#0000FF");
-        Assertions.assertEquals(expectedColor, water.getSprite().getColor(),
-                "A cor da água deve ser azul (#0000FF)");
+        TextColor expectedColor = TextColor.Factory.fromString("#2AA198");
+        Assertions.assertEquals(expectedColor, water.getSprite().getColor());
     }
 
     @Test

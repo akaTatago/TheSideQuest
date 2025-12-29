@@ -22,7 +22,7 @@ class ItemFactoryTest {
 
         Assertions.assertEquals("C", item.getSprite().getSymbol());
 
-        TextColor expectedColor = TextColor.Factory.fromString("#FFD700");
+        TextColor expectedColor = TextColor.Factory.fromString("#B58900");
         Assertions.assertEquals(expectedColor, item.getSprite().getColor());
     }
 

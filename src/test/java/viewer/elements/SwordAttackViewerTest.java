@@ -44,7 +44,7 @@ class SwordAttackViewerTest {
         viewer.draw(mockAttack, mockPlayer, mockTg);
 
 
-        verify(mockTg).setForegroundColor(TextColor.ANSI.RED);
+        verify(mockTg).setForegroundColor(TextColor.Factory.fromString("#DC322F"));
         verify(mockTg).enableModifiers(SGR.BOLD);
 
         verify(mockTg).putString(eq(new TerminalPosition(11, 10)), eq("-"));

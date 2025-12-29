@@ -66,7 +66,7 @@ class EnemyTest {
         ArgumentCaptor<TextColor> colorCaptor = ArgumentCaptor.forClass(TextColor.class);
         verify(mockSprite).setColor(colorCaptor.capture());
 
-        TextColor expected = TextColor.Factory.fromString("#A3C940");
+        TextColor expected = TextColor.Factory.fromString("#859900");
         Assertions.assertEquals(expected, colorCaptor.getValue());
     }
 
@@ -79,7 +79,7 @@ class EnemyTest {
         ArgumentCaptor<TextColor> colorCaptor = ArgumentCaptor.forClass(TextColor.class);
         verify(mockSprite).setColor(colorCaptor.capture());
 
-        TextColor expected = TextColor.Factory.fromString("#FFA500");
+        TextColor expected = TextColor.Factory.fromString("#B58900");
         Assertions.assertEquals(expected, colorCaptor.getValue());
     }
 
@@ -92,7 +92,7 @@ class EnemyTest {
         ArgumentCaptor<TextColor> colorCaptor = ArgumentCaptor.forClass(TextColor.class);
         verify(mockSprite).setColor(colorCaptor.capture());
 
-        TextColor expected = TextColor.Factory.fromString("#FF5733");
+        TextColor expected = TextColor.Factory.fromString("#DC322F");
         Assertions.assertEquals(expected, colorCaptor.getValue());
     }
 

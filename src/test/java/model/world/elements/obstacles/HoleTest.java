@@ -24,10 +24,9 @@ class HoleTest {
         Assertions.assertEquals("█", hole.getSprite().getSymbol());
 
 
-        TextColor expectedColor = TextColor.Factory.fromString("#000000");
+        TextColor expectedColor = TextColor.Factory.fromString("#B58900");
 
 
-        Assertions.assertEquals(expectedColor, hole.getSprite().getColor(),
-                "A cor deve ser preto (#000000)");
+        Assertions.assertEquals(expectedColor, hole.getSprite().getColor());
     }
 }

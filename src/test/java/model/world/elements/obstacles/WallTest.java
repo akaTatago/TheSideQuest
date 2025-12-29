@@ -22,9 +22,8 @@ class WallTest {
         Assertions.assertEquals("█", wall.getSprite().getSymbol());
 
 
-        TextColor expectedColor = TextColor.Factory.fromString("#FF0000");
-        Assertions.assertEquals(expectedColor, wall.getSprite().getColor(),
-                "A cor da parede deve ser vermelha (#FF0000)");
+        TextColor expectedColor = TextColor.Factory.fromString("#586E75");
+        Assertions.assertEquals(expectedColor, wall.getSprite().getColor());
     }
 
     @Test

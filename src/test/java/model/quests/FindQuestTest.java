@@ -5,7 +5,6 @@ import model.quests.FindQuest;
 import model.quests.QuestState;
 import model.quests.Reward;
 import model.world.elements.item.Item;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
@@ -24,7 +23,6 @@ class FindQuestTest {
     @Mock
     private Inventory inventoryMock;
 
-
     private final String TITLE = "Find Apple";
     private final String DESC = "Find 5 Apples";
     private final int TOTAL_AMOUNT = 5;
@@ -40,31 +38,33 @@ class FindQuestTest {
 
     @Test
     void testToString() {
-
         when(itemMock.getName()).thenReturn("Golden Apple");
         FindQuest quest = new FindQuest(TITLE, DESC, itemMock, 3);
 
-
-        assertEquals("3x Golden Apple", quest.toString());
+        assertEquals("FindQuest: Find 3 Golden Apples.", quest.toString());
     }
 
+    @Test
+    void testObjective() {
+        when(itemMock.getName()).thenReturn("Apple");
+        FindQuest quest = new FindQuest(TITLE, DESC, itemMock, 1);
+        assertEquals("1x Apple", quest.objective());
 
+        FindQuest questMultiple = new FindQuest(TITLE, DESC, itemMock, 2);
+        assertEquals("2x Apples", questMultiple.objective());
+    }
 
     @Test
     void testCollectedItemDecrementsAmount() {
-
         FindQuest quest = new FindQuest(TITLE, DESC, QuestState.IN_PROGRESS, itemMock, 5);
 
-
         quest.collectedItem();
-
 
         assertEquals(4, quest.getAmountLeft());
     }
 
     @Test
     void testCollectedItemIgnoredIfNotInProgress() {
-
         FindQuest quest = new FindQuest(TITLE, DESC, QuestState.UNASSIGNED, itemMock, 5);
 
         quest.collectedItem();
@@ -72,17 +72,12 @@ class FindQuestTest {
         assertEquals(5, quest.getAmountLeft());
     }
 
-
-
     @Test
     void testNextStateFromUnassignedWithFullInventory() {
-
         FindQuest quest = new FindQuest(TITLE, DESC, QuestState.UNASSIGNED, rewardMock, itemMock, 10);
-
         when(inventoryMock.getItemAmount(itemMock)).thenReturn(10);
 
         quest.nextState(inventoryMock);
-
 
         assertEquals(0, quest.getAmountLeft());
         assertEquals(QuestState.CLAIM_REWARD, quest.getCurrentState());
@@ -90,10 +85,7 @@ class FindQuestTest {
 
     @Test
     void testNextStateFromUnassignedWithPartialInventory() {
-
         FindQuest quest = new FindQuest(TITLE, DESC, QuestState.UNASSIGNED, itemMock, 10);
-
-
         when(inventoryMock.getItemAmount(itemMock)).thenReturn(4);
 
         quest.nextState(inventoryMock);
@@ -107,7 +99,6 @@ class FindQuestTest {
         FindQuest quest = new FindQuest(TITLE, DESC, QuestState.UNASSIGNED, itemMock, 5);
         when(inventoryMock.getItemAmount(itemMock)).thenReturn(0);
 
-
         quest.nextState(inventoryMock);
 
         assertEquals(5, quest.getAmountLeft());
@@ -116,19 +107,15 @@ class FindQuestTest {
 
     @Test
     void testNextStateFromInProgressToReward() {
-
         FindQuest quest = new FindQuest(TITLE, DESC, QuestState.IN_PROGRESS, rewardMock, itemMock, 0);
 
-
         quest.nextState(inventoryMock);
-
 
         assertEquals(QuestState.CLAIM_REWARD, quest.getCurrentState());
     }
 
     @Test
     void testNextStateFromInProgressToTalkToNPC() {
-
         FindQuest quest = new FindQuest(TITLE, DESC, QuestState.IN_PROGRESS, null, itemMock, 0);
 
         quest.nextState(inventoryMock);
@@ -138,7 +125,6 @@ class FindQuestTest {
 
     @Test
     void testNextStateFromClaimToCompleted() {
-
         FindQuest quest = new FindQuest(TITLE, DESC, QuestState.CLAIM_REWARD, rewardMock, itemMock, 0);
 
         quest.nextState(inventoryMock);

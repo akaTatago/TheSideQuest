@@ -154,7 +154,7 @@ public class RoomParser {
                         if (save.getOpenedDoors().contains(doorID)) {
                             door.setOpened(true);
                         }
-                        room.addObstacle(door);
+                        //room.addObstacle(door);
                         ld++;
                     }
 

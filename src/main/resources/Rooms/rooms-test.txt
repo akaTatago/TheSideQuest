@@ -1,0 +1,204 @@
+new room
+0,0
+extra
+
+key:name-magenta key
+
+end extra
+design
+ #######################################################################################################################
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                                                                      #
+#           Z                                                                                                          #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                           C                                          Z                               #
+#                                                                                                                      #
+#                                                                                                                      #
+#                            #######                                                                                   #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                                         K                            #
+#                                          Z                                                                           #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                                                                      #
+#                  C                 #################                                                                 #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                                             Z                        #
+#                                                                             C                                        #
+#                                                                                                                      #
+#                                              WWW                                                                     #
+#                 Z                            WWW                                                                     #
+#                                              WWW                                                                     #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                             C                                                        #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                             ##                                                       #
+#                                                            #                                                         #
+####################################################   #################################################################
+end room
+
+new room
+0,1
+extra
+
+lockedDoor:key-green key
+lockedDoor:key-red key
+key:name-red key
+
+end extra
+design
+####################################################   #################################################################
+#                                               #  K       #                                                           #
+#                                               #          L
+#                                               ####L#######                                                           #
+#           Z                                                                                                          #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                                      Z                               #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                          Z                                                                           #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                      HHHHH                                                           #
+#                                                      HHHHH                                                           #
+#                                                      HHHHHHHHHHH                            E                        #
+#                                                      HHHHHHHHHHH                                                     #
+#                                                                                                                      #
+#                                                                                                                      #
+#                 E                                                                                                    #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                      C                                               #
+#                                                                                                                      #
+#                                                                                                                      #
+#                      S                                                                                               #
+#                                                                                                                      #
+#                                                                                                                      #
+#                                                                                                                      #
+########################################################################################################################
+end room
+
+new room
+1,0
+extra
+
+key:name-black key
+key:name-red key
+key:name-green key
+key:name-yellow key
+key:name-blue key
+key:name-magenta key
+key:name-cyan key
+key:name-white key
+key:name-nonexistentcolor key
+
+end extra
+design
+KKKKKKKKK
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end room
+
+new room
+1,1
+design
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end room

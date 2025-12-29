@@ -2,6 +2,7 @@ package controller;
 
 import game.Game;
 import model.InfoBar;
+import model.world.elements.item.Item;
 import model.world.elements.player.PlayerCharacter;
 import model.enums.Command;
 import model.quests.Quest;
@@ -20,10 +21,12 @@ public class InfoBarController extends Controller<InfoBar> {
 
         Quest activeQuest = player.getActiveQuest();
         if (activeQuest != null) {
-            getModel().setQuest(activeQuest.getTitle());
+            getModel().setQuest(activeQuest);
         } else {
-            getModel().setQuest("NO QUESTS");
+            getModel().clearQuest();
         }
+
+        getModel().setHasLongSword(player.getInventory().hasItem(new Item("long sword")));
     }
 
 }

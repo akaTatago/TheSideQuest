@@ -16,26 +16,18 @@ import static org.mockito.Mockito.*;
 @MockitoSettings(strictness = Strictness.LENIENT)
 class HuntQuestTest {
 
-
     private EnemyType enemyTypeReal;
 
     @Mock
     private Reward rewardMock;
 
     private HuntQuest huntQuest;
-    private final String TITLE = "Caça";
-    private final String DESC = "Mata monstros";
+    private final String TITLE = "Hunt";
+    private final String DESC = "Kill monsters";
 
     @BeforeEach
     void setUp() {
-
-        if (EnemyType.values().length > 0) {
-            enemyTypeReal = EnemyType.values()[0];
-        } else {
-
-            enemyTypeReal = null;
-        }
-
+        enemyTypeReal = EnemyType.values().length > 0 ? EnemyType.values()[0] : null;
         huntQuest = new HuntQuest(TITLE, DESC, QuestState.IN_PROGRESS, rewardMock, enemyTypeReal, 5);
     }
 
@@ -51,56 +43,45 @@ class HuntQuestTest {
         huntQuest.setNumber(10);
         assertEquals(10, huntQuest.getAmountLeft());
 
-
         EnemyType[] allTypes = EnemyType.values();
-        EnemyType newType;
-
-        if (allTypes.length > 1) {
-            newType = allTypes[1];
-        } else {
-            newType = allTypes[0];
-        }
+        EnemyType newType = allTypes.length > 1 ? allTypes[1] : allTypes[0];
 
         huntQuest.setEnemyType(newType);
         assertEquals(newType, huntQuest.getEnemyType());
     }
 
     @Test
-    void testToString() {
+    void testToStringAndObjective() {
+        assertEquals("HuntQuest: Kill 5 " + enemyTypeReal + "S.", huntQuest.toString());
+        assertEquals("5x " + enemyTypeReal + "S", huntQuest.objective());
 
-        String expected = "5x " + enemyTypeReal.toString();
-
-        assertEquals(expected, huntQuest.toString());
+        HuntQuest singleQuest = new HuntQuest(TITLE, DESC, enemyTypeReal, 1);
+        assertEquals("HuntQuest: Kill 1 " + enemyTypeReal + ".", singleQuest.toString());
+        assertEquals("1x " + enemyTypeReal, singleQuest.objective());
     }
 
     @Test
     void testKilledEnemyDecrementsCounter() {
         huntQuest.killedEnemy();
-
         assertEquals(4, huntQuest.getAmountLeft());
         assertEquals(QuestState.IN_PROGRESS, huntQuest.getCurrentState());
     }
 
     @Test
     void testKilledEnemyCompletesQuest() {
-
         HuntQuest questOneLeft = new HuntQuest(TITLE, DESC, QuestState.IN_PROGRESS, rewardMock, enemyTypeReal, 1);
-
 
         questOneLeft.killedEnemy();
 
-
         assertEquals(0, questOneLeft.getAmountLeft());
-        assertNotEquals(QuestState.IN_PROGRESS, questOneLeft.getCurrentState());
+        assertEquals(QuestState.CLAIM_REWARD, questOneLeft.getCurrentState());
     }
 
     @Test
     void testKilledEnemyIgnoredIfInactive() {
-
         HuntQuest questUnassigned = new HuntQuest(TITLE, DESC, QuestState.UNASSIGNED, enemyTypeReal, 5);
         questUnassigned.killedEnemy();
         assertEquals(5, questUnassigned.getAmountLeft());
-
 
         HuntQuest questCompleted = new HuntQuest(TITLE, DESC, QuestState.COMPLETED, enemyTypeReal, 0);
         questCompleted.killedEnemy();
@@ -111,11 +92,13 @@ class HuntQuestTest {
     void testEquals() {
         assertEquals(huntQuest, huntQuest);
 
-
         HuntQuest otherQuest = new HuntQuest(TITLE, DESC, QuestState.IN_PROGRESS, rewardMock, enemyTypeReal, 10);
         assertNotEquals(huntQuest, otherQuest);
 
         assertNotEquals(huntQuest, null);
         assertNotEquals(huntQuest, "String");
+
+        HuntQuest sameQuest = new HuntQuest(TITLE, DESC, QuestState.IN_PROGRESS, rewardMock, enemyTypeReal, 5);
+        assertEquals(huntQuest, sameQuest);
     }
 }

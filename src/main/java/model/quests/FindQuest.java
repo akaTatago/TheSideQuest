@@ -71,7 +71,15 @@ public class FindQuest extends Quest {
     }
 
     @Override
+    public String objective() {
+        return amountLeft + "x " + item.getName() + (amountLeft > 1 ? "s" : "");
+    }
+
+    @Override
     public String toString() {
-        return amountLeft + "x " + item.getName();
+        if (amountLeft > 0)
+            return "FindQuest: Find " + amountLeft + " " + item.getName() + (amountLeft > 1 ? "s" : "") + ".";
+        else
+            return "FindQuest: " + super.objective();
     }
 }

@@ -2,75 +2,81 @@ package controller;
 
 import game.Game;
 import model.InfoBar;
-import model.world.elements.player.PlayerCharacter;
 import model.enums.Command;
 import model.quests.Quest;
+import model.world.elements.item.Item;
+import model.Inventory;
+import model.world.elements.player.PlayerCharacter;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
+import org.mockito.Mockito;
 
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 class InfoBarControllerTest {
-
-    private InfoBarController controller;
-
-    @Mock
     private InfoBar infoBarMock;
-
-    @Mock
     private PlayerCharacter playerMock;
-
-    @Mock
+    private Inventory inventoryMock;
+    private InfoBarController controller;
     private Game gameMock;
-
-    @Mock
-    private Quest questMock;
 
     @BeforeEach
     void setUp() {
-        MockitoAnnotations.openMocks(this);
+        infoBarMock = mock(InfoBar.class);
+        playerMock = mock(PlayerCharacter.class);
+        inventoryMock = mock(Inventory.class);
+        gameMock = mock(Game.class);
+
+        when(playerMock.getInventory()).thenReturn(inventoryMock);
+
         controller = new InfoBarController(infoBarMock, playerMock);
     }
 
     @Test
-    void testUpdateHealth() {
+    void testUpdateSyncsHealthAndQuest() {
 
-        when(playerMock.getHealth()).thenReturn(85);
+        Quest questMock = mock(Quest.class);
 
-        controller.update(gameMock, Command.NONE);
 
-        verify(infoBarMock, times(1)).setHealth(85);
-    }
-
-    @Test
-    void testUpdateWithActiveQuest() {
-        when(questMock.getTitle()).thenReturn("Kill the Dragon");
+        when(playerMock.getHealth()).thenReturn(90);
+        when(playerMock.getActiveQuest()).thenReturn(questMock);
+        when(inventoryMock.hasItem(any(Item.class))).thenReturn(false);
 
         controller.update(gameMock, Command.NONE);
 
-        verify(infoBarMock).setQuest("Kill the Dragon");
+
+        verify(infoBarMock).setHealth(90);
+        verify(infoBarMock).setQuest(questMock);
     }
 
     @Test
-    void testUpdateWithNoActiveQuest() {
+    void testUpdateClearsQuestWhenNull() {
+        when(playerMock.getHealth()).thenReturn(100);
         when(playerMock.getActiveQuest()).thenReturn(null);
 
         controller.update(gameMock, Command.NONE);
 
-        verify(infoBarMock).setQuest("NO QUESTS");
+        verify(infoBarMock).clearQuest();
+        verify(infoBarMock, never()).setQuest(any());
     }
 
     @Test
-    void testUpdateBothHealthAndQuest() {
+    void testUpdateDetectsLongSword() {
 
-        when(playerMock.getHealth()).thenReturn(50);
-        when(playerMock.getActiveQuest()).thenReturn(null);
+        when(inventoryMock.hasItem(argThat(item -> item.getName().equals("long sword")))).thenReturn(true);
 
-        controller.update(gameMock, Command.UP);
+        controller.update(gameMock, Command.NONE);
 
-        verify(infoBarMock).setHealth(50);
-        verify(infoBarMock).setQuest("NO QUESTS");
+        verify(infoBarMock).setHasLongSword(true);
+    }
+
+    @Test
+    void testUpdateNoLongSword() {
+        when(inventoryMock.hasItem(any(Item.class))).thenReturn(false);
+
+        controller.update(gameMock, Command.NONE);
+
+        verify(infoBarMock).setHasLongSword(false);
     }
 }

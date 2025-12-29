@@ -84,10 +84,10 @@ public class QuestsLogViewer extends Viewer<QuestsLog>{
             }
 
             if (selected instanceof HuntQuest huntQuest) {
-                tg.putString(rightX, 16, "ENEMY: " + huntQuest);
+                tg.putString(rightX, 16, "ENEMY: " + huntQuest.objective());
                 Y += sep;
             }else if (selected instanceof FindQuest findQuest){
-                tg.putString(rightX, 16, "FIND: " + findQuest);
+                tg.putString(rightX, 16, "FIND: " + findQuest.objective());
                 Y += sep;
             }
         }

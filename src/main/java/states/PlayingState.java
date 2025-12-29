@@ -49,7 +49,7 @@ public class PlayingState extends State<World> {
     public void update(Game game, GUI gui) throws IOException {
         Command command = getCommand(gui.getNextAction());
 
-        worldController.update(game, command); // FIXME
+        worldController.update(game, command);
         infoController.update(game, command);
 
         gui.clear();

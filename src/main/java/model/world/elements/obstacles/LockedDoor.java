@@ -10,17 +10,6 @@ public class LockedDoor extends Obstacle {
     private Sprite spriteOpened;
 
     // Default constructor
-    public LockedDoor(int x, int y, Item key) {
-        super(x, y, new Sprite());
-
-        TextColor color = colorFromKey(key);
-        setSprite(new Sprite("▓", color, null, false, false));
-        spriteOpened = new Sprite("░", color, null, true, false);
-
-        this.key = key;
-        opened = false; // Default state
-    }
-
     public LockedDoor(int x, int y, Item key, boolean opened) {
         super(x, y, new Sprite());
 
@@ -30,6 +19,9 @@ public class LockedDoor extends Obstacle {
 
         this.key = key;
         this.opened = opened;
+    }
+    public LockedDoor(int x, int y, Item key) {
+        this(x, y, key, false);
     }
 
     private static TextColor colorFromKey(Item key) {

@@ -22,7 +22,7 @@ public class TutorialMenuViewer extends Viewer<TutorialMenu> {
         int width = size.getColumns();
         int height = size.getRows();
 
-        // 1. Título
+        // 1. Title
         int startY = height / 6;
         tg.setForegroundColor(TextColor.ANSI.CYAN);
         for (int i = 0; i < getModel().getTitle().size(); i++) {
@@ -31,7 +31,7 @@ public class TutorialMenuViewer extends Viewer<TutorialMenu> {
             tg.putString(x, startY + i, line);
         }
 
-        // 2. Instruções
+        // 2. Instructions
         int textStartY = startY + getModel().getTitle().size() + 2;
 
         for (int i = 0; i < getModel().getInstructions().size(); i++) {
@@ -41,7 +41,7 @@ public class TutorialMenuViewer extends Viewer<TutorialMenu> {
                 tg.setForegroundColor(TextColor.ANSI.GREEN);
                 tg.enableModifiers(SGR.BOLD);
             } else {
-                tg.setForegroundColor(TextColor.ANSI.WHITE); // Branco para o resto
+                tg.setForegroundColor(TextColor.ANSI.WHITE); // main color -> white
                 tg.disableModifiers(SGR.BOLD);
             }
 
@@ -49,7 +49,7 @@ public class TutorialMenuViewer extends Viewer<TutorialMenu> {
             tg.putString(x, textStartY + i, line);
         }
 
-        // 3. Botão EXIT
+        // 3. EXIT Button
         int buttonY = height - 4;
         OptionButton exitButton = getModel().getOptions().get(0);
 

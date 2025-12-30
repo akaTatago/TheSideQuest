@@ -1,17 +1,14 @@
 package model.world.elements.npc;
 
-import model.world.elements.Position;
-import model.world.elements.Entity;
-import model.world.elements.HasInventory;
+import model.world.elements.*;
 import model.world.elements.player.PlayerCharacter;
-import model.world.elements.Sprite;
 import model.Inventory;
 import model.quests.FindQuest;
 import model.quests.Quest;
 import model.quests.QuestState;
 import model.quests.Reward;
 
-public class NPC extends Entity implements HasInventory {
+public class NPC extends Entity implements HasInventory, Interactable {
     private String name;
     private Quest quest;
     private boolean questGiven = false;

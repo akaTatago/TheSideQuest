@@ -66,13 +66,13 @@ public class Enemy extends Entity implements Health {
         String colorHex;
 
         if (health > 15) {
-            colorHex = "#326627"; // verde
+            colorHex = "#326627"; // green
         } else if (health > 10) {
-            colorHex = "#859900"; // verde amarelado
+            colorHex = "#859900"; // yellowish green
         } else if (health > 5) {
-            colorHex = "#B58900"; // amarelo
+            colorHex = "#B58900"; // yellow
         } else {
-            colorHex = "#DC322F"; // vermelho
+            colorHex = "#DC322F"; // red
         }
 
         getSprite().setColor(TextColor.Factory.fromString(colorHex));

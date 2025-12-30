@@ -9,44 +9,28 @@ public class Sprite {
     private boolean bold;
     private boolean italic;
 
-    public Sprite() {
-        this.symbol = "#";
-        this.color = TextColor.Factory.fromString("#FFFFFF");
-        this.backgroundColor = null;
-        this.bold = false;
-        this.italic = false;
-    }
-
-    public Sprite(String symbol, String colorHex) {
-        this.symbol = symbol;
-        this.color = TextColor.Factory.fromString(colorHex);
-        this.backgroundColor = null;
-        this.bold = false;
-        this.italic = false;
-    }
-
-    public Sprite(String symbol, TextColor color) {
-        this.symbol = symbol;
-        this.color = color;
-        this.backgroundColor = null;
-        this.bold = false;
-        this.italic = false;
-    }
-
-    public Sprite(String symbol, String colorHex, TextColor backgroundColorHex, boolean bold, boolean italic) {
-        this.symbol = symbol;
-        this.color = TextColor.Factory.fromString(colorHex);
-        this.backgroundColor = backgroundColorHex;
-        this.bold = bold;
-        this.italic = italic;
-    }
-
     public Sprite(String symbol, TextColor color, TextColor backgroundColorHex, boolean bold, boolean italic) {
         this.symbol = symbol;
         this.color = color;
         this.backgroundColor = backgroundColorHex;
         this.bold = bold;
         this.italic = italic;
+    }
+
+    public Sprite(String symbol, String colorHex, TextColor backgroundColorHex, boolean bold, boolean italic) {
+        this(symbol, TextColor.Factory.fromString(colorHex), backgroundColorHex, bold, italic);
+    }
+
+    public Sprite() {
+        this("#", "#FFFFFF", null, false, false);
+    }
+
+    public Sprite(String symbol, String colorHex) {
+        this(symbol, colorHex, null, false, false);
+    }
+
+    public Sprite(String symbol, TextColor color) {
+        this(symbol, color, null, false, false);
     }
 
     // Getters

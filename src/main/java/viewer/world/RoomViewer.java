@@ -24,7 +24,7 @@ public class RoomViewer {
     }
 
     public void draw(TextGraphics graphics) {
-        // fundo branco
+        // White background
         graphics.setBackgroundColor(TextColor.Factory.fromString("#FDF6E3"));
         graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(room.getWidth(), room.getHeight()), ' ');
 

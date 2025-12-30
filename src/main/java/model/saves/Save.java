@@ -117,7 +117,6 @@ public class Save {
     }
 
     public void addOpenedDoor(int roomX, int roomY, int posX, int posY) {
-        // fixme add checks?
         List<Integer> door = Arrays.asList(roomX, roomY, posX, posY);
         openedDoors.add(door);
     }

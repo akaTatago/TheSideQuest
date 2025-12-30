@@ -36,13 +36,13 @@ public class Room {
     private List<Obstacle> createWalls() {
         List<Obstacle> walls = new ArrayList<>();
 
-        // paredes horizontais (topo e fundo)
+        // Top and Bottom walls
         for (int c = 0; c < width; c++) {
             walls.add(new Wall(c, 0));
             walls.add(new Wall(c, height - 1 ));
         }
 
-        // paredes verticais (laterais)
+        // Side walls
         for (int r = 1; r < height - 1 ; r++) {
             walls.add(new Wall(0, r));
             walls.add(new Wall(width - 1, r));
@@ -62,7 +62,7 @@ public class Room {
         }
         for (NPC npc: npcs) {
             if (npc.getPosition().getX() == x && npc.getPosition().getY() == y) {
-                return false; // há um npc aqui
+                return false; // there is an NPC here
             }
         }
         for (Enemy enemy : enemies) {

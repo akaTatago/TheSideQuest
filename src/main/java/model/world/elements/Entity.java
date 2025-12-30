@@ -5,14 +5,13 @@ import model.enums.Direction;
 public abstract class Entity extends Element {
     private Direction facing;
 
-    public Entity(){
-        super(0, 0);
-        this.facing = Direction.RIGHT;
-    }
-
     public Entity(int x, int y) {
         super(x, y);
         this.facing = Direction.RIGHT;
+    }
+
+    public Entity(){
+        this(0, 0);
     }
 
     public Direction getFacing() {

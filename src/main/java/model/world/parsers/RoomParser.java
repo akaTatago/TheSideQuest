@@ -174,18 +174,18 @@ public class RoomParser {
     }
 
     private String getHexColorFromName(String name) {
-        String color = name.split(" ")[0].toLowerCase(); // Pega na primeira palavra (ex: "Red")
+        String color = name.split(" ")[0].toLowerCase(); // Selects the first word (ex.: 'red')
 
         return switch (color) {
             case "black"   -> "#000000";
             case "red"     -> "#FF0000";
             case "green"   -> "#00FF00";
-            case "yellow"  -> "#FFFF00"; // Ou #FFD700 para dourado
+            case "yellow"  -> "#FFFF00"; // Or #FFD700 for golden
             case "blue"    -> "#0000FF";
             case "magenta" -> "#FF00FF";
             case "cyan"    -> "#00FFFF";
             case "white"   -> "#FFFFFF";
-            default        -> "#FFFFFF"; // Cor padrão caso não encontre
+            default        -> "#FFFFFF"; // Default color if no match is found
         };
     }
 

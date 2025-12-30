@@ -40,7 +40,7 @@ public class TutorialMenu extends Menu {
                 "Good Luck!"
         );
 
-        // Botão para sair
+        // Exit button
         this.options = Arrays.asList(
                 new OptionButton("EXIT", TextColor.ANSI.WHITE, TextColor.ANSI.GREEN)
         );

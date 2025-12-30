@@ -28,4 +28,10 @@ public class Reward {
         }
         return false;
     }
+
+    @Override
+    public String toString() {
+        if (item == null || amount == 0) { return ""; }
+        return amount + " " + item.getName();
+    }
 }

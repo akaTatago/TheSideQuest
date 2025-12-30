@@ -8,8 +8,6 @@ import model.enums.Command;
 import model.world.World;
 
 public class EnemyController extends Controller<World> {
-    private long lastMovement;
-
     public EnemyController(World world) {
         super(world);
     }
@@ -46,6 +44,23 @@ public class EnemyController extends Controller<World> {
         }
 
         if (getModel().getCurrentRoom().isPositionFree(nextPos.getX(), nextPos.getY())) {
+            int dx = nextPos.getX() - enemy.getPosition().getX();
+            int dy = nextPos.getY() - enemy.getPosition().getY();
+
+            // block diagonal movement if it's trying to move through an 'empty' corner
+            if (Math.abs(dx) == 1 && Math.abs(dy) == 1) {
+                boolean freeX = getModel().getCurrentRoom()
+                        .isPositionFree(enemy.getPosition().getX() + dx, enemy.getPosition().getY());
+                boolean freeY = getModel().getCurrentRoom()
+                        .isPositionFree(enemy.getPosition().getX(), enemy.getPosition().getY() + dy);
+
+                // Using && only blocks movement when both sides are blocked, allowing corner-cutting.
+                // Using || would block diagonal movement if at least one adjacent side is blocked.
+                if (!freeX && !freeY) {
+                    return;
+                }
+            }
+
             enemy.setPosition(nextPos);
         }
 

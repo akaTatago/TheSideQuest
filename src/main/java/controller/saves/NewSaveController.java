@@ -12,12 +12,12 @@ public class NewSaveController extends Controller<NewSave> {
     public NewSaveController(NewSave newSave) {
         super(newSave);
     }
-    // fixme esc to go back
-    // fixme actual saving
-    // fixme controllers IDK ANYMORE
-
     @Override
     public void update(Game game, Command command) {
+
+        if(command == Command.BACK) {
+            game.goToPreviousState();
+        }
 
         if (command == Command.BACKSPACE) {
             getModel().removeLastChar();

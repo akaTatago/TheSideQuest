@@ -33,7 +33,7 @@ public class NewSaveState extends State<NewSave> {
         if (key.getKeyType() == KeyType.EOF) return Command.FORCE_CLOSE_GAME;
         if (key.getKeyType() == KeyType.Enter) return Command.SELECT;
         if (key.getKeyType() == KeyType.Backspace) return Command.BACKSPACE;
-        if (key.getKeyType() == KeyType.Escape) return Command.CLOSE_GAME;
+        if (key.getKeyType() == KeyType.Escape) return Command.BACK;
 
         if (key.getKeyType() == KeyType.Character) {
             ((NewSaveController) getController())

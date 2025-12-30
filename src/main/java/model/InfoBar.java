@@ -1,16 +1,23 @@
 package model;
 
 import model.quests.Quest;
+import model.quests.Reward;
 
 public class InfoBar {
     private int health;
     private Quest quest;
     private boolean hasLongSword;
+    private Reward lastReward;
 
-    public InfoBar(int health, Quest quest, boolean hasLongSword) {
+    public InfoBar(int health, Quest quest, boolean hasLongSword, Reward lastReward) {
         this.health = health;
         this.quest = quest;
         this.hasLongSword = hasLongSword;
+        this.lastReward = lastReward;
+    }
+
+    public InfoBar(int health, Quest quest, boolean hasLongSword) {
+        this(health, quest, hasLongSword, null);
     }
 
     public InfoBar(int health, Quest quest) {
@@ -35,5 +42,15 @@ public class InfoBar {
     }
     public void setHasLongSword(boolean hasLongSword) {
         this.hasLongSword = hasLongSword;
+    }
+
+    public Reward getLastReward() {
+        return lastReward;
+    }
+    public void setLastReward(Reward lastReward) {
+        this.lastReward = lastReward;
+    }
+    public boolean hadAReward() {
+        return lastReward != null;
     }
 }

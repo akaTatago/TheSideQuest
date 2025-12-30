@@ -38,6 +38,12 @@ public class InfoBarViewer extends Viewer<InfoBar> {
         if (quest != null) {
             tg.putString(1, startRow + spacer, quest.toString());
             spacer++;
+        } else if (getModel().hadAReward()) {
+            tg.setForegroundColor(TextColor.ANSI.GREEN);
+            tg.putString(1, startRow + spacer, "You received a reward: ");
+            tg.setForegroundColor(TextColor.ANSI.WHITE);
+            tg.putString(1 + 23, startRow + spacer, getModel().getLastReward().toString());
+            spacer++;
         }
 
         if (getModel().hasLongSword()) {

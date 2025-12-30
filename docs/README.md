@@ -219,7 +219,7 @@ Although multiple menu viewers in the game display different content, the code u
 
 - Test coverage report.
 <p align="center" justify="center">
-  <img src="images/TestCoverage.png"/>
+  <img src="images/Coverage.png"/>
 </p>
 <p align="center">
   <b><i>Fig 7. Test Coverage</i></b>
@@ -227,7 +227,7 @@ Although multiple menu viewers in the game display different content, the code u
 
 - Mutation testing report.
 <p align="center" justify="center">
-  <img src="images/MutationTests.png"/>
+  <img src="images/MutationTest.png"/>
 </p>
 <p align="center">
   <b><i>Fig 8. Mutation Testing</i></b>

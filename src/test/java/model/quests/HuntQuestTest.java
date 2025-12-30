@@ -90,13 +90,87 @@ class HuntQuestTest {
 
     @Test
     void testEquals() {
-        HuntQuest otherQuest = new HuntQuest(TITLE, DESC, QuestState.IN_PROGRESS, rewardMock, enemyTypeReal, 10);
-        assertNotEquals(huntQuest, otherQuest);
+        assertFalse(huntQuest.equals(null));
 
-        assertNotEquals(null, huntQuest);
-        assertNotEquals("String", huntQuest);
+        assertFalse(huntQuest.equals("string"));
 
-        HuntQuest sameQuest = new HuntQuest(TITLE, DESC, QuestState.IN_PROGRESS, rewardMock, enemyTypeReal, 5);
-        assertEquals(huntQuest, sameQuest);
+        HuntQuest differentNumber = new HuntQuest(TITLE, DESC, QuestState.IN_PROGRESS, rewardMock, enemyTypeReal, 10);
+        assertFalse(huntQuest.equals(differentNumber));
+
+        HuntQuest differentType = new HuntQuest(TITLE, DESC, QuestState.IN_PROGRESS, rewardMock, EnemyType.values()[EnemyType.values().length - 1], 5);
+        assertFalse(huntQuest.equals(differentType));
+
+        HuntQuest identical = new HuntQuest(TITLE, DESC, QuestState.IN_PROGRESS, rewardMock, enemyTypeReal, 5);
+        assertTrue(huntQuest.equals(identical));
+
+        assertTrue(huntQuest.equals(huntQuest));
     }
+
+    @Test
+    void testToStringWhenNumberZero() {
+        HuntQuest zeroQuest = new HuntQuest(TITLE, DESC, QuestState.IN_PROGRESS, rewardMock, enemyTypeReal, 0);
+        assertEquals("HuntQuest: " + TITLE, zeroQuest.toString());
+    }
+
+    @Test
+    void testObjectiveWithSingleAndMultipleEnemies() {
+        HuntQuest single = new HuntQuest(TITLE, DESC, QuestState.IN_PROGRESS, enemyTypeReal, 1);
+        assertEquals("1x " + enemyTypeReal, single.objective());
+
+        HuntQuest multiple = new HuntQuest(TITLE, DESC, QuestState.IN_PROGRESS, enemyTypeReal, 5);
+        assertEquals("5x " + enemyTypeReal + "S", multiple.objective());
+    }
+
+    @Test
+    void testKilledEnemyBoundaryCases() {
+        HuntQuest inactiveQuest = new HuntQuest(TITLE, DESC, QuestState.UNASSIGNED, enemyTypeReal, 3);
+        inactiveQuest.killedEnemy();
+        assertEquals(3, inactiveQuest.getAmountLeft());
+
+        HuntQuest lastEnemy = new HuntQuest(TITLE, DESC, QuestState.IN_PROGRESS, enemyTypeReal, 1);
+        lastEnemy.killedEnemy();
+        assertEquals(0, lastEnemy.getAmountLeft());
+        assertEquals(QuestState.TALK_TO_NPC, lastEnemy.getCurrentState());
+    }
+
+    @Test
+    void testOtherConstructors() {
+        EnemyType enemy = EnemyType.ZOMBIE;
+
+        HuntQuest quest1 = new HuntQuest("Title", "Desc", QuestState.IN_PROGRESS, null, enemy, 3);
+        assertNull(quest1.getReward());
+        assertEquals(3, quest1.getAmountLeft());
+        assertEquals(enemy, quest1.getEnemyType());
+
+        HuntQuest quest2 = new HuntQuest("Title", "Desc", enemy);
+        assertNull(quest2.getReward());
+        assertEquals(1, quest2.getAmountLeft());
+        assertEquals(enemy, quest2.getEnemyType());
+
+        HuntQuest quest3 = new HuntQuest("Title", "Desc", enemy, 5);
+        assertNull(quest3.getReward());
+        assertEquals(5, quest3.getAmountLeft());
+        assertEquals(enemy, quest3.getEnemyType());
+
+        HuntQuest quest4 = new HuntQuest("Title", "Desc", rewardMock, enemy, 3);
+        assertEquals(quest4.getReward(), rewardMock);
+        assertEquals(3, quest4.getAmountLeft());
+        assertEquals(enemy, quest4.getEnemyType());
+
+        HuntQuest quest5 = new HuntQuest("Title", "Desc", rewardMock, enemy);
+        assertEquals(quest5.getReward(), rewardMock);
+        assertEquals(1, quest5.getAmountLeft());
+        assertEquals(enemy, quest5.getEnemyType());
+    }
+
+    @Test
+    void testEqualsCallsSuper() {
+        EnemyType enemy = EnemyType.values()[0];
+        HuntQuest baseQuest = new HuntQuest("Title", "Desc", QuestState.IN_PROGRESS, null, enemy, 3);
+
+        HuntQuest differentTitleQuest = new HuntQuest("Other", "Desc", QuestState.IN_PROGRESS, null, enemy, 3);
+
+        assertFalse(baseQuest.equals(differentTitleQuest));
+    }
+
 }

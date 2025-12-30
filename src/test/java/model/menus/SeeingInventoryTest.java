@@ -73,6 +73,17 @@ class SeeingInventoryTest {
     }
 
     @Test
+    void testGoBackIsInitiallySelected() {
+        when(inventoryMock.isEmpty()).thenReturn(true);
+
+        SeeingInventory menu = new SeeingInventory(inventoryMock);
+
+        OptionButton selected = menu.getSelectedButton();
+
+        assertEquals("GO BACK", selected.getName());
+    }
+
+    @Test
     void testButtonColors() {
 
         when(inventoryMock.isEmpty()).thenReturn(false);

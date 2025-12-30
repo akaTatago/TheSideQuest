@@ -23,26 +23,28 @@ class QuestTest {
 
     @BeforeEach
     void setUp() {
-
         quest = new Quest(TITLE, DESC, QuestState.IN_PROGRESS, rewardMock);
+        quest.setOwnerName("Bob");
     }
 
     @Test
     void testConstructorsAndDefaults() {
-
         Quest q1 = new Quest(TITLE, DESC, QuestState.UNASSIGNED, rewardMock);
         assertEquals(QuestState.UNASSIGNED, q1.getCurrentState());
+        assertEquals("Quest: The quest was not assigned yet.", q1.toString());
         assertTrue(q1.hasReward());
-
 
         Quest q2 = new Quest(TITLE, DESC, QuestState.IN_PROGRESS);
         assertNull(q2.getReward());
         assertFalse(q2.hasReward());
 
+        Quest q3 = new Quest(TITLE, DESC, rewardMock);
+        assertNotNull(q3.getReward());
+        assertTrue(q3.hasReward());
 
-        Quest q3 = new Quest(TITLE, DESC);
-        assertEquals(QuestState.IN_PROGRESS, q3.getCurrentState());
-        assertNull(q3.getReward());
+        Quest q4 = new Quest(TITLE, DESC);
+        assertEquals(QuestState.IN_PROGRESS, q4.getCurrentState());
+        assertNull(q4.getReward());
     }
 
     @Test
@@ -70,6 +72,7 @@ class QuestTest {
         quest.nextState();
 
         assertEquals(QuestState.IN_PROGRESS, quest.getCurrentState());
+        assertEquals("Quest: " + TITLE, quest.toString());
     }
 
     @Test
@@ -81,6 +84,7 @@ class QuestTest {
         quest.nextState();
 
         assertEquals(QuestState.CLAIM_REWARD, quest.getCurrentState());
+        assertEquals("Claim your reward with Bob!", quest.objective());
     }
 
     @Test
@@ -92,6 +96,7 @@ class QuestTest {
         quest.nextState();
 
         assertEquals(QuestState.TALK_TO_NPC, quest.getCurrentState());
+        assertEquals("Go talk with Bob.", quest.objective());
     }
 
     @Test
@@ -102,6 +107,7 @@ class QuestTest {
         quest.nextState();
 
         assertEquals(QuestState.COMPLETED, quest.getCurrentState());
+        assertEquals("The quest has been completed.", quest.objective());
     }
 
     @Test
@@ -112,6 +118,7 @@ class QuestTest {
         quest.nextState();
 
         assertEquals(QuestState.COMPLETED, quest.getCurrentState());
+        assertEquals("The quest has been completed.", quest.objective());
     }
 
     @Test
@@ -122,12 +129,15 @@ class QuestTest {
         quest.nextState();
 
         assertEquals(QuestState.COMPLETED, quest.getCurrentState());
+        assertEquals("The quest has been completed.", quest.objective());
     }
 
 
 
     @Test
     void testEquals() {
+        assertTrue(quest.equals(quest));
+
         Quest questClone = new Quest(TITLE, DESC, QuestState.IN_PROGRESS, rewardMock);
         assertEquals(quest, questClone);
 
@@ -138,6 +148,12 @@ class QuestTest {
         assertNotEquals(quest, questDiffState);
 
         assertNotEquals(null, quest);
-        assertNotEquals("Incompatible type...", quest);
+        assertFalse(quest.equals(" "));
+    }
+
+    @Test
+    void testObjective_DefaultCase() {
+        Quest quest = new Quest("Find treasure", "desc", null, rewardMock);
+        assertEquals("err?", quest.objective());
     }
 }

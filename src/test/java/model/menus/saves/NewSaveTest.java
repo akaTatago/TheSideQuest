@@ -82,4 +82,33 @@ class NewSaveTest {
 
         Assertions.assertTrue(isValid, "Must return true because the save does not yet exist in Saves.");
     }
+
+    @Test
+    void testAddCharAndGetName() {
+        NewSave newSave = new NewSave();
+
+        newSave.addChar('a');
+        newSave.addChar('b');
+        newSave.addChar('c');
+
+        Assertions.assertEquals("abc", newSave.getName());
+    }
+
+    @Test
+    void testRemoveLastChar() {
+        NewSave newSave = new NewSave();
+
+        newSave.addChar('a');
+        newSave.addChar('b');
+
+        newSave.removeLastChar();
+        Assertions.assertEquals("a", newSave.getName());
+
+        newSave.removeLastChar();
+        Assertions.assertEquals("", newSave.getName());
+
+        newSave.removeLastChar();
+        Assertions.assertEquals("", newSave.getName());
+        Assertions.assertFalse(newSave.isValid());
+    }
 }

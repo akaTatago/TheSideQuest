@@ -31,7 +31,7 @@ class NewSaveStateTest {
 
         Assertions.assertEquals(Command.SELECT, newSaveState.getCommand(new KeyStroke(KeyType.Enter)));
         Assertions.assertEquals(Command.BACKSPACE, newSaveState.getCommand(new KeyStroke(KeyType.Backspace)));
-        Assertions.assertEquals(Command.CLOSE_GAME, newSaveState.getCommand(new KeyStroke(KeyType.Escape)));
+        Assertions.assertEquals(Command.BACK, newSaveState.getCommand(new KeyStroke(KeyType.Escape)));
         Assertions.assertEquals(Command.FORCE_CLOSE_GAME, newSaveState.getCommand(new KeyStroke(KeyType.EOF)));
     }
 

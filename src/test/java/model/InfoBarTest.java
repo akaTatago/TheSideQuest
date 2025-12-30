@@ -1,6 +1,7 @@
 package model;
 
 import model.quests.Quest;
+import model.quests.Reward;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -59,5 +60,18 @@ class InfoBarTest {
 
         infoBar.setHasLongSword(false);
         assertFalse(infoBar.hasLongSword());
+    }
+
+    @Test
+    void testReward() {
+        assertNull(infoBar.getLastReward());
+        assertFalse(infoBar.hadAReward());
+
+        Reward rewardMock = Mockito.mock(Reward.class);
+        Mockito.when(questMock.getReward()).thenReturn(rewardMock);
+
+        infoBar.setLastReward(questMock.getReward());
+        assertTrue(infoBar.hadAReward());
+        assertEquals(rewardMock, infoBar.getLastReward());
     }
 }

@@ -124,11 +124,51 @@ class FindQuestTest {
     }
 
     @Test
-    void testNextStateFromClaimToCompleted() {
+    void testNextStateToCompleted() {
         FindQuest quest = new FindQuest(TITLE, DESC, QuestState.CLAIM_REWARD, rewardMock, itemMock, 0);
-
         quest.nextState(inventoryMock);
-
         assertEquals(QuestState.COMPLETED, quest.getCurrentState());
+
+        quest.setCurrentState(QuestState.CLAIM_REWARD);
+        quest.nextState(inventoryMock);
+        assertEquals(QuestState.COMPLETED, quest.getCurrentState());
+    }
+
+    @Test
+    void testConstructorWithReward() {
+        FindQuest quest = new FindQuest(TITLE, DESC, rewardMock, itemMock, TOTAL_AMOUNT);
+        assertEquals(rewardMock, quest.getReward());
+        assertEquals(itemMock, quest.getItem());
+        assertEquals(TOTAL_AMOUNT, quest.getAmountLeft());
+        assertEquals(QuestState.IN_PROGRESS, quest.getCurrentState());
+    }
+
+    @Test
+    void testSetItem() {
+        FindQuest quest = new FindQuest(TITLE, DESC, itemMock, TOTAL_AMOUNT);
+        Item newItem = mock(Item.class);
+        quest.setItem(newItem);
+        assertEquals(newItem, quest.getItem());
+    }
+
+    @Test
+    void testNextStateToTalkToNPC() {
+        FindQuest quest = new FindQuest(TITLE, DESC, QuestState.IN_PROGRESS, null, itemMock, 0);
+        quest.nextState(inventoryMock);
+        assertFalse(quest.hasReward());
+        assertEquals(QuestState.TALK_TO_NPC, quest.getCurrentState());
+    }
+
+    @Test
+    void testToStringWithOneItem() {
+        when(itemMock.getName()).thenReturn("Golden Apple");
+        FindQuest quest = new FindQuest("title", "desc", QuestState.IN_PROGRESS, rewardMock, itemMock, 1);
+
+        assertEquals("FindQuest: Find 1 Golden Apple.", quest.toString());
+
+        FindQuest quest2 = new FindQuest("title", "desc", QuestState.CLAIM_REWARD, rewardMock, itemMock, 0);
+        quest2.setOwnerName("Bob");
+
+        assertEquals("FindQuest: Claim your reward with Bob!", quest2.toString());
     }
 }

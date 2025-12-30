@@ -14,7 +14,7 @@ public class LoadSave extends Menu {
         super(List.of("SELECT A SAVE TO LOAD"));
 
         SavesParser savesParser = new SavesParser();
-        List<String> saves = new ArrayList<>();
+        List<String> saves;
         try {
             saves = savesParser.listSaves();
         } catch (IOException e) {

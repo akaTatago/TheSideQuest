@@ -42,6 +42,7 @@ public class LockedDoor extends Obstacle {
 
     public void setKey(Item key) {
         this.key = key;
+        this.getSprite().setColor(colorFromKey(key));
     }
 
     public Item getKey() {

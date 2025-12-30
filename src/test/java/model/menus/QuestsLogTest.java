@@ -123,4 +123,17 @@ class QuestsLogTest {
         assertEquals(TextColor.ANSI.GREEN, exitBtn.getColor());
         assertEquals(TextColor.ANSI.RED, exitBtn.getSelectedColor());
     }
+
+    @Test
+    void testCompletedQuestIsNotAddedToOptions() {
+        // make sure the last completed quest does not appear twice +/-
+        Quest completedQuest = mock(Quest.class);
+        when(completedQuest.toString()).thenReturn("The quest has been completed");
+
+        QuestsLog log = new QuestsLog(completedQuest, null);
+
+        assertEquals(1, log.getOptions().size());
+        assertEquals("EXIT", log.getOptions().getFirst().getName());
+    }
+
 }

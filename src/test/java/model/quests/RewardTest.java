@@ -9,6 +9,7 @@ import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
@@ -51,4 +52,38 @@ class RewardTest {
         assertNotEquals(null, reward1);
         assertNotEquals("String", reward1);
     }
+
+    @Test
+    void testToStringWithNullItemOrZeroAmount() {
+        Reward rewardNullItem = new Reward(null, 10);
+        assertEquals("", rewardNullItem.toString());
+
+        Reward rewardZeroAmount = new Reward(itemMock, 0);
+        assertEquals("", rewardZeroAmount.toString());
+
+        when(itemMock.getName()).thenReturn("Gold");
+        Reward rewardNormal = new Reward(itemMock, 5);
+        assertEquals("5 Gold", rewardNormal.toString());
+    }
+
+    @Test
+    void testEqualsWithDifferentCases() {
+        Reward reward = new Reward(itemMock, 100);
+
+        assertTrue(reward.equals(reward));
+
+        assertFalse(reward.equals(null));
+
+        assertFalse(reward.equals("string"));
+
+        Reward diffItem = new Reward(anotherItemMock, 100);
+        assertFalse(reward.equals(diffItem));
+
+        Reward diffAmount = new Reward(itemMock, 10);
+        assertFalse(reward.equals(diffAmount));
+
+        Reward identical = new Reward(itemMock, 100);
+        assertTrue(reward.equals(identical));
+    }
+
 }

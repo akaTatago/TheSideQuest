@@ -100,7 +100,7 @@ public class Quest {
 
     @Override
     public String toString() {
-        return "Quest: " + objective() + ".";
+        return "Quest: " + objective();
     }
 
     public String objective() {

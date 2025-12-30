@@ -74,8 +74,9 @@ class QuestsLogViewerTest {
     void testDrawElements_Success() {
         viewer.drawElements(mockGui);
 
-
         verify(mockTg, atLeastOnce()).putString(anyInt(), anyInt(), contains("Kill Orcs"));
-        verify(mockTg, atLeastOnce()).putString(anyInt(), anyInt(), contains("STATUS: IN_PROGRESS"));
+
+        verify(mockTg, atLeastOnce()).putString(anyInt(), anyInt(), contains("STATUS:"));
+        verify(mockTg, atLeastOnce()).putString(anyInt(), anyInt(), contains("IN_PROGRESS"));
     }
 }

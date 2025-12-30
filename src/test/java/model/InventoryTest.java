@@ -155,4 +155,28 @@ class InventoryTest {
         assertEquals(1, inventory.getItemAmount(mockItem));
         assertFalse(inventory.hasItem(item2));
     }
+
+    @Test
+    void shouldThrowWhenAmountIsNotPositive() {
+        RuntimeException ex = Assertions.assertThrows(
+                RuntimeException.class,
+                () -> inventory.addItem(mockItem, -1)
+        );
+
+        Assertions.assertEquals(
+                "Inventory ERR. amount needs to be positive",
+                ex.getMessage()
+        );
+
+        RuntimeException ex2 = Assertions.assertThrows(
+                RuntimeException.class,
+                () -> inventory.removeItem(mockItem, -1)
+        );
+
+        Assertions.assertEquals(
+                "Inventory ERR. amount needs to be positive",
+                ex2.getMessage()
+        );
+    }
+
 }

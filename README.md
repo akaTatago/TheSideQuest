@@ -9,7 +9,7 @@ The gameplay loop will be heavily inspired by the older games in The Legend of Z
 
 This project is being developed by **Tiago Filipe** (up202406903@up.pt), **António Sousa** (up202407409@up.pt) and **Francisco Neto** (up202406841@up.pt) as part of the LDTS 2025-26 course.
 
-More details about the features, design patterns and UMLs can be found in th [docs](../docs) folder.
+More details about the features, design patterns and UMLs can be found in th [docs](./docs) folder.
 
 ## Features
 * **4-Directional Movement** – Use the arrow keys or WASD to control the main character (represented by a black '#').

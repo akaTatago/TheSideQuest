@@ -2,6 +2,7 @@ package model.menus;
 
 import com.googlecode.lanterna.TextColor;
 import model.quests.Quest;
+import model.quests.QuestState;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -12,7 +13,7 @@ public class QuestsLog extends Menu{
 
     public QuestsLog(Quest activeQuest,  List<Quest> completedQuests) {
         super(Arrays.asList("Q U E S T S  L O G"));
-        this.allQuests = new ArrayList<>();
+        this.allQuests = new ArrayList<>(); //FIXME load from save!
 
         if (activeQuest != null) allQuests.add(activeQuest);
         if (completedQuests != null) allQuests.addAll(completedQuests);
@@ -20,6 +21,11 @@ public class QuestsLog extends Menu{
         this.options = new ArrayList<>();
 
         for (Quest q : allQuests) {
+            System.out.println(q.toString());
+            if (q.toString().contains("The quest has been completed")) {
+                System.out.println("YES");
+                continue;
+            }
             this.options.add(new OptionButton(q.getTitle(), TextColor.ANSI.WHITE, TextColor.ANSI.YELLOW));
         }
 

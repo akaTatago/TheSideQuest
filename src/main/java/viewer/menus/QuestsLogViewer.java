@@ -34,16 +34,17 @@ public class QuestsLogViewer extends Viewer<QuestsLog>{
         tg.disableModifiers(SGR.BOLD);
 
         int y = 4;
-        for (int i = 0; i < getModel().getAllQuests().size(); i++) {
-            Quest q = getModel().getAllQuests().get(i);
-            if (i == getModel().getSelectedButtonIndex()) {
+
+        for (OptionButton b : getModel().getOptions()) {
+            if (b.getName().contains("EXIT")) continue;
+            if (b == getModel().getSelectedButton()) {
                 tg.setForegroundColor(getModel().getSelectedButton().getSelectedColor());
                 tg.enableModifiers(SGR.BOLD);
-                tg.putString(2, y, "> " + q.getTitle());
+                tg.putString(2, y, "> " + b.getName());
                 tg.disableModifiers(SGR.BOLD);
             } else {
                 tg.setForegroundColor(getModel().getSelectedButton().getColor());
-                tg.putString(4, y, q.getTitle());
+                tg.putString(4, y, b.getName());
             }
             y += 2;
         }
@@ -64,29 +65,37 @@ public class QuestsLogViewer extends Viewer<QuestsLog>{
         }
 
         Quest selected = getModel().getSelectedQuest();
-        if (selected != null) {
+        if (selected != null && !getModel().isExitSelected()) {
             int rightX = midX + 4;
             int Y = 4, sep = 2;
             tg.setForegroundColor(TextColor.ANSI.WHITE);
             tg.putString(rightX, Y, "TITLE: " + selected.getTitle());
             Y += sep;
 
-            tg.putString(rightX, Y, "STATUS: " + selected.getCurrentState().toString());
+            tg.putString(rightX, Y, "NPC's name: " + selected.getOwnerName());
             Y += sep;
+
+            tg.putString(rightX, Y, "STATUS: ");
+            if (selected.getCurrentState().toString().equals("CLAIM_REWARD"))
+                tg.setForegroundColor(TextColor.ANSI.GREEN);
+            tg.putString(rightX + 8, Y, selected.getCurrentState().toString());
+            tg.setForegroundColor(TextColor.ANSI.WHITE);
+            Y += sep;
+
             tg.putString(rightX, Y, "DESCRIPTION:");
             Y += 1;
             tg.putString(rightX, Y, selected.getDescription());
-            Y += sep * 2 - 1;
+            Y += sep + 1;
 
             if (selected.hasReward()) {
                 tg.putString(rightX, 14, "REWARD: " + selected.getReward().getItem().getName());
                 Y += sep;
             }
 
-            if (selected instanceof HuntQuest huntQuest) {
+            if (selected instanceof HuntQuest huntQuest && huntQuest.getAmountLeft() > 0) {
                 tg.putString(rightX, 16, "ENEMY: " + huntQuest.objective());
                 Y += sep;
-            }else if (selected instanceof FindQuest findQuest){
+            }else if (selected instanceof FindQuest findQuest && findQuest.getAmountLeft() > 0){
                 tg.putString(rightX, 16, "FIND: " + findQuest.objective());
                 Y += sep;
             }

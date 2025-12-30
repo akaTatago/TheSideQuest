@@ -18,8 +18,8 @@ class QuestTest {
     private Reward rewardMock;
 
     private Quest quest;
-    private final String TITLE = "A Grande Jornada";
-    private final String DESC = "Vai até à montanha.";
+    private final String TITLE = "THE Journey";
+    private final String DESC = "Go to the mountain.";
 
     @BeforeEach
     void setUp() {
@@ -47,11 +47,11 @@ class QuestTest {
 
     @Test
     void testGettersAndSetters() {
-        quest.setTitle("Novo Título");
-        assertEquals("Novo Título", quest.getTitle());
+        quest.setTitle("New Title");
+        assertEquals("New Title", quest.getTitle());
 
-        quest.setDescription("Nova Descrição");
-        assertEquals("Nova Descrição", quest.getDescription());
+        quest.setDescription("New description");
+        assertEquals("New description", quest.getDescription());
 
         quest.setOwnerName("NPC João");
         assertEquals("NPC João", quest.getOwnerName());
@@ -76,7 +76,7 @@ class QuestTest {
     void testNextStateFromInProgressWithReward() {
 
         quest.setCurrentState(QuestState.IN_PROGRESS);
-        quest.setReward(rewardMock); // Tem recompensa
+        quest.setReward(rewardMock); // Has reward
 
         quest.nextState();
 
@@ -128,19 +128,16 @@ class QuestTest {
 
     @Test
     void testEquals() {
-
-        assertEquals(quest, quest);
-
         Quest questClone = new Quest(TITLE, DESC, QuestState.IN_PROGRESS, rewardMock);
         assertEquals(quest, questClone);
 
-        Quest questDiffTitle = new Quest("Outro Título", DESC, QuestState.IN_PROGRESS, rewardMock);
+        Quest questDiffTitle = new Quest("Another title", DESC, QuestState.IN_PROGRESS, rewardMock);
         assertNotEquals(quest, questDiffTitle);
 
         Quest questDiffState = new Quest(TITLE, DESC, QuestState.COMPLETED, rewardMock);
         assertNotEquals(quest, questDiffState);
 
-        assertNotEquals(quest, null);
-        assertNotEquals(quest, "Uma String");
+        assertNotEquals(null, quest);
+        assertNotEquals("Incompatible type...", quest);
     }
 }

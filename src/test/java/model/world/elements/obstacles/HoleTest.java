@@ -20,7 +20,7 @@ class HoleTest {
         Assertions.assertEquals(y, hole.getPosition().getY());
 
 
-        Assertions.assertNotNull(hole.getSprite(), "O Hole deve ter um sprite");
+        Assertions.assertNotNull(hole.getSprite(), "Hole must have a sprite");
         Assertions.assertEquals("█", hole.getSprite().getSymbol());
 
 

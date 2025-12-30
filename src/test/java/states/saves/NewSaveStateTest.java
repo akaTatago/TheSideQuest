@@ -38,7 +38,7 @@ class NewSaveStateTest {
     @Test
     void testGetControllerAndViewer_Types() {
 
-        Assertions.assertTrue(newSaveState.getController() instanceof NewSaveController);
+        Assertions.assertInstanceOf(NewSaveController.class, newSaveState.getController());
         Assertions.assertNotNull(newSaveState.getViewer());
     }
 

@@ -60,11 +60,11 @@ class SaveTest {
         Assertions.assertTrue(save.isValid("Save1"));
         Assertions.assertTrue(save.isValid("My_Save-File"));
 
-        Assertions.assertFalse(save.isValid(""), "Nome vazio deve ser inválido");
-        Assertions.assertFalse(save.isValid(".Hidden"), "Não pode começar por símbolo");
-        Assertions.assertFalse(save.isValid("-DashStart"), "Não pode começar por hífen");
-        Assertions.assertFalse(save.isValid("Save With Space"), "Espaços não devem ser permitidos");
-        Assertions.assertFalse(save.isValid("Save!"), "Caracteres especiais (!, @, etc) proibidos");
+        Assertions.assertFalse(save.isValid(""), "Empty name must be invalid");
+        Assertions.assertFalse(save.isValid(".Hidden"), "Name cannot start with a symbol");
+        Assertions.assertFalse(save.isValid("-DashStart"), "Name cannot start with '-'");
+        Assertions.assertFalse(save.isValid("Save With Space"), "Name must not contain spaces");
+        Assertions.assertFalse(save.isValid("Save!"), "Special characters (!, @, etc) are forbidden in name.");
     }
 
     @Test

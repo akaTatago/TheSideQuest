@@ -25,7 +25,7 @@ class PauseMenuStateTest {
     @Test
     void testInitializationAndDependencies() {
 
-        Assertions.assertNotNull(pauseMenuState.getModel(), "O PauseMenu não deve ser nulo");
+        Assertions.assertNotNull(pauseMenuState.getModel(), "PauseMenu must not be null");
 
         Controller<?> controller = pauseMenuState.getController();
         Assertions.assertTrue(controller instanceof PauseMenuController);

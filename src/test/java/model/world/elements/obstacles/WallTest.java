@@ -18,7 +18,7 @@ class WallTest {
         Assertions.assertEquals(x, wall.getPosition().getX());
         Assertions.assertEquals(y, wall.getPosition().getY());
 
-        Assertions.assertNotNull(wall.getSprite(), "A Wall deve ter um sprite");
+        Assertions.assertNotNull(wall.getSprite(), "Wall must have a sprite");
         Assertions.assertEquals("█", wall.getSprite().getSymbol());
 
 
@@ -30,6 +30,6 @@ class WallTest {
     void testWallIsObstacle() {
         Wall wall = new Wall(0, 0);
 
-        Assertions.assertTrue(wall instanceof Obstacle);
+        Assertions.assertInstanceOf(Obstacle.class, wall);
     }
 }

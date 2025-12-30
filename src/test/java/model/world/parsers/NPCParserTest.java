@@ -32,7 +32,7 @@ class NPCParserTest {
     void setUp() throws IOException {
         MockitoAnnotations.openMocks(this);
 
-        // Mock de save
+        // Mock of Save
         save = new Save("test");
         save.getNpcQuestStates().put("quest_npc", "IN_PROGRESS");
         save.getNpcQuestStates().put("huntquest_npc", "COMPLETED");

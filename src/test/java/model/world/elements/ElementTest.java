@@ -12,10 +12,10 @@ class ElementTest {
         Element element = new Element();
 
 
-        Assertions.assertNotNull(element.getPosition(), "A posição não deve ser nula");
-        Assertions.assertEquals(0, element.getPosition().getX(), "X default deve ser 0");
-        Assertions.assertEquals(0, element.getPosition().getY(), "Y default deve ser 0");
-        Assertions.assertNull(element.getSprite(), "O sprite default deve ser nulo");
+        Assertions.assertNotNull(element.getPosition(), "Position must NOT be null");
+        Assertions.assertEquals(0, element.getPosition().getX(), "Default X must be 0");
+        Assertions.assertEquals(0, element.getPosition().getY(), "Default Y must be 0");
+        Assertions.assertNull(element.getSprite(), "Default sprite must be null");
     }
 
     @Test
@@ -41,7 +41,7 @@ class ElementTest {
 
         Assertions.assertEquals(5, element.getPosition().getX());
         Assertions.assertEquals(5, element.getPosition().getY());
-        Assertions.assertEquals(mockSprite, element.getSprite(), "O sprite deve ser o mesmo que foi passado");
+        Assertions.assertEquals(mockSprite, element.getSprite());
     }
 
     @Test

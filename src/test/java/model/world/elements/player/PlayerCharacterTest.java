@@ -23,13 +23,13 @@ class PlayerCharacterTest {
 
         Assertions.assertEquals(10, player.getPosition().getX());
         Assertions.assertEquals(10, player.getPosition().getY());
-        Assertions.assertEquals(5, player.getHealth(), "A vida inicial deve ser 5");
-        Assertions.assertEquals(0, player.getAttackCooldown(), "Cooldown inicial deve ser 0");
-        Assertions.assertTrue(player.canAttack(), "Deve poder atacar logo no início");
+        Assertions.assertEquals(5, player.getHealth(), "The initial health must be 5");
+        Assertions.assertEquals(0, player.getAttackCooldown(), "The initial Cooldown must be 0");
+        Assertions.assertTrue(player.canAttack(), "Player must be able to attack right at the beginning");
 
 
-        Assertions.assertNotNull(player.getInventory(), "O inventário não pode ser null");
-        Assertions.assertNotNull(player.getCompletedQuests(), "Lista de quests completas não pode ser null");
+        Assertions.assertNotNull(player.getInventory(), "Inventory must NOT be null");
+        Assertions.assertNotNull(player.getCompletedQuests(), "CompletedQuests must NOT be null");
 
 
         Sprite sprite = player.getSprite();
@@ -37,7 +37,7 @@ class PlayerCharacterTest {
 
 
         TextColor expectedColor = TextColor.Factory.fromString("#000000");
-        Assertions.assertEquals(expectedColor, sprite.getColor(), "A cor do sprite deve ser preto (#000000)");
+        Assertions.assertEquals(expectedColor, sprite.getColor(), "The sprite's color must be black (#000000)");
     }
 
     @Test
@@ -52,7 +52,7 @@ class PlayerCharacterTest {
         player.decreaseHealth(10);
 
 
-        Assertions.assertEquals(0, player.getHealth(), "A vida não deve ser negativa");
+        Assertions.assertEquals(0, player.getHealth(), "Health must always be positive or 0, never negative");
 
 
         player.heal(5);
@@ -65,7 +65,7 @@ class PlayerCharacterTest {
     void testAttackCooldownLogic() {
 
         player.setAttackCooldown(2);
-        Assertions.assertFalse(player.canAttack(), "Não deve atacar se cooldown > 0");
+        Assertions.assertFalse(player.canAttack(), "Must NOT attack if cooldown > 0");
 
 
         player.decreaseCooldown();
@@ -75,11 +75,11 @@ class PlayerCharacterTest {
 
         player.decreaseCooldown();
         Assertions.assertEquals(0, player.getAttackCooldown());
-        Assertions.assertTrue(player.canAttack(), "Deve poder atacar quando cooldown chega a 0");
+        Assertions.assertTrue(player.canAttack(), "Must be able to attack when cooldown reaches 0");
 
 
         player.decreaseCooldown();
-        Assertions.assertEquals(0, player.getAttackCooldown(), "Cooldown não deve ser negativo");
+        Assertions.assertEquals(0, player.getAttackCooldown(), "Cooldown must NOT be negative");
     }
 
     @Test

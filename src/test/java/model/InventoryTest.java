@@ -23,7 +23,7 @@ class InventoryTest {
         inventory = new Inventory();
         mockItem = Mockito.mock(Item.class);
 
-        when(mockItem.getName()).thenReturn("Espada");
+        when(mockItem.getName()).thenReturn("Sword");
     }
 
     @Test
@@ -32,8 +32,8 @@ class InventoryTest {
         inventory.addItem(mockItem, 5);
 
 
-        assertTrue(inventory.hasItem(mockItem), "O inventário deve conter o item");
-        assertEquals(5, inventory.getItemAmount(mockItem), "A quantidade deve ser 5");
+        assertTrue(inventory.hasItem(mockItem), "Inventory must contain the item");
+        assertEquals(5, inventory.getItemAmount(mockItem), "The amount must be 5");
     }
 
     @Test
@@ -44,7 +44,7 @@ class InventoryTest {
 
         inventory.addItem(mockItem, 3);
 
-        assertEquals(8, inventory.getItemAmount(mockItem), "5 + 3 deve ser igual a 8");
+        assertEquals(8, inventory.getItemAmount(mockItem), "5 + 3 must be 8");
     }
 
     @Test
@@ -66,8 +66,8 @@ class InventoryTest {
         inventory.removeItem(mockItem, 4);
 
 
-        assertEquals(6, inventory.getItemAmount(mockItem), "10 - 4 deve ser igual a 6");
-        assertTrue(inventory.hasItem(mockItem), "O item ainda deve existir");
+        assertEquals(6, inventory.getItemAmount(mockItem), "10 - 4 must be 6");
+        assertTrue(inventory.hasItem(mockItem), "The Item must still exist");
     }
 
     @Test
@@ -78,7 +78,7 @@ class InventoryTest {
 
         inventory.removeItem(mockItem, 5);
 
-        assertFalse(inventory.hasItem(mockItem), "O item deve ser removido do HashMap se a quantidade for 0");
+        assertFalse(inventory.hasItem(mockItem), "The item must be removed if its amount becomes 0");
         assertEquals(0, inventory.getItemAmount(mockItem));
     }
 
@@ -112,7 +112,7 @@ class InventoryTest {
     void testEnumerateItems() {
 
         Item item2 = Mockito.mock(Item.class);
-        when(item2.getName()).thenReturn("Pocao");
+        when(item2.getName()).thenReturn("Potion");
 
         inventory.addItem(mockItem, 2);
         inventory.addItem(item2, 5);
@@ -122,11 +122,11 @@ class InventoryTest {
 
         assertEquals(2, list.size());
 
-        boolean hasSword = list.stream().anyMatch(e -> e.getKey().equals("Espada") && e.getValue() == 2);
-        boolean hasPotion = list.stream().anyMatch(e -> e.getKey().equals("Pocao") && e.getValue() == 5);
+        boolean hasSword = list.stream().anyMatch(e -> e.getKey().equals("Sword") && e.getValue() == 2);
+        boolean hasPotion = list.stream().anyMatch(e -> e.getKey().equals("Potion") && e.getValue() == 5);
 
-        assertTrue(hasSword, "Deve listar a Espada com quantidade 2");
-        assertTrue(hasPotion, "Deve listar a Pocao com quantidade 5");
+        assertTrue(hasSword, "Item Sword must have an amount of 2");
+        assertTrue(hasPotion, "Item Potion must have an amount of 5");
     }
 
     @Test
@@ -138,7 +138,7 @@ class InventoryTest {
 
         inventory.setRawInventory(newInventory);
 
-        assertEquals(99, inventory.getItemAmount(mockItem), "O inventário deve ter sido substituído");
+        assertEquals(99, inventory.getItemAmount(mockItem), "The Inventory must have been replaced");
     }
 
     @Test
@@ -152,7 +152,7 @@ class InventoryTest {
 
         inventory.setRawInventory(newInventory);
 
-        assertEquals(1, inventory.getItemAmount(mockItem), "Não deve alterar se o atual já tiver itens");
+        assertEquals(1, inventory.getItemAmount(mockItem));
         assertFalse(inventory.hasItem(item2));
     }
 }

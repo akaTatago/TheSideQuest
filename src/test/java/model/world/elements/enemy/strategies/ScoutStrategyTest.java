@@ -21,7 +21,7 @@ class ScoutStrategyTest {
         Position next = scoutStrategy.getNextMove(current, farTarget);
 
         int diff = Math.abs(next.getX() - current.getX()) + Math.abs(next.getY() - current.getY());
-        Assertions.assertEquals(1, diff, "Inicialmente deve comportar-se como Random (move 1 casa)");
+        Assertions.assertEquals(1, diff, "Strategy is initially Random && moves 1 space at a time");
     }
 
     @Test
@@ -47,7 +47,7 @@ class ScoutStrategyTest {
         Position next = scoutStrategy.getNextMove(current, farTarget);
 
 
-        Assertions.assertEquals(11, next.getX(), "Deve continuar em modo Follow mesmo se o alvo se afastar");
+        Assertions.assertEquals(11, next.getX(), "Must continue to follow its target, even after it has moved far away");
         Assertions.assertEquals(11, next.getY());
     }
 

@@ -39,11 +39,6 @@ class RewardTest {
         Reward rewardDiffItem = new Reward(anotherItemMock, 50);
 
 
-
-
-        assertEquals(reward1, reward1);
-
-
         assertEquals(reward1, reward1Clone);
 
 
@@ -53,7 +48,7 @@ class RewardTest {
         assertNotEquals(reward1, rewardDiffItem);
 
 
-        assertNotEquals(reward1, null);
-        assertNotEquals(reward1, "String");
+        assertNotEquals(null, reward1);
+        assertNotEquals("String", reward1);
     }
 }

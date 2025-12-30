@@ -26,9 +26,9 @@ class RandomStrategyTest {
             int diffX = Math.abs(next.getX() - current.getX());
             int diffY = Math.abs(next.getY() - current.getY());
 
-            Assertions.assertEquals(1, diffX + diffY, "O movimento deve ser de exatamente 1 unidade");
+            Assertions.assertEquals(1, diffX + diffY, "Movement must have a 'value' of 1");
 
-            Assertions.assertTrue(diffX == 0 || diffY == 0, "O movimento não pode ser diagonal");
+            Assertions.assertTrue(diffX == 0 || diffY == 0, "Movement cannot be diagonal, either horizontal or vertical.");
         }
     }
 
@@ -51,9 +51,9 @@ class RandomStrategyTest {
             if (next.getX() > current.getX()) movedRight = true;
         }
 
-        Assertions.assertTrue(movedUp, "Deve ser capaz de mover para cima");
-        Assertions.assertTrue(movedDown, "Deve ser capaz de mover para baixo");
-        Assertions.assertTrue(movedLeft, "Deve ser capaz de mover para a esquerda");
-        Assertions.assertTrue(movedRight, "Deve ser capaz de mover para a direita");
+        Assertions.assertTrue(movedUp, "Must be able to move UP");
+        Assertions.assertTrue(movedDown, "Must be able to move DOWN");
+        Assertions.assertTrue(movedLeft, "Must be able to move LEFT");
+        Assertions.assertTrue(movedRight, "Must be able to move RIGHT");
     }
 }

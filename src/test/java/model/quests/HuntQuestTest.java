@@ -90,13 +90,11 @@ class HuntQuestTest {
 
     @Test
     void testEquals() {
-        assertEquals(huntQuest, huntQuest);
-
         HuntQuest otherQuest = new HuntQuest(TITLE, DESC, QuestState.IN_PROGRESS, rewardMock, enemyTypeReal, 10);
         assertNotEquals(huntQuest, otherQuest);
 
-        assertNotEquals(huntQuest, null);
-        assertNotEquals(huntQuest, "String");
+        assertNotEquals(null, huntQuest);
+        assertNotEquals("String", huntQuest);
 
         HuntQuest sameQuest = new HuntQuest(TITLE, DESC, QuestState.IN_PROGRESS, rewardMock, enemyTypeReal, 5);
         assertEquals(huntQuest, sameQuest);

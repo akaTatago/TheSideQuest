@@ -24,7 +24,7 @@ class EntityTest {
         Assertions.assertEquals(0, entity.getPosition().getX());
         Assertions.assertEquals(0, entity.getPosition().getY());
 
-        Assertions.assertEquals(Direction.RIGHT, entity.getFacing(), "A direção default deve ser RIGHT");
+        Assertions.assertEquals(Direction.RIGHT, entity.getFacing(), "Default direction must be RIGHT");
     }
 
     @Test
@@ -34,7 +34,7 @@ class EntityTest {
 
         Assertions.assertEquals(10, entity.getPosition().getX());
         Assertions.assertEquals(5, entity.getPosition().getY());
-        Assertions.assertEquals(Direction.RIGHT, entity.getFacing(), "Mesmo com coordenadas, a direção default deve ser RIGHT");
+        Assertions.assertEquals(Direction.RIGHT, entity.getFacing(), "The direction must be RIGHT, even with coordinates");
     }
 
     @Test

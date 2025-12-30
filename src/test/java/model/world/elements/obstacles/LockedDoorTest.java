@@ -19,7 +19,7 @@ class LockedDoorTest {
         LockedDoor door = new LockedDoor(2, 2, mockBlueKey);
 
         Assertions.assertEquals(TextColor.ANSI.BLUE, door.getSprite().getColor(),
-                "A cor da porta deve ser azul quando a chave começa por 'blue'");
+                "The door's color must be the same as it's key's. In this case, it must be blue because the key's name begins with 'blue'");
     }
 
     @Test

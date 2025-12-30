@@ -26,8 +26,8 @@ class SaveBeforeMenuStateTest {
 
 
         Assertions.assertNotNull(controller);
-        Assertions.assertTrue(controller instanceof SaveBeforeMenuController,
-                "Deve retornar uma instância de SaveBeforeMenuController");
+        Assertions.assertInstanceOf(SaveBeforeMenuController.class, controller,
+                "Must return an instance of SaveBeforeMenuController");
     }
 
     @Test

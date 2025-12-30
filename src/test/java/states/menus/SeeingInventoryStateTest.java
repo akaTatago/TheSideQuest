@@ -32,7 +32,7 @@ class SeeingInventoryStateTest {
 
         Assertions.assertNotNull(inventoryState.getModel());
 
-        Assertions.assertTrue(inventoryState.getController() instanceof SeeingInventoryController);
+        Assertions.assertInstanceOf(SeeingInventoryController.class, inventoryState.getController());
         Assertions.assertNotNull(inventoryState.getViewer());
     }
 

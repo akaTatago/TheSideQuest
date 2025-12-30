@@ -26,7 +26,7 @@ class TitleMenuStateTest {
     @Test
     void testGetControllerAndViewer() {
 
-        Assertions.assertTrue(titleMenuState.getController() instanceof TitleMenuController);
+        Assertions.assertInstanceOf(TitleMenuController.class, titleMenuState.getController());
         Assertions.assertNotNull(titleMenuState.getViewer());
     }
 

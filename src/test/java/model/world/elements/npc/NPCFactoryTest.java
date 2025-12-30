@@ -21,7 +21,7 @@ class NPCFactoryTest {
         NPC result = NPCFactory.createNPC(x, y, name, mockSprite, mockQuest);
 
 
-        Assertions.assertNotNull(result, "A fábrica não deve retornar null");
+        Assertions.assertNotNull(result, "Factory must not return null");
 
 
         Assertions.assertEquals(x, result.getPosition().getX());
@@ -31,6 +31,6 @@ class NPCFactoryTest {
         Assertions.assertEquals(mockQuest, result.getQuest());
 
 
-        Assertions.assertEquals(mockSprite, result.getSprite(), "O sprite do NPC deve ser o que foi passado à fábrica");
+        Assertions.assertEquals(mockSprite, result.getSprite(), "The NPC's sprite must be the same as it was in Factory");
     }
 }

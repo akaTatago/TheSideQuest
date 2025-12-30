@@ -15,8 +15,8 @@ class EmptySpaceTest {
         EmptySpace emptySpace = new EmptySpace(x, y);
 
 
-        Assertions.assertEquals(x, emptySpace.getPosition().getX(), "O X deve ser 7");
-        Assertions.assertEquals(y, emptySpace.getPosition().getY(), "O Y deve ser 14");
+        Assertions.assertEquals(x, emptySpace.getPosition().getX(), "X must be 7");
+        Assertions.assertEquals(y, emptySpace.getPosition().getY(), "Y must be 14");
     }
 
     @Test
@@ -24,6 +24,7 @@ class EmptySpaceTest {
         EmptySpace emptySpace = new EmptySpace(0, 0);
 
 
-        Assertions.assertTrue(emptySpace instanceof Obstacle, "EmptySpace deve ser uma instância de Obstacle");
+        Assertions.assertInstanceOf(Obstacle.class, emptySpace,
+                "EmptySpace must be an instance of Obstacle");
     }
 }

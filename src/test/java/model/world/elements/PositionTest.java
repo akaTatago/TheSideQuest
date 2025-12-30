@@ -28,13 +28,6 @@ class PositionTest {
     }
 
     @Test
-    void testEqualsReflexive() {
-
-        Position p1 = new Position(1, 1);
-        Assertions.assertEquals(p1, p1);
-    }
-
-    @Test
     void testEqualsSymmetric() {
         Position p1 = new Position(10, 10);
         Position p2 = new Position(10, 10);
@@ -48,14 +41,14 @@ class PositionTest {
         Position p1 = new Position(10, 10);
 
 
-        Assertions.assertNotEquals(p1, new Position(99, 10));
+        Assertions.assertNotEquals(new Position(99, 10), p1);
 
 
-        Assertions.assertNotEquals(p1, new Position(10, 99));
+        Assertions.assertNotEquals(new Position(10, 99), p1);
 
 
         Assertions.assertNotEquals(null, p1);
 
-        Assertions.assertNotEquals(p1, "Sou uma String");
+        Assertions.assertNotEquals("A String", p1);
     }
 }

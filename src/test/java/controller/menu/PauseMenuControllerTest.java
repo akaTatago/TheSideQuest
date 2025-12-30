@@ -80,7 +80,7 @@ class PauseMenuControllerTest {
 
     @Test
     void testGoBack() {
-        // A tecla BACK deve voltar ao estado anterior (o jogo)
+        // Keys associated with the command BACK should make the game go to the previous state
         controller.update(gameMock, Command.BACK);
         verify(gameMock, times(1)).goToPreviousState();
     }

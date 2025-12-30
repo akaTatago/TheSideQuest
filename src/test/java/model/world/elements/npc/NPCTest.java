@@ -28,7 +28,7 @@ class NPCTest {
         mockQuest = Mockito.mock(Quest.class);
         player = new PlayerCharacter(0, 0);
 
-        // Criar NPC com a Quest Mockada
+        // Generate an NPC with Mocked Quest
         npc = new NPC(5, 5, "Bob", mockQuest);
     }
 
@@ -39,35 +39,30 @@ class NPCTest {
         Assertions.assertTrue(npc.hasQuest());
         Assertions.assertNotNull(npc.getInventory());
 
-        // CORREÇÃO: Comparar objetos de cor em vez de Strings convertidas
         TextColor expectedColor = TextColor.Factory.fromString("#00FF00");
         Assertions.assertEquals(expectedColor, npc.getSprite().getColor());
     }
 
     @Test
     void testInteract_GiveQuest_WhenPlayerHasNone() {
-        // Arrange
-        // CORREÇÃO: Usamos IN_PROGRESS porque NOT_STARTED não existe no teu código.
-        // O código do NPC aceita qualquer estado desde que não seja COMPLETED.
         when(mockQuest.getCurrentState()).thenReturn(QuestState.IN_PROGRESS);
 
-        // Garante que o player não tem quest
+        // Player must not have any quest yet
         player.setActiveQuest(null);
 
         // Act
         npc.interact(player);
 
         // Assert
-        // 1. O NPC deve ter chamado nextState() na quest
+        // 1. nextState() must have been called in Quest by NPC
         verify(mockQuest, times(1)).nextState();
 
-        // 2. O Player agora deve ter esta quest ativa
+        // 2. Player must now have this Quest as its ActiveQuest
         Assertions.assertEquals(mockQuest, player.getActiveQuest());
     }
 
     @Test
     void testInteract_FindQuest_SpecificLogic() {
-        // Caso Especial: FindQuest usa nextState(Inventory)
         FindQuest mockFindQuest = Mockito.mock(FindQuest.class);
         NPC npcFind = new NPC(5, 5, "Alice", mockFindQuest);
 
@@ -117,14 +112,14 @@ class NPCTest {
         npc.interact(player);
 
         // Assert
-        // 1. Verificar inventário
-        Assertions.assertTrue(player.getInventory().hasItem(mockGoldItem), "O player deve ter o item");
+        // 1. Check the inventory
+        Assertions.assertTrue(player.getInventory().hasItem(mockGoldItem), "Player must have the item");
         Assertions.assertEquals(10, player.getInventory().getItemAmount(mockGoldItem));
 
-        // 2. CORREÇÃO AQUI: Verificar que foi chamado 2 vezes (uma via pQuest, outra via this.quest)
+        // 2. Check that the method has been called twice
         verify(mockQuest, times(2)).setCurrentState(QuestState.COMPLETED);
 
-        // 3. Verificar listas
+        // 3. Checks
         Assertions.assertNull(player.getActiveQuest());
         Assertions.assertTrue(player.getCompletedQuests().contains(mockQuest));
     }

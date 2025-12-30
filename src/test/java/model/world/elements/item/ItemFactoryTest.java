@@ -15,7 +15,7 @@ class ItemFactoryTest {
         Item item = ItemFactory.createItem('C', x, y);
 
 
-        Assertions.assertNotNull(item, "Deve criar um item para o código 'C'");
+        Assertions.assertNotNull(item, "Must create an item with code 'C'");
         Assertions.assertEquals("coin", item.getName());
         Assertions.assertEquals(x, item.getPosition().getX());
         Assertions.assertEquals(y, item.getPosition().getY());
@@ -34,7 +34,7 @@ class ItemFactoryTest {
 
         Item item = ItemFactory.createItem('K', x, y);
 
-        Assertions.assertNotNull(item, "Deve criar um item para o código 'K'");
+        Assertions.assertNotNull(item, "Must create an item with code 'K'");
 
         Assertions.assertEquals("K", item.getSprite().getSymbol());
 
@@ -48,6 +48,6 @@ class ItemFactoryTest {
         Item item = ItemFactory.createItem('Z', 0, 0);
 
 
-        Assertions.assertNull(item, "Deve retornar null para códigos desconhecidos");
+        Assertions.assertNull(item, "Must return 'null' for all unknown codes");
     }
 }

@@ -17,7 +17,7 @@ class SaveBeforeCloseTest {
         Assertions.assertEquals("ARE YOU SURE YOU WANT TO QUIT?", menu.getTitle().get(0));
 
 
-        Assertions.assertEquals(3, menu.getOptions().size(), "O menu deve ter exatamente 3 opções.");
+        Assertions.assertEquals(3, menu.getOptions().size(), "This menu must have exactly 3 options");
     }
 
     @Test
@@ -39,9 +39,9 @@ class SaveBeforeCloseTest {
         OptionButton firstButton = menu.getOptions().get(0);
 
 
-        Assertions.assertEquals(TextColor.ANSI.GREEN, firstButton.getColor(), "A cor normal deve ser VERDE");
+        Assertions.assertEquals(TextColor.ANSI.GREEN, firstButton.getColor(), "The 'normal' color must be green.");
 
-        Assertions.assertEquals(TextColor.ANSI.RED, firstButton.getSelectedColor(), "A cor selecionada deve ser VERMELHA");
+        Assertions.assertEquals(TextColor.ANSI.RED, firstButton.getSelectedColor(), "The 'selected' color must be red.");
     }
 
     @Test

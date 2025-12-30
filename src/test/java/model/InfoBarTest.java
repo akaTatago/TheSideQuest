@@ -49,7 +49,7 @@ class InfoBarTest {
 
 
         infoBar.clearQuest();
-        assertNull(infoBar.getQuest(), "A quest deve ser null após o clearQuest");
+        assertNull(infoBar.getQuest(), "Quest must be null after clearQuest()");
     }
 
     @Test

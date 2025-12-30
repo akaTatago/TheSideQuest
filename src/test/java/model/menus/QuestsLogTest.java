@@ -33,9 +33,9 @@ class QuestsLogTest {
     @BeforeEach
     void setUp() {
 
-        when(activeQuestMock.getTitle()).thenReturn("Matar Dragão");
-        when(completedQuestMock1.getTitle()).thenReturn("Apanhar Flores");
-        when(completedQuestMock2.getTitle()).thenReturn("Falar com o Rei");
+        when(activeQuestMock.getTitle()).thenReturn("Kill the dragon");
+        when(completedQuestMock1.getTitle()).thenReturn("Collect some flowers");
+        when(completedQuestMock2.getTitle()).thenReturn("Speak with the king");
     }
 
     @Test
@@ -55,8 +55,8 @@ class QuestsLogTest {
         assertEquals(4, log.getOptions().size());
 
 
-        assertEquals("Matar Dragão", log.getOptions().get(0).getName());
-        assertEquals("Apanhar Flores", log.getOptions().get(1).getName());
+        assertEquals("Kill the dragon", log.getOptions().get(0).getName());
+        assertEquals("Collect some flowers", log.getOptions().get(1).getName());
         assertEquals("EXIT", log.getOptions().get(3).getName());
     }
 

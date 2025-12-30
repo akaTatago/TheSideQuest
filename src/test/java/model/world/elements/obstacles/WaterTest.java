@@ -19,7 +19,7 @@ class WaterTest {
         Assertions.assertEquals(y, water.getPosition().getY());
 
 
-        Assertions.assertNotNull(water.getSprite(), "A água deve ter um sprite");
+        Assertions.assertNotNull(water.getSprite(), "Water must have a sprite");
         Assertions.assertEquals("█", water.getSprite().getSymbol());
 
         TextColor expectedColor = TextColor.Factory.fromString("#2AA198");
@@ -29,6 +29,6 @@ class WaterTest {
     @Test
     void testWaterIsObstacle() {
         Water water = new Water(0, 0);
-        Assertions.assertTrue(water instanceof Obstacle, "Water deve herdar de Obstacle");
+        Assertions.assertInstanceOf(Obstacle.class, water, "Water must be an instance of Obstacle");
     }
 }

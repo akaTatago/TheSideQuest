@@ -26,7 +26,7 @@ class SpriteTest {
     @Test
     void testConstructorWithHexString() {
 
-        Sprite sprite = new Sprite("@", "#FF0000"); // Vermelho
+        Sprite sprite = new Sprite("@", "#FF0000"); // Red
 
 
         TextColor red = TextColor.Factory.fromString("#FF0000");
@@ -52,7 +52,7 @@ class SpriteTest {
     @Test
     void testFullConstructorWithHexAndEffects() {
 
-        String foreHex = "#00FF00"; // Verde
+        String foreHex = "#00FF00"; // Green
         TextColor backColor = TextColor.ANSI.BLACK;
 
 

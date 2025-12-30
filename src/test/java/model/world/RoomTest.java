@@ -47,17 +47,17 @@ class RoomTest {
         Mockito.when(mockEnemy.getPosition()).thenReturn(new Position(2, 2));
         room.addEnemy(mockEnemy);
 
-        Assertions.assertFalse(room.isPositionFree(2, 2), "A posição deve estar ocupada por um inimigo");
+        Assertions.assertFalse(room.isPositionFree(2, 2), "An enemy must be in this position");
 
 
         NPC mockNPC = Mockito.mock(NPC.class);
         Mockito.when(mockNPC.getPosition()).thenReturn(new Position(3, 3));
         room.addNPC(mockNPC);
 
-        Assertions.assertFalse(room.isPositionFree(3, 3), "A posição deve estar ocupada por um NPC");
+        Assertions.assertFalse(room.isPositionFree(3, 3), "An NPC must be in this position");
 
 
-        Assertions.assertTrue(room.isPositionFree(4, 4), "Posição sem nada deve ser livre");
+        Assertions.assertTrue(room.isPositionFree(4, 4), "This position must be free");
     }
 
     @Test
@@ -70,11 +70,11 @@ class RoomTest {
 
 
         Mockito.when(mockDoor.isOpen()).thenReturn(false);
-        Assertions.assertFalse(room.isPositionFree(5, 5), "Porta fechada deve bloquear movimento");
+        Assertions.assertFalse(room.isPositionFree(5, 5), "A closed LockedDoor must NOT allow movement through it");
 
 
         Mockito.when(mockDoor.isOpen()).thenReturn(true);
-        Assertions.assertTrue(room.isPositionFree(5, 5), "Porta aberta deve permitir movimento");
+        Assertions.assertTrue(room.isPositionFree(5, 5), "An opened LockedDoor must allow movement through it");
     }
 
     @Test
@@ -91,16 +91,16 @@ class RoomTest {
         room.addNPC(mockNPC);
 
         Element element1 = room.positionElement(2, 2);
-        Assertions.assertTrue(element1 instanceof Enemy);
+        Assertions.assertInstanceOf(Enemy.class, element1);
 
         Element element2 = room.positionElement(3, 3);
-        Assertions.assertTrue(element2 instanceof NPC);
+        Assertions.assertInstanceOf(NPC.class, element2);
 
-        Element element3 = room.positionElement(0, 0); // Parede
-        Assertions.assertTrue(element3 instanceof Obstacle); // Ou Wall especificamente
+        Element element3 = room.positionElement(0, 0);
+        Assertions.assertInstanceOf(Obstacle.class, element3);
 
-        Element element4 = room.positionElement(5, 5); // Vazio
-        Assertions.assertTrue(element4 instanceof EmptySpace);
+        Element element4 = room.positionElement(5, 5);
+        Assertions.assertInstanceOf(EmptySpace.class, element4);
     }
 
     @Test

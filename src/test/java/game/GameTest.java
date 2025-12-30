@@ -38,7 +38,7 @@ class GameTest {
     void testConstructorInitialState() {
 
         assertNotNull(game.getState());
-        assertTrue(game.getState() instanceof TitleMenuState);
+        assertInstanceOf(TitleMenuState.class, game.getState());
         assertEquals(guiMock, game.getGui());
     }
 
@@ -132,6 +132,6 @@ class GameTest {
 
 
         verify(stateMock1, times(1)).update(eq(game), eq(guiMock));
-        verify(guiMock, times(1)).close(); // O GUI fechou no fim
+        verify(guiMock, times(1)).close(); // Verify that the GUI closes in the end
     }
 }

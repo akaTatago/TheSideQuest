@@ -26,15 +26,14 @@ class SelectSaveStateTest {
         Controller<SelectSave> controller = selectSaveState.getController();
 
 
-        Assertions.assertNotNull(controller, "O controller não deve ser nulo");
+        Assertions.assertNotNull(controller, "Controller must NOT be null");
         Assertions.assertTrue(controller instanceof SelectSaveController,
-                "O controller deve ser uma instância de SelectSaveController");
+                "Must return an instance of SelectSaveController");
     }
 
     @Test
     void testGetModel_ReturnsCorrectModel() {
 
-        Assertions.assertEquals(mockSelectSave, selectSaveState.getModel(),
-                "O modelo retornado deve ser o mock injetado no setUp");
+        Assertions.assertEquals(mockSelectSave, selectSaveState.getModel());
     }
 }

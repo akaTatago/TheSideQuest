@@ -46,7 +46,7 @@ class NewSaveTest {
 
         File file = new File(SAVE_DIRECTORY + TEST_FILENAME + FILE_EXTENSION);
         boolean created = file.createNewFile();
-        Assertions.assertTrue(created, "Não foi possível criar o ficheiro de teste. Verifica permissões de escrita.");
+        Assertions.assertTrue(created, "Could not create the test/save file. Perhaps, check writing permissions.");
 
 
         NewSave newSave = new NewSave();
@@ -62,7 +62,7 @@ class NewSaveTest {
         boolean isValid = newSave.isValid();
 
 
-        Assertions.assertFalse(isValid, "Deve retornar false porque o ficheiro " + inputName + " já existe na pasta Saves.");
+        Assertions.assertFalse(isValid, "Must return false because the save " + inputName + " already exists in Saves.");
     }
 
     @Test
@@ -80,6 +80,6 @@ class NewSaveTest {
         boolean isValid = newSave.isValid();
 
 
-        Assertions.assertTrue(isValid, "Deve retornar true porque o ficheiro não existe no disco.");
+        Assertions.assertTrue(isValid, "Must return true because the save does not yet exist in Saves.");
     }
 }

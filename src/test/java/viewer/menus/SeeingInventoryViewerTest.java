@@ -33,7 +33,7 @@ class SeeingInventoryViewerTest {
 
         when(guiMock.getScreen()).thenReturn(screenMock);
         when(screenMock.newTextGraphics()).thenReturn(tgMock);
-        // Define um tamanho de terminal padrão para os cálculos de centralização
+        // Defines the 'default' terminal size, in order to align the items centrally
         when(screenMock.getTerminalSize()).thenReturn(new TerminalSize(120, 40));
 
         viewer = new SeeingInventoryViewer(menuMock);
@@ -46,10 +46,8 @@ class SeeingInventoryViewerTest {
 
         viewer.drawElements(guiMock);
 
-        // Verifica se o título foi desenhado em Amarelo e Negrito
         verify(tgMock).setForegroundColor(TextColor.ANSI.YELLOW);
         verify(tgMock).enableModifiers(SGR.BOLD);
-        // Centralizado: (120 - 9) / 2 = 55. Altura: 40 / 3 = 13.
         verify(tgMock).putString(55, 13, "INVENTORY");
     }
 
@@ -57,7 +55,6 @@ class SeeingInventoryViewerTest {
     void testDrawInventoryItems() {
         when(menuMock.getTitle()).thenReturn(List.of("INVENTORY"));
 
-        // Criar botões que representam itens: "Nome -> Qtd"
         OptionButton item1 = mock(OptionButton.class);
         when(item1.getName()).thenReturn("Health Potion -> 5");
         when(item1.getColor()).thenReturn(TextColor.ANSI.WHITE);
@@ -67,19 +64,19 @@ class SeeingInventoryViewerTest {
         when(item2.getColor()).thenReturn(TextColor.ANSI.WHITE);
 
         when(menuMock.getOptions()).thenReturn(Arrays.asList(item1, item2));
-        when(menuMock.getSelectedButton()).thenReturn(item1); // Primeiro item selecionado
+        when(menuMock.getSelectedButton()).thenReturn(item1); // First item selected
         when(item1.getSelectedColor()).thenReturn(TextColor.ANSI.CYAN);
 
         viewer.drawElements(guiMock);
 
-        // Verifica o formato da linha (String.format com larguras 28 e 4)
+        // Check the line formatting
         // "Health Potion                5"
         String expectedLine1 = String.format("%-28s %4s", "Health Potion", "5");
 
         verify(tgMock).setForegroundColor(TextColor.ANSI.CYAN);
         verify(tgMock).putString(anyInt(), anyInt(), eq(expectedLine1));
 
-        // Verifica o segundo item (não selecionado)
+        // Check the second Item (not selected)
         String expectedLine2 = String.format("%-28s %4s", "Sword", "1");
         verify(tgMock).setForegroundColor(TextColor.ANSI.WHITE);
         verify(tgMock).putString(anyInt(), anyInt(), eq(expectedLine2));
@@ -98,7 +95,6 @@ class SeeingInventoryViewerTest {
 
         viewer.drawElements(guiMock);
 
-        // Quando é "Nothing", o código não deve adicionar as setas "> <"
         verify(tgMock).putString(anyInt(), anyInt(), eq("Nothing"));
     }
 }

@@ -106,7 +106,7 @@ class EnemyTest {
 
         long futureTime = 1000 + moveDelay + 10;
 
-        Assertions.assertTrue(enemy.canMove(futureTime), "Deve mover-se se passar o tempo do delay");
+        Assertions.assertTrue(enemy.canMove(futureTime), "Must move after delay time");
     }
 
     @Test
@@ -117,6 +117,6 @@ class EnemyTest {
 
         long tooSoonTime = 1000 + moveDelay - 1;
 
-        Assertions.assertFalse(enemy.canMove(tooSoonTime), "Não deve mover-se antes do delay");
+        Assertions.assertFalse(enemy.canMove(tooSoonTime), "Must NOT move after delay time");
     }
 }

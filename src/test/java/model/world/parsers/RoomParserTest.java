@@ -50,7 +50,6 @@ class RoomParserTest {
 
     @Test
     void room00_shouldHaveCorrectRoomID() {
-        // Mata: setRoomID
         assertEquals(new Position(0, 0), rooms[0][0].getRoomID());
     }
 

@@ -160,7 +160,7 @@ class SavesParserTest {
 
 
         boolean success = parser.writeSave(originalSave);
-        assertTrue(success, "O parser deve retornar true ao escrever com sucesso");
+        assertTrue(success, "This parser returns true when writing is successful.");
 
         File file = new File(REAL_SAVES_DIR + "/" + saveName + ".save");
         assertTrue(file.exists());

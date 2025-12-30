@@ -25,9 +25,9 @@ class SwordAttackTest {
         Assertions.assertEquals(positions, attack.getAffectedPositions());
         Assertions.assertEquals(2, attack.getAffectedPositions().size());
 
-        Assertions.assertEquals(5, attack.getDamage(), "O dano base deve ser 5");
-        Assertions.assertFalse(attack.hasHit(), "O ataque não deve começar como 'já acertou'");
-        Assertions.assertTrue(attack.isActive(), "O ataque deve começar ativo");
+        Assertions.assertEquals(5, attack.getDamage(), "The 'base' attack damage must be 5");
+        Assertions.assertFalse(attack.hasHit(), "The attack must NOT begin as a successful hit");
+        Assertions.assertTrue(attack.isActive(), "The attack must begin as active");
     }
 
     @Test
@@ -39,12 +39,12 @@ class SwordAttackTest {
 
         for (int i = 0; i < 19; i++) {
             attack.decreaseDuration();
-            Assertions.assertTrue(attack.isActive(), "Ainda deve estar ativo após " + (i+1) + " ticks");
+            Assertions.assertTrue(attack.isActive(), "Must still be active after " + (i+1) + " ticks");
         }
 
 
         attack.decreaseDuration();
-        Assertions.assertFalse(attack.isActive(), "O ataque deve expirar após 20 ticks");
+        Assertions.assertFalse(attack.isActive(), "The attack must expire (active -> false) after 20 ticks");
     }
 
     @Test
@@ -54,6 +54,6 @@ class SwordAttackTest {
 
         attack.setHasHit(true);
 
-        Assertions.assertTrue(attack.hasHit(), "A flag hasHit deve ser atualizada");
+        Assertions.assertTrue(attack.hasHit(), "The flag hasHit must be updated");
     }
 }

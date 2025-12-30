@@ -41,7 +41,7 @@ class ItemTest {
         Item item1 = new Item("Apple");
         Item item2 = new Item("Apple");
 
-        Assertions.assertEquals(item1, item2, "Itens com o mesmo nome devem ser iguais");
+        Assertions.assertEquals(item1, item2, "Items with the same name must be equal");
     }
 
     @Test
@@ -49,7 +49,7 @@ class ItemTest {
         Item item1 = new Item("Apple");
         Item item2 = new Item("Banana");
 
-        Assertions.assertNotEquals(item1, item2, "Itens com nomes diferentes não devem ser iguais");
+        Assertions.assertNotEquals(item1, item2, "Items with different names must NOT be equal");
     }
 
     @Test
@@ -62,15 +62,15 @@ class ItemTest {
         Item item1 = new Item(0, 0, "Key", s1);
         Item item2 = new Item(100, 100, "Key", s2);
 
-        Assertions.assertEquals(item1, item2, "O equals deve basear-se APENAS no nome, ignorando posição ou sprite");
+        Assertions.assertEquals(item1, item2, "Equals must verify only the Items name and ignore their position and sprite");
     }
 
     @Test
     void testEquals_NullAndDifferentClass() {
         Item item = new Item("Rock");
 
-        Assertions.assertNotEquals(item, null, "Não deve ser igual a null");
-        Assertions.assertNotEquals(item, "Rock", "Não deve ser igual a uma String");
+        Assertions.assertNotNull(item, "Item must NOT be null");
+        Assertions.assertNotEquals("Rock", item, "Item must NOT be equal to a String object");
     }
 
     @Test
@@ -79,7 +79,7 @@ class ItemTest {
         Item item1 = new Item("Gold");
         Item item2 = new Item("Gold");
 
-        Assertions.assertEquals(item1.hashCode(), item2.hashCode(), "Itens iguais devem ter o mesmo HashCode");
+        Assertions.assertEquals(item1.hashCode(), item2.hashCode(), "Identical items must have the same HashCode");
 
 
         Item item3 = new Item("Silver");

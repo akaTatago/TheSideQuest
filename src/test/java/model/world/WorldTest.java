@@ -49,8 +49,8 @@ class WorldTest {
 
         Save.ActiveQuestData data = new Save.ActiveQuestData();
         data.type = "HuntQuest";
-        data.title = "Quest Teste";
-        data.description = "Descricao";
+        data.title = "Test Quest";
+        data.description = "Description";
 
 
         data.target = model.world.elements.enemy.EnemyType.values()[0].name();
@@ -70,6 +70,6 @@ class WorldTest {
         World world = new World(3, 3, 20, 20, mockSave);
 
         Assertions.assertNotNull(world.getPlayer().getActiveQuest());
-        Assertions.assertEquals("Quest Teste", world.getPlayer().getActiveQuest().getTitle());
+        Assertions.assertEquals("Test Quest", world.getPlayer().getActiveQuest().getTitle());
     }
 }

@@ -26,7 +26,7 @@ class TutorialMenuStateTest {
     @Test
     void testInitialization() {
 
-        Assertions.assertTrue(tutorialMenuState.getController() instanceof TutorialMenuController);
+        Assertions.assertInstanceOf(TutorialMenuController.class, tutorialMenuState.getController());
         Assertions.assertNotNull(tutorialMenuState.getViewer());
     }
 
@@ -42,7 +42,7 @@ class TutorialMenuStateTest {
     void testGetCommand_NoNavigation() {
 
         Command upResult = tutorialMenuState.getCommand(new KeyStroke(KeyType.ArrowUp));
-        Assertions.assertNotEquals(Command.UP, upResult, "Tutorial não deve processar UP");
+        Assertions.assertNotEquals(Command.UP, upResult, "Tutorial mut ignore the UP command");
     }
 
     @Test

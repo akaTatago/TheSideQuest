@@ -23,7 +23,7 @@ class ControllerTest {
     @Test
     void testControllerStoresAndRetrievesModel() {
 
-        String modelData = "Meu Modelo de Teste";
+        String modelData = "My test model";
 
 
         ControllerStub controller = new ControllerStub(modelData);

@@ -51,10 +51,6 @@ class LoadSaveTest {
 
     @Test
     void testLoadSaveMenuInitialization() {
-
-        System.out.println("Teste a rodar em: " + savesDirectory.getAbsolutePath());
-
-
         LoadSave menu = new LoadSave();
         List<OptionButton> options = menu.getOptions();
 
@@ -71,9 +67,9 @@ class LoadSaveTest {
             if (btn.getName().equals("boss_fight")) foundBoss = true;
         }
 
-        assertTrue(foundGoBack, "O botão 'GO BACK' deve existir sempre.");
-        assertTrue(foundHero, "O menu devia ter encontrado o ficheiro 'hero_level_10.save'");
-        assertTrue(foundBoss, "O menu devia ter encontrado o ficheiro 'boss_fight.save'");
+        assertTrue(foundGoBack, "The 'GO BACK' button must always exist.");
+        assertTrue(foundHero, "The save 'hero_level_10.save' should have been found and presented in this menu.");
+        assertTrue(foundBoss, "The save 'boss_fight.save' should have been found and presented in this menu.'");
     }
 
     @Test

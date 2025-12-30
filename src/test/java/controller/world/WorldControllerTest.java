@@ -64,7 +64,7 @@ class WorldControllerTest {
 
     @Test
     void testGameOverState() {
-        // No teu código: if(health == 0) game.clearAndSetState(new GameOverState())
+        // if health == 0 -> GameOver
         when(playerMock.getHealth()).thenReturn(0);
 
         controller.update(gameMock, Command.NONE);
@@ -129,7 +129,7 @@ class WorldControllerTest {
 
         controller.update(gameMock, Command.NONE);
 
-        assertTrue(enemies.isEmpty(), "O inimigo deveria ter sido removido da lista");
+        assertTrue(enemies.isEmpty(), "The enemy should have been removed from the list");
 
         verify(saveMock).addDeadEnemy(eq("0_0_1_1"));
     }
@@ -153,6 +153,6 @@ class WorldControllerTest {
         verify(saveMock).setRoomID(nextRoomID);
 
 
-        assertEquals(1, playerPos.getX(), "A posição X do jogador deve ser resetada para 1 ao entrar na sala à direita.");
+        assertEquals(1, playerPos.getX(), "While entering the room to the right, the player's X position should be set to 1");
     }
 }

@@ -21,8 +21,8 @@ class EnemyFactoryTest {
         Assertions.assertEquals(y, enemy.getPosition().getY());
 
 
-        Assertions.assertTrue(enemy.getMoveStrategy() instanceof ScoutStrategy,
-                "O inimigo SCOUT deve ter a ScoutStrategy");
+        Assertions.assertInstanceOf(ScoutStrategy.class, enemy.getMoveStrategy(),
+                "Enemy 'SCOUT' must have the ScoutStrategy");
 
 
         Assertions.assertEquals(EnemyType.SCOUT.getSymbol(), enemy.getSprite().getSymbol());
@@ -37,8 +37,8 @@ class EnemyFactoryTest {
         Assertions.assertEquals(EnemyType.ZOMBIE, enemy.getEnemyType());
 
 
-        Assertions.assertTrue(enemy.getMoveStrategy() instanceof FollowStrategy,
-                "O inimigo ZOMBIE deve ter a FollowStrategy");
+        Assertions.assertInstanceOf(FollowStrategy.class, enemy.getMoveStrategy(),
+                "Enemy 'ZOMBIE' must have the FollowStrategy");
     }
 
     @Test
@@ -46,6 +46,6 @@ class EnemyFactoryTest {
 
         Enemy enemy = EnemyFactory.createEnemy(EnemyType.ZOMBIE, 0, 0);
 
-        Assertions.assertTrue(enemy.getMoveStrategy() instanceof FollowStrategy);
+        Assertions.assertInstanceOf(FollowStrategy.class, enemy.getMoveStrategy());
     }
 }

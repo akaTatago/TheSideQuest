@@ -32,7 +32,7 @@ class SelectSaveTest {
             boolean renamed = realDir.renameTo(backupDir);
             if (!renamed) {
 
-                System.err.println("AVISO: Não foi possível mover a pasta Saves original. O teste pode falhar.");
+                System.err.println("WARNING: Could not move the original Saves folder... The tests may fail.");
             }
         }
 
@@ -69,7 +69,7 @@ class SelectSaveTest {
 
 
         Assertions.assertFalse(options.get(1).isSelectable(),
-                "Como a pasta de teste está vazia, o botão LOAD SAVE devia estar inativo.");
+                "Since the Saves folder is empty, the 'LOAD SAVE' option/menu must not be selectable/available.");
     }
 
     @Test
@@ -83,7 +83,7 @@ class SelectSaveTest {
         List<OptionButton> options = menu.getOptions();
 
         Assertions.assertTrue(options.get(1).isSelectable(),
-                "Como criámos um ficheiro dummy, o botão LOAD SAVE devia estar ativo.");
+                "Since a dummy file has been created, the 'LOAD SAVE' button must be selectable");
     }
 
     @Test

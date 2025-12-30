@@ -26,15 +26,14 @@ class LoadSaveStateTest {
         Controller<LoadSave> controller = loadSaveState.getController();
 
 
-        Assertions.assertNotNull(controller, "O controller não deve ser nulo");
-        Assertions.assertTrue(controller instanceof LoadSaveController,
-                "Deve retornar uma instância de LoadSaveController");
+        Assertions.assertNotNull(controller, "Controller must not be null");
+        Assertions.assertInstanceOf(LoadSaveController.class, controller,
+                "Must return an instance of LoadSaveController");
     }
 
     @Test
     void testGetModel_ReturnsCorrectModel() {
 
-        Assertions.assertEquals(mockLoadSave, loadSaveState.getModel(),
-                "O modelo retornado deve ser o que foi passado no construtor");
+        Assertions.assertEquals(mockLoadSave, loadSaveState.getModel());
     }
 }

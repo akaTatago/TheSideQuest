@@ -24,9 +24,9 @@ class SaveBeforeCloseStateTest {
     void testGetController_ReturnsCorrectType() {
 
         Controller<SaveBeforeClose> controller = saveBeforeCloseState.getController();
-        Assertions.assertNotNull(controller, "O controller não deve ser nulo");
-        Assertions.assertTrue(controller instanceof SaveBeforeCloseController,
-                "Deve retornar uma instância de SaveBeforeCloseController");
+        Assertions.assertNotNull(controller, "Controller must NOT be null");
+        Assertions.assertInstanceOf(SaveBeforeCloseController.class, controller,
+                "Must return an instance of SaveBeforeCloseController");
     }
 
     @Test

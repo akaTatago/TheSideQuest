@@ -25,10 +25,10 @@ class GameOverStateTest {
     void testInitialization() {
 
         Assertions.assertNotNull(gameOverState.getModel());
-        Assertions.assertTrue(gameOverState.getModel() instanceof GameOverMenu);
+        Assertions.assertInstanceOf(GameOverMenu.class, gameOverState.getModel());
 
 
-        Assertions.assertTrue(gameOverState.getController() instanceof GameOverMenuController);
+        Assertions.assertInstanceOf(GameOverMenuController.class, gameOverState.getController());
         Assertions.assertNotNull(gameOverState.getViewer());
     }
 

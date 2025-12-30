@@ -30,7 +30,7 @@ class GameOverMenuTest {
 
         OptionButton firstButton = menu.getOptions().get(0);
 
-        // Verifica as cores
+        // Check the colors
         assertEquals(TextColor.ANSI.GREEN, firstButton.getColor());
         assertEquals(TextColor.ANSI.RED, firstButton.getSelectedColor());
     }

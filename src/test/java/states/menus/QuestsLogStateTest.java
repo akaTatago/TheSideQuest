@@ -30,10 +30,7 @@ class QuestsLogStateTest {
         mockWorld = mock(World.class);
         mockActiveQuest = mock(Quest.class);
 
-        when(mockActiveQuest.getTitle()).thenReturn("Quest Ativa");
-
         Quest completed1 = mock(Quest.class);
-        when(completed1.getTitle()).thenReturn("Quest Concluída");
         mockCompletedQuests = Arrays.asList(completed1);
 
         questsLogState = new QuestsLogState(mockWorld, mockActiveQuest, mockCompletedQuests);

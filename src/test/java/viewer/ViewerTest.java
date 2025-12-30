@@ -38,7 +38,7 @@ class ViewerTest {
     @Test
     void testGetModel() {
 
-        assertEquals(model, viewer.getModel(), "O model retornado deve ser o mesmo que foi injetado.");
+        assertEquals(model, viewer.getModel());
     }
 
     @Test

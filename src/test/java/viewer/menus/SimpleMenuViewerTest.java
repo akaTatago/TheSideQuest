@@ -44,7 +44,7 @@ class SimpleMenuViewerTest {
         when(button1.getColor()).thenReturn(TextColor.ANSI.WHITE);
 
         when(button2.getName()).thenReturn("LOCKED");
-        when(button2.isSelectable()).thenReturn(false); // Testar o cinzento (BLACK_BRIGHT)
+        when(button2.isSelectable()).thenReturn(false); // Test gray
 
         when(mockMenu.getOptions()).thenReturn(Arrays.asList(button1, button2));
         when(mockMenu.getSelectedButton()).thenReturn(button1);

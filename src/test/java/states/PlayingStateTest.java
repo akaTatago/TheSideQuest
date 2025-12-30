@@ -91,7 +91,7 @@ class PlayingStateTest {
         Command result = playingState.getCommand(mockKey);
 
         Assertions.assertEquals(Command.INTERACT, result,
-                "Quando o Shift está pressionado, deve retornar INTERACT independentemente da tecla.");
+                "While Shift is being pressed, the command must be INTERACT, regardless of the key.");
     }
 
     @Test
